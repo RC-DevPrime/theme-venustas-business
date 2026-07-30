@@ -1,0 +1,534 @@
+{%- liquid
+  assign countdown_date = section.settings.countdown_end_date
+  assign countdown_time = section.settings.countdown_end_time
+  
+  if countdown_date != blank and countdown_time != blank
+    assign end_datetime = countdown_date | append: 'T' | append: countdown_time | append: ':00'
+  else
+    assign end_datetime = ''
+  endif
+-%}
+
+<div id="black_friday_hero" class="bf-hero-section" style="{% if section.settings.background_image %}background-image: url('{{ section.settings.background_image | image_url: width: 1920 }}');{% endif %}background-color: {{ section.settings.background_color | default: '#000000' }};">
+  <div class="bf-hero-overlay"></div>
+  <div class="bf-hero-container">
+    <div class="bf-hero-content">
+      <!-- Title -->
+      <div class="bf-hero-title">
+        <h1 class="bf-title-black">{{ section.settings.title | default: 'BLACK' }}</h1>
+        <h1 class="bf-title-friday">{{ section.settings.subtitle | default: 'FRIDAY' }}</h1>
+      </div>
+      
+      <!-- Countdown Timer with Label -->
+      <div class="bf-countdown-wrapper">
+        <p class="bf-offer-text">Limited-Time Offer:</p>
+        <div class="bf-countdown-timer" data-end-date="{{ end_datetime }}">
+          <div class="bf-countdown-numbers">
+            <span class="bf-countdown-number" data-days>00</span>
+            <span class="bf-countdown-number" data-hours>00</span>
+            <span class="bf-countdown-number" data-minutes>00</span>
+            <span class="bf-countdown-number" data-seconds>00</span>
+          </div>
+          <div class="bf-countdown-labels">
+            <span class="bf-countdown-label">Days</span>
+            <span class="bf-countdown-label">Hours</span>
+            <span class="bf-countdown-label">Minutes</span>
+            <span class="bf-countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Email Subscription Form -->
+      <div class="bf-email-subscription">
+        <form action="/contact#contact_form" method="post" accept-charset="UTF-8" class="bf-subscription-form">
+          <input type="hidden" name="form_type" value="customer">
+          <input type="hidden" name="utf8" value="✓">
+          <input type="hidden" name="contact[tags]" value="newsletter,black-friday">
+          <div class="bf-form-group">
+            <input type="email" 
+                   name="contact[email]" 
+                   placeholder="{{ section.settings.email_placeholder | default: 'Enter your email' }}"
+                   class="bf-email-input"
+                   required>
+            <button type="submit" class="bf-submit-btn">
+              {{ section.settings.subscribe_button_text | default: 'Get Notified' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Black Friday Hero Section - Fixed Layout */
+.bf-hero-section {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  height: 660px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+}
+
+.bf-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.bf-hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding-left: 100px;
+  display: flex;
+  align-items: center;
+}
+
+.bf-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+  text-align: left;
+}
+
+/* Title Styles */
+.bf-hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.bf-title-black,
+.bf-title-friday {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 0.9;
+  margin: 0;
+  margin-top: 15px;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  color: #ffffff;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Countdown Timer with Label - 3 Rows Layout */
+.bf-countdown-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.bf-offer-text {
+  font-size: 18px;
+  color: #ffffff;
+  margin: 0;
+  font-weight: 400;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.bf-countdown-timer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.bf-countdown-numbers,
+.bf-countdown-labels {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bf-countdown-number {
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-width: 70px;
+  text-align: center;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.bf-countdown-label {
+  font-size: 18px;
+  color: #ffffff;
+  text-transform: capitalize;
+  font-weight: 400;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  line-height: 1;
+  min-width: 70px;
+  text-align: center;
+}
+
+/* Email Subscription Section */
+.bf-email-subscription {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.bf-subscription-form {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.bf-form-group {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+.bf-email-input {
+  flex: 1;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.bf-email-input::placeholder {
+  color: #666;
+}
+
+.bf-email-input:focus {
+  outline: none;
+  border-color: #fff;
+  background: #fff;
+}
+
+.bf-submit-btn {
+  padding: 14px 32px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.bf-submit-btn:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .bf-title-black,
+  .bf-title-friday {
+    font-size: 60px;
+  }
+  
+  .bf-countdown-number {
+    font-size: 28px;
+    min-width: 60px;
+  }
+  
+  .bf-countdown-label {
+    font-size: 28px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .bf-hero-section {
+    height: auto;
+    min-height: 500px;
+    padding: 40px 20px;
+  }
+  
+  .bf-hero-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  
+  .bf-hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .bf-hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .bf-hero-title {
+    align-items: center;
+  }
+  
+  .bf-title-black,
+  .bf-title-friday {
+    font-size: 48px;
+    letter-spacing: -1px;
+  }
+  
+  .bf-countdown-wrapper {
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .bf-offer-text {
+    font-size: 16px;
+  }
+  
+  .bf-countdown-timer {
+    gap: 8px;
+  }
+  
+  .bf-countdown-numbers,
+  .bf-countdown-labels {
+    gap: 12px;
+  }
+  
+  .bf-countdown-number {
+    font-size: 24px;
+    min-width: 50px;
+  }
+  
+  .bf-countdown-label {
+    font-size: 24px;
+    min-width: 50px;
+  }
+  
+  .bf-notify-btn {
+    padding: 14px 40px;
+    font-size: 15px;
+  }
+  
+  .bf-email-subscription {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+  
+  .bf-subscription-form {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .bf-form-group {
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .bf-email-input,
+  .bf-submit-btn {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 480px) {
+  .bf-title-black,
+  .bf-title-friday {
+    font-size: 36px;
+  }
+  
+  .bf-countdown-timer {
+    gap: 6px;
+  }
+  
+  .bf-countdown-numbers,
+  .bf-countdown-labels {
+    gap: 10px;
+  }
+  
+  .bf-countdown-number {
+    font-size: 20px;
+    min-width: 45px;
+  }
+  
+  .bf-countdown-label {
+    font-size: 20px;
+    min-width: 45px;
+  }
+  
+  .bf-notify-btn {
+    padding: 12px 36px;
+    font-size: 14px;
+  }
+}
+</style>
+
+<script>
+(function() {
+  'use strict';
+  
+  // Countdown timer
+  document.addEventListener('DOMContentLoaded', function() {
+    const countdownTimer = document.querySelector('#black_friday_hero .bf-countdown-timer');
+    if (!countdownTimer) {
+      console.log('BF Hero: Countdown element not found');
+      return;
+    }
+    
+    const endDateStr = countdownTimer.dataset.endDate;
+    console.log('BF Hero: End date string:', endDateStr);
+    
+    if (!endDateStr || endDateStr.trim() === '') {
+      console.log('BF Hero: No countdown date set');
+      return;
+    }
+    
+    // Parse the date
+    const endTime = new Date(endDateStr).getTime();
+    console.log('BF Hero: End timestamp:', endTime);
+    
+    if (isNaN(endTime)) {
+      console.log('BF Hero: Invalid countdown date format');
+      return;
+    }
+    
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const timeLeft = endTime - now;
+      
+      if (timeLeft < 0) {
+        console.log('BF Hero: Countdown expired');
+        const blocks = countdownTimer.querySelectorAll('.bf-countdown-block');
+        blocks.forEach(block => {
+          block.querySelector('.bf-countdown-number').textContent = '00';
+        });
+        return;
+      }
+      
+      const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+      
+      const daysEl = countdownTimer.querySelector('[data-days]');
+      const hoursEl = countdownTimer.querySelector('[data-hours]');
+      const minutesEl = countdownTimer.querySelector('[data-minutes]');
+      const secondsEl = countdownTimer.querySelector('[data-seconds]');
+      
+      if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+      if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+      if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Black Friday Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Title Settings"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title Line 1",
+      "default": "BLACK"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Title Line 2",
+      "default": "FRIDAY"
+    },
+    {
+      "type": "header",
+      "content": "Countdown Timer"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "End Date",
+      "info": "Format: YYYY-MM-DD (e.g., 2025-11-29)"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_time",
+      "label": "End Time",
+      "info": "Format: HH:MM (e.g., 23:59)"
+    },
+    {
+      "type": "header",
+      "content": "Email Subscription"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "subscribe_button_text",
+      "label": "Button Text",
+      "default": "Get Notified"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image (Optional)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Black Friday Hero"
+    }
+  ]
+}
+{% endschema %}

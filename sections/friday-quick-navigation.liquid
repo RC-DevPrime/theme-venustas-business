@@ -1,0 +1,547 @@
+  {% comment %}
+    Friday Quick Navigation - 黑五活动页快速导航条
+    固定在页面顶部的导航条，可跳转到各个section
+  {% endcomment %}
+
+  <div id="friday_quick_navigation" class="friday-quick-nav">
+    <div class="friday-nav-container">
+      <nav class="friday-nav-buttons">
+        {% for block in section.blocks %}
+          {% if block.type == 'nav_button' %}
+            {% assign target_section = block.settings.target_section %}
+            {% if target_section != blank %}
+              <a href="#{{ target_section }}" 
+                class="friday-nav-btn"
+                data-scroll-to="{{ target_section }}"
+                {{ block.shopify_attributes }}>
+                <span class="friday-nav-text">{{ block.settings.button_text }}</span>
+              </a>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
+
+  <style>
+  /* Friday Quick Navigation Styles - 黑色背景版 */
+  .section-friday-quick-navigation {
+    background-color: #000000 !important; /* Section外层强制黑色 */
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: 99999 !important; /* 超高层级，避免被头部遮住 */
+  }
+
+#friday_quick_navigation,
+.friday-quick-nav {
+  background-color: #000000 !important; /* 强制黑色背景 */
+  width: 100%;
+  min-height: 70px; /* 降低高度，避免遮挡内容 */
+  padding: 0;
+  display: flex;
+  align-items: center;
+  position: relative; /* 初始为相对定位 */
+  top: 0;
+  z-index: 99999 !important; /* 超高层级，确保在头部导航栏上方 */
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+  .friday-quick-nav.scrolled {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    background-color: #000000 !important; /* 滚动时保持黑色 */
+  }
+
+  .friday-quick-nav.fixed-top {
+    position: fixed !important; /* 滚动超过后固定在顶部 */
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background-color: #000000 !important; /* 固定时保持黑色 */
+    z-index: 99999 !important; /* 超高层级，确保在头部导航栏上方 */
+    margin: 0 !important;
+    animation: slideDown 0.3s ease-out; /* 添加下滑动画 */
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+.friday-nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent; /* 透明，继承父元素黑色 */
+  min-height: inherit; /* 继承父元素高度 */
+  width: 100%;
+}
+
+  .friday-nav-title {
+    display: none;
+  }
+
+  .friday-nav-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    background-color: transparent; /* 透明，继承父元素黑色 */
+  }
+
+.friday-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  background: transparent !important; /* 无背景，继承导航条背景 */
+  border: none !important;
+  font-size: 1.125rem; /* 优化字体：18px (PC端) */
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+  color: #ffffff !important; /* 白色文字 */
+  text-align: center;
+}
+
+  .friday-nav-btn:hover {
+    color: #C7370F !important; /* 悬停时橙色（主题色） */
+  }
+
+  .friday-nav-btn.active {
+    color: #C7370F !important; /* 激活/选中时橙色（主题色） */
+  }
+
+  .friday-nav-icon {
+    display: none;
+  }
+
+  .friday-nav-text {
+    line-height: 1.5;
+    text-align: center;
+    color: inherit;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Section highlight animation */
+  @keyframes highlightSection {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 15px rgba(255, 107, 53, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 107, 53, 0);
+    }
+  }
+
+  .section-highlight {
+    animation: highlightSection 1s ease-out;
+  }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .friday-quick-nav {
+    min-height: 65px; /* 降低平板高度 */
+  }
+  
+  .friday-nav-container {
+    padding: 0 20px;
+  }
+  
+  .friday-nav-buttons {
+    gap: 30px;
+  }
+  
+  .friday-nav-btn {
+    font-size: 1.05rem; /* 优化字体：16.8px */
+    padding: 5px 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .friday-quick-nav {
+    min-height: 60px; /* 降低移动端高度 */
+    padding: 0;
+  }
+  
+  .friday-nav-container {
+    padding: 0 10px; /* 减小左右padding，确保内容完整显示 */
+    overflow-x: auto; /* 允许横向滚动 */
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; /* iOS 平滑滚动 */
+    scrollbar-width: thin; /* 显示细滚动条 */
+    scroll-behavior: smooth;
+    justify-content: flex-start; /* 左对齐，确保第一个按钮从左侧开始 */
+  }
+  
+  /* 自定义滚动条样式 */
+  .friday-nav-container::-webkit-scrollbar {
+    height: 3px;
+  }
+  
+  .friday-nav-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .friday-nav-container::-webkit-scrollbar-thumb {
+    background: rgba(199, 55, 15, 0.5);
+    border-radius: 2px;
+  }
+  
+  .friday-nav-buttons {
+    gap: 20px; /* 减小间距让标题完整显示 */
+    flex-wrap: nowrap; /* 不换行，启用横向滚动 */
+    justify-content: flex-start;
+    width: max-content; /* 内容宽度，允许滚动 */
+  }
+  
+  .friday-nav-btn {
+    font-size: 0.95rem; /* 降低字体：15.2px，确保标题完整 */
+    flex-shrink: 0; /* 防止压缩 */
+    padding: 5px 8px; /* 减小padding */
+  }
+  
+  .friday-nav-text {
+    white-space: nowrap; /* 确保文字不换行 */
+    overflow: visible; /* 允许显示完整文字 */
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .friday-quick-nav {
+    min-height: 50px; /* 进一步降低小屏高度 */
+    padding: 0;
+  }
+  
+  .friday-nav-container {
+    padding: 0 8px; /* 减小padding，确保左侧内容完整 */
+    justify-content: flex-start; /* 左对齐 */
+  }
+  
+  .friday-nav-buttons {
+    gap: 18px; /* 优化间距 */
+  }
+  
+  .friday-nav-btn {
+    font-size: 0.875rem; /* 降低字体：14px */
+    padding: 3px 6px; /* 减小padding */
+  }
+  
+  .friday-nav-text {
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const navButtons = document.querySelectorAll('.friday-nav-btn');
+  const navBar = document.querySelector('.friday-quick-nav');
+  
+  console.log('[Friday Nav] Initialized');
+  console.log('[Friday Nav] Found buttons:', navButtons.length);
+  console.log('[Friday Nav] Nav bar found:', !!navBar);
+  
+  if (!navBar) {
+    console.error('[Friday Nav] Navigation bar not found!');
+    return;
+  }
+  
+  const navBarOriginalPosition = navBar.offsetTop;
+  
+  console.log('[Friday Nav] Original position:', navBarOriginalPosition);
+  console.log('[Friday Nav] Current position style:', window.getComputedStyle(navBar).position);
+  
+  // Smooth scroll to section
+  navButtons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetId = this.getAttribute('data-scroll-to');
+      const targetSection = document.getElementById(targetId);
+      
+      if (targetSection) {
+        // Remove active class from all buttons
+        navButtons.forEach(btn => btn.classList.remove('active'));
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Get navigation bar height for offset
+        const navHeight = navBar ? navBar.offsetHeight : 0;
+        const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+        
+        // Smooth scroll to target
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+        
+        // Add highlight animation to target section
+        targetSection.classList.add('section-highlight');
+        setTimeout(() => {
+          targetSection.classList.remove('section-highlight');
+        }, 1000);
+        
+        // Remove active class after animation
+        setTimeout(() => {
+          this.classList.remove('active');
+        }, 2000);
+      }
+    });
+  });
+  
+  // 滚动监听：处理置顶逻辑 - 优化版
+  let lastScroll = 0;
+  let isFixed = false;
+  
+  window.addEventListener('scroll', function() {
+    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+    
+    if (navBar) {
+      // 滚动超过导航条位置时，固定在顶部
+      if (currentScroll > navBarOriginalPosition) {
+        if (!isFixed) {
+          navBar.classList.add('fixed-top');
+          navBar.classList.add('scrolled');
+          isFixed = true;
+          console.log('[Friday Nav] Fixed to top, scroll:', currentScroll);
+        }
+      } else {
+        // 滚动回到导航条原始位置时，恢复正常定位
+        if (isFixed) {
+          navBar.classList.remove('fixed-top');
+          navBar.classList.remove('scrolled');
+          isFixed = false;
+          console.log('[Friday Nav] Unfixed, scroll:', currentScroll);
+        }
+      }
+    }
+    
+    lastScroll = currentScroll;
+  }, { passive: true });
+  
+  // Highlight current section in viewport - 自动跟随滚动切换（只高亮一个）
+  const observerOptions = {
+    root: null,
+    rootMargin: '-10% 0px -80% 0px', // 优化检测范围
+    threshold: [0, 0.25, 0.5, 0.75]
+  };
+  
+  // 获取所有导航按钮对应的section
+  const targetSections = [];
+  navButtons.forEach(btn => {
+    const targetId = btn.getAttribute('data-scroll-to');
+    const section = document.getElementById(targetId);
+    if (section) {
+      targetSections.push({ id: targetId, element: section, button: btn });
+      console.log('[Friday Nav] Section found:', targetId);
+    } else {
+      console.warn('[Friday Nav] Section NOT found:', targetId);
+    }
+  });
+  
+  console.log('[Friday Nav] Total valid sections:', targetSections.length);
+  
+  // 跟踪所有可见的sections
+  let visibleSections = new Set();
+  let updateTimeout = null;
+  let currentActiveSection = null;
+  
+  function updateActiveButton() {
+    // 从可见sections中找出最靠近顶部的那个
+    let closestSection = null;
+    let closestDistance = Infinity;
+    const navHeight = navBar ? navBar.offsetHeight : 0;
+    
+    visibleSections.forEach(sectionId => {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        // 计算section相对于导航条底部的距离
+        const distance = Math.abs(rect.top - navHeight);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestSection = sectionId;
+        }
+      }
+    });
+    
+    // 只在section真正改变时才更新
+    if (closestSection && closestSection !== currentActiveSection) {
+      currentActiveSection = closestSection;
+      
+      // 更新所有按钮状态（一次性只高亮一个）
+      navButtons.forEach(btn => {
+        const targetId = btn.getAttribute('data-scroll-to');
+        if (targetId === closestSection) {
+          btn.classList.add('active');
+          btn.style.color = '#C7370F'; // 激活时橙色
+        } else {
+          btn.classList.remove('active');
+          btn.style.color = '#ffffff'; // 非激活时白色
+        }
+      });
+      
+      console.log('[Nav] Active section changed to:', closestSection);
+    }
+  }
+  
+  const observer = new IntersectionObserver(function(entries) {
+    // 更新可见sections列表
+    entries.forEach(entry => {
+      const sectionId = entry.target.getAttribute('id');
+      if (entry.isIntersecting) {
+        visibleSections.add(sectionId);
+      } else {
+        visibleSections.delete(sectionId);
+      }
+    });
+    
+    // 使用防抖，避免频繁更新
+    if (updateTimeout) {
+      clearTimeout(updateTimeout);
+    }
+    updateTimeout = setTimeout(updateActiveButton, 100);
+  }, observerOptions);
+  
+  // 只观察导航按钮对应的sections
+  targetSections.forEach(item => {
+    observer.observe(item.element);
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Friday Quick Navigation",
+  "tag": "section",
+  "class": "section-friday-quick-navigation",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "nav_button",
+      "name": "导航按钮",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "按钮文本",
+          "default": "Section Name"
+        },
+        {
+          "type": "select",
+          "id": "target_section",
+          "label": "目标Section",
+          "info": "选择要跳转到的section区块",
+          "options": [
+            {
+              "value": "",
+              "label": "-- 选择Section --"
+            },
+            {
+              "value": "experience_banner",
+              "label": "🌟 Experience Banner (倒计时)"
+            },
+            {
+              "value": "flash_sale",
+              "label": "⚡ Flash Sale (限时抢购)"
+            },
+            {
+              "value": "add_ons_detail",
+              "label": "📦 Add-Ons Detail (配件详情)"
+            },
+            {
+              "value": "featured_events",
+              "label": "🎪 Featured Events (精选活动)"
+            },
+            {
+              "value": "benefit_protection",
+              "label": "🛡️ Benefit Protection (权益保障)"
+            },
+            {
+              "value": "battery_upgrade",
+              "label": "🔋 Battery Upgrade (电池升级)"
+            },
+            {
+              "value": "warm_gifts",
+              "label": "🎁 Warm Gifts (暖心礼物)"
+            },
+            {
+              "value": "large_scale_promotion",
+              "label": "🎉 Large Scale Promotion (大促)"
+            },
+            {
+              "value": "faq_section",
+              "label": "❓ FAQ Section (常见问题)"
+            }
+          ],
+          "default": "flash_sale"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Friday Quick Navigation",
+      "category": "导航",
+      "blocks": [
+        {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Limited-Time Offer",
+            "target_section": "experience_banner"
+          }
+        },
+        {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Promotion Event",
+            "target_section": "featured_events"
+          }
+        },
+        {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Upgrade Your Battery",
+            "target_section": "battery_upgrade"
+          }
+        },
+        {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Build Your Gift List",
+            "target_section": "warm_gifts"
+          }
+        },
+        {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Join The Club",
+            "target_section": "large_scale_promotion"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,559 @@
+<!doctype html>
+{%- liquid
+  if settings.list_iso_rtl != blank
+    assign locale_iso_code = request.locale.iso_code
+    assign arr_list_rtl = settings.list_iso_rtl | remove: ' ' | split: ','
+    if arr_list_rtl contains locale_iso_code
+      assign enable_iso_rtl = true
+    else
+      assign enable_iso_rtl = false
+    endif
+  endif
+-%}
+<html
+  class="no-js"
+  lang="{{ request.locale.iso_code }}"
+  {% if settings.enable_layout_rtl and enable_iso_rtl %}
+    dir="rtl"
+  {% endif %}
+>
+  <head>
+    <script>eval(function(e,t,n,a,r,o){if(r=function(e){return(e<t?"":r(parseInt(e/t)))+(35<(e%=t)?String.fromCharCode(e+29):e.toString(36))},!"".replace(/^/,String)){for(;n--;)o[r(n)]=a[n]||r(n);a=[function(e){return o[e]}],r=function(){return"\\w+"},n=1}for(;n--;)a[n]&&(e=e.replace(new RegExp("\\b"+r(n)+"\\b","g"),a[n]));return e}('l(r.O=="P y"){i j=[],s=[];u Q(a,b=R){S c;T(...d)=>{U(c),c=V(()=>a.W(X,d),b)}}2.m="Y"+(2.z||"")+"Z";2.A="10"+(2.z||"")+"11";12{i a=r[2.m],e=r[2.A];2.k=(e.B(\'y\')>-1&&a.B(\'13\')<0),2.m="!1",c=C}14(d){2.k=!1;i c=C;2.m="!1"}2.k=k;l(k)i v=D E(e=>{e.8(({F:e})=>{e.8(e=>{1===e.5&&"G"===e.6&&(e.4("n","o"),e.4("f-3",e.3),e.g("3")),1===e.5&&"H"===e.6&&++p>q&&e.4("n","o"),1===e.5&&"I"===e.6&&j.w&&j.8(t=>{e.7.h(t)&&(e.4("f-7",e.7),e.g("7"))}),1===e.5&&"J"===e.6&&(e.4("f-3",e.3),e.g("3"),e.15="16/17")})})}),p=0,q=K;18 i v=D E(e=>{e.8(({F:e})=>{e.8(e=>{1===e.5&&"G"===e.6&&(e.4("n","o"),e.4("f-3",e.3),e.g("3")),1===e.5&&"H"===e.6&&++p>q&&e.4("n","o"),1===e.5&&"I"===e.6&&j.w&&j.8(t=>{e.7.h(t)&&(e.4("f-7",e.7),e.g("7"))}),1===e.5&&"J"===e.6&&(s.w&&s.8(t=>{e.3.h(t)&&(e.4("f-3",e.3),e.g("3"))}),e.9.h("x")&&(e.9=e.9.L("l(2.M)","N.19(\'1a\',u(1b){x();});l(2.M)").1c(", x",", u(){}")),(e.9.h("1d")||e.9.h("1e"))&&(e.9=e.9.L("1f","1g")))})})}),p=0,q=K;v.1h(N.1i,{1j:!0,1k:!0})}',62,83,"||window|src|setAttribute|nodeType|tagName|href|forEach|innerHTML||||||data|removeAttribute|includes|var|lazy_css|__isPSA|if|___mnag|loading|lazy|imageCount|lazyImages|navigator|lazy_js||function|uLTS|length|asyncLoad|x86_64|___mnag1|___plt|indexOf|null|new|MutationObserver|addedNodes|IFRAME|IMG|LINK|SCRIPT|20|replace|attachEvent|document|platform|Linux|_debounce|300|let|return|clearTimeout|setTimeout|apply|this|userA|gent|plat|form|try|CrOS|catch|type|text|lazyload|else|addEventListener|asyncLazyLoad|event|replaceAll|PreviewBarInjector|adminBarInjector|DOMContentLoaded|loadBarInjector|observe|documentElement|childList|subtree".split("|"),0,{}))</script>
+ 
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <meta name="google-site-verification" content="6-VIw-j4ylQ3btZXguOnhuY8QcyQWeXxG-bKYFvh338">
+    <script>
+      (function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"97066261", enableAutoSpaTracking: true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");
+    </script>
+    <meta name="msvalidate.01" content="0A2AF29235ED58F48CBA16BF71C229D8">
+    <meta name="trustpilot-one-time-domain-verification-id" content="d11e688e-7f3d-4289-9bfe-98313f0ebb5f">
+
+    <!-- Canonical URL: 集合页有 filter/tags 时指向主集合，避免重复内容 -->
+    {% if template.name == 'collection' and collection %}
+      {% assign has_active_filters = false %}
+      {% for filter in collection.filters %}
+        {% if filter.active_values.size > 0 %}
+          {% assign has_active_filters = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if has_active_filters or current_tags.size > 0 %}
+        <link rel="canonical" href="{{ shop.url }}{{ collection.url }}">
+      {% else %}
+        <link rel="canonical" href="{{ canonical_url }}">
+      {% endif %}
+    {% else %}
+      <link rel="canonical" href="{{ canonical_url }}">
+    {% endif %}
+    <!-- Hreflang: 根据当前页面路径生成对应语言版本 URL，含 x-default -->
+    {% assign hreflang_path = request.path | split: '?' | first %}
+    {% if hreflang_path == blank %}{% assign hreflang_path = '/' %}{% endif %}
+    <link rel="alternate" hreflang="x-default" href="https://business.venustas.com{{ hreflang_path }}">
+    <link rel="alternate" hreflang="en-US" href="https://business.venustas.com{{ hreflang_path }}">
+    <link rel="alternate" hreflang="en-CA" href="https://www.business.venustas.com{{ hreflang_path }}">
+  
+    {%- if settings.favicon != blank -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
+    {%- endif -%}
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+{%- comment %}      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}   {%- endcomment %}
+    </title>
+
+    {%- comment -%} Meta description: 兜底避免为空，Lighthouse 扣分 {%- endcomment -%}
+    {%- assign seo_description = page_description | default: shop.description | default: shop.name -%}
+    {%- if seo_description != blank -%}
+      <meta name="description" content="{{ seo_description | escape | truncate: 160 }}">
+    {%- endif -%}
+    {% render 'meta-tags' %}
+    {{ content_for_header }}
+    {% render 'variable' %}
+    {% render 'global-style' %}
+    {% render 'global-script' %}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    </script>
+
+    <!-- tiktok  tag- -->
+    <script>
+      !function (w, d, t) {
+        w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{},ttq._partner=ttq._partner||'Shopify';var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+
+        ttq.load('CLE6VR3C77U34UUV49MG');
+        ttq.page();
+      }(window, document, 'ttq');
+    </script>
+    
+    {%- liquid
+      if settings.layout_body == 'full'
+        assign layout_body = 'body-full-width'
+      elsif settings.layout_body == 'boxed'
+        assign layout_body = 'body-boxed'
+      elsif settings.layout_body == 'custom_width'
+        assign layout_body = 'body-custom-width'
+      endif
+
+      if settings.style_dots == '02'
+        assign style_dots = 'style-dots-2'
+      endif
+
+      if settings.style_arrows == '02'
+        assign style_arrows = 'style-arrows-2'
+      elsif settings.style_arrows == '05'
+        assign style_arrows = 'style-arrows-5'
+      endif
+
+      if settings.product_card_layout == '02'
+        assign product_card_layout = 'product-card-layout-02'
+      elsif settings.product_card_layout == '03'
+        assign product_card_layout = 'product-card-layout-03'
+      elsif settings.product_card_layout == '04'
+        assign product_card_layout = 'product-card-layout-04'
+      elsif settings.product_card_layout == '05'
+        assign product_card_layout = 'product-card-layout-05'
+      elsif settings.product_card_layout == '06'
+        assign product_card_layout = 'product-card-layout-06'
+      elsif settings.product_card_layout == '07'
+        assign product_card_layout = 'product-card-layout-07'
+      else
+        assign product_card_layout = 'product-card-layout-01'
+      endif
+
+      if settings.quick_shop_type == '2'
+        assign quick_shop_type = 'quick_shop_option_2'
+      elsif settings.quick_shop_type == '3'
+        assign quick_shop_type = 'quick_shop_option_3'
+      endif
+
+      if settings.style_text_size_varriant == '02'
+        assign style_text_size_varriant = 'size_varriant_style_2'
+      endif
+    -%}
+
+    <style>
+      body *:not(i) {
+        font-family: Arial, Helvetica, sans-serif !important;
+      }
+
+      li {
+        line-height: 1.5 !important;
+        font-family: Arial !important;
+        font-size: 16px !important;
+        letter-spacing: normal !important;
+        margin: 0px !important;
+      }
+      .sticky-actions .gPreorderTopMessage,
+      .sticky-actions .gPreorderBottomMessage,
+      .sticky-actions .gPreorderHiddenPaymentOptions .gPreorderSellingPlanParent
+      {
+        display: none !important;
+      }
+    </style>
+
+
+
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P6CFQL5');</script>
+<!-- End Google Tag Manager -->
+
+   <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "r4b4llvep5");
+   </script> 
+    
+  {% include 'stack-discounts-script' %}
+
+ <style>
+  .doubly-float {
+    position: static !important;
+    bottom: auto !important;
+    left: auto !important;
+    margin-top: 16px !important;
+    display: block !important;
+    margin-left: 0 !important;
+  }
+  
+  /* 强制内部按钮左对齐 */
+  .doubly-float > *,
+  .doubly-float button,
+  .doubly-float .doubly-btn,
+  .doubly-float [class*="doubly"] {
+    margin-left: 0 !important;
+    float: left !important;
+  }
+</style>
+
+{% include 'pagefly-app-header' %}</head>
+{% include 'pagefly-app-header' %}</head>
+
+  <body class="0 template-{{ request.page_type }} {{ template.suffix }} {{layout_body}} {{style_dots}} {{style_text_size_varriant}} {{style_arrows}} {{product_card_layout}} {% if settings.enable_button_disable_arrows %} enable_button_disable_arrows{% endif %}{% if settings.display_text_color_title %} enable_text_color_title{% endif %}{% if settings.style_text_color_varriant == '02' %} style_2_text_color_varriant{% endif %}{% if settings.hide_compare_homepage %} hide_compare_homepage{% endif %} {{ quick_shop_type }}{% if settings.show_image_loading %} show_image_loading{% endif %}{% if settings.show_effect_close %} show_effect_close{% endif %}{% if settings.enable_layout_rtl and enable_iso_rtl %} layout_rtl{% endif %}{% if request.design_mode %} shopify-design-mode{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+   <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6CFQL5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <div class="body-content-wrapper">
+      <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+        {{- 'accessibility.skip_to_text' | t -}}
+      </a>
+
+      {% sections 'header-group' %}
+      {% render 'wrapper-header' %}
+
+      {%- if settings.layout_body == 'boxed' -%}
+        <div class="wrapper-hasbanner-adv">
+      {%- endif -%}
+      {% render 'halo-banner-adv-left' %}
+      {% render 'halo-banner-adv-right' %}
+      <main id="MainContent" class="wrapper-body content-for-layout focus-none" role="main" tabindex="-1">
+        {{ content_for_layout }}
+      </main>
+      {%- if settings.layout_body == 'boxed' -%}
+        </div>
+      {%- endif -%}
+
+      <div class="wrapper-footer">{% sections 'footer-group' %}</div>
+
+      {% section 'halo-toolbar-mobile' %}
+
+      <ul hidden>
+        <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+      </ul>
+
+      {% render 'global-script-2' %}
+    </div>
+    {% render 'halo-popup' %}
+
+    {%- if settings.enable_view_documentation -%}
+      {% render 'theme-editor-notification' %}
+    {%- endif -%}
+
+    {%- if settings.use_custom_js -%}
+      {{ 'custom.js' | asset_url | script_tag }}
+    {%- endif -%}
+
+    <div class="background-overlay">
+      {%- if settings.show_effect_close -%}
+        <div class="background-cursor-wrapper">
+          <div class="background-cursor-wrapper_outer">
+            <div class="background-cursor-wrapper_inner">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20" height="20">
+                <g class="nc-icon-wrapper" fill="#ffffff" transform="translate(0.5, 0.5)"><line fill="none" stroke-width="6" x1="46" y1="2" x2="2" y2="46"/> <line fill="none" stroke-width="6" x1="46" y1="46" x2="2" y2="2"/></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    {% render 'halo-sidebar' %}
+    <style>
+      i.pfa {
+          font-family: var(--fa-style-family, "Font Awesome 6 Free") !important;
+      }
+    </style>
+<!--Structured data markup code added by Simprosys Infomedia - Start-->
+{% if template contains 'product' %}
+  {% assign prorw_gtin_num = product.selected_or_first_available_variant.barcode | size %}
+  {% assign prorw_featured_image = "" %}
+  {% if product.featured_image %}
+    {% assign prorw_featured_image = product.featured_image | product_img_url: "grande" | prepend  : "https:"  %}
+  {% endif %}
+  {% if cart.currency.iso_code == 'JPY' %}
+    {% assign p_price = product.selected_or_first_available_variant.price | money_without_currency | remove: ',' %}
+  {% elsif cart.currency.iso_code == 'HUF' %}
+      {% assign p_price = product.selected_or_first_available_variant.price | money_without_currency | remove_first: '.' %}
+  {% elsif cart.currency.iso_code == 'MXN' or cart.currency.iso_code == 'SAR' or cart.currency.iso_code == 'ZAR' or cart.currency.iso_code == 'INR' %}    
+      {% assign p_price = product.selected_or_first_available_variant.price | money_without_currency | remove_first: ',' %}
+  {% elsif cart.currency.iso_code == 'DKK' or cart.currency.iso_code == 'RUB' or  cart.currency.iso_code == 'NOK' or  cart.currency.iso_code == 'PLN'  %}
+      {% assign p_price = product.selected_or_first_available_variant.price | money_without_currency | remove_first: '.' | replace: ',','.' %}
+  {% else %}
+      {% assign p_price = product.selected_or_first_available_variant.price | money_without_currency | replace: ',', '.' %}
+  {% endif %}
+ 
+  <script type="application/ld+json">
+  {
+    "@context":"http://schema.org",
+    "@type":"Product",
+    "@id":"{{ shop.url }}{{ product.url}}", 
+    "productId": "{{ product.id }}",
+    "name": {{ product.title | json }},
+    "description": {{ product.description | strip_html | truncatewords: 50 | json }},
+    "sku": {{ product.selected_or_first_available_variant.sku | json }},
+    "url": {{ canonical_url | json }},
+    "image": "{{ prorw_featured_image }}",
+    {% if prorw_gtin_num == 12 or prorw_gtin_num == 13 or prorw_gtin_num == 14  %}
+    "gtin{{prorw_gtin_num}}":"{{ product.selected_or_first_available_variant.barcode }}",
+    {% endif %}
+    "brand": {
+      "@type": "Brand",
+      "name": {{ product.vendor | json }},
+      "url": {{ jsonld_brand_url | json }}
+    },
+    {% if product.metafields.proviews.totalReviewCount != blank and product.metafields.proviews.totalReviewCount != 0 %}
+    "aggregateRating": [{
+      "@type": "AggregateRating",
+      "ratingValue": "{{ product.metafields.proviews.averageRatings }}",
+      "reviewCount": "{{ product.metafields.proviews.totalReviewCount }}",
+      "bestRating": "5",
+      "worstRating": "1"
+    }],
+    "review":[{
+      "@type": "Review",
+      "itemReviewed":[{
+        "@type": "Thing",
+        "name": {{ product.title | json }},
+        "image": "{{ prorw_featured_image }}",
+        "datePublished": "{{ product.metafields.proviews.created_at }}"
+      }],
+      "author": [{
+        "@type": "Person",
+        "name": {{ shop.name | json }}
+      }],
+      "reviewRating": [{
+        "@type": "Rating",
+        "ratingValue": "{{ product.metafields.proviews.averageRatings }}",
+        "bestRating": "5",
+        "worstRating": "1"
+      }]
+    }],
+    {% endif %}
+    "offers": [{
+      "@type": "Offer",
+      "priceCurrency": "{{ cart.currency.iso_code }}",
+      "price": "{{ p_price }}",
+      "priceValidUntil": "{{ "today" | date: "%s" | plus: days | date: "%Y-%m-%d" }}",
+      "availability": "https://schema.org/{% if product.selected_or_first_available_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+      "itemCondition": "http://schema.org/NewCondition",
+      "seller": "{{ shop.name | escape }}",
+      "url": "{{ shop.secure_url }}{{ product.selected_or_first_available_variant.url }}"
+    }]
+  }
+  </script>
+{% endif %}
+<!--Structured data markup code added by Simprosys Infomedia - End-->
+
+                  {% render 'globo.preorder.custom' %}
+
+<script>
+// 防止弹窗打开时页面跳动的全局解决方案
+(function() {
+    // 计算滚动条宽度
+    function getScrollbarWidth() {
+        const outer = document.createElement('div');
+        outer.style.visibility = 'hidden';
+        outer.style.overflow = 'scroll';
+        outer.style.msOverflowStyle = 'scrollbar';
+        document.body.appendChild(outer);
+        
+        const inner = document.createElement('div');
+        outer.appendChild(inner);
+        
+        const scrollbarWidth = outer.offsetWidth - inner.offsetWidth;
+        outer.parentNode.removeChild(outer);
+        
+        return scrollbarWidth;
+    }
+    
+    // 在页面加载时设置滚动条宽度CSS变量
+    document.addEventListener('DOMContentLoaded', function() {
+        const scrollbarWidth = getScrollbarWidth();
+        document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth + 'px');
+        
+        // 监听body的class变化
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === 'class') {
+                    const hasNoScroll = document.body.classList.contains('no-scroll');
+                    
+                    if (hasNoScroll) {
+                        // 添加no-scroll时，给固定定位的元素也添加padding
+                        const fixedElements = document.querySelectorAll('.header, [style*="position: fixed"], [style*="position:fixed"]');
+                        fixedElements.forEach(function(el) {
+                            if (!el.dataset.originalPaddingRight) {
+                                el.dataset.originalPaddingRight = el.style.paddingRight || '0';
+                            }
+                            const currentPadding = parseInt(el.dataset.originalPaddingRight) || 0;
+                            el.style.paddingRight = (currentPadding + scrollbarWidth) + 'px';
+                        });
+                    } else {
+                        // 移除no-scroll时，恢复固定定位元素的padding
+                        const fixedElements = document.querySelectorAll('[data-original-padding-right]');
+                        fixedElements.forEach(function(el) {
+                            el.style.paddingRight = el.dataset.originalPaddingRight;
+                            delete el.dataset.originalPaddingRight;
+                        });
+                    }
+                }
+            });
+        });
+        
+        observer.observe(document.body, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    });
+})();
+</script>
+
+{% comment %} PageFly Campaign Page Performance Optimizer - Safe External Wrapper {% endcomment %}
+{% if template.name == 'page.pf-eba9669f' %}
+<script>
+(function() {
+  'use strict';
+  
+  // ============================================
+  // 1. 精简PageFly产品数据（页面加载后）
+  // ============================================
+  function optimizePageFlyData() {
+    if (window.__pageflyProducts) {
+      const productsToKeep = ['id', 'handle', 'title', 'url', 'price', 'compare_at_price', 'available', 'variant_id'];
+      
+      Object.keys(window.__pageflyProducts).forEach(function(productId) {
+        const product = window.__pageflyProducts[productId];
+        const optimized = {};
+        
+        // 只保留关键字段
+        productsToKeep.forEach(function(key) {
+          if (product[key] !== undefined) {
+            optimized[key] = product[key];
+          }
+        });
+        
+        // 保留第一个variant的基本信息
+        if (product.selected_or_first_available_variant) {
+          optimized.price = product.selected_or_first_available_variant.price;
+          optimized.compare_at_price = product.selected_or_first_available_variant.compare_at_price;
+          optimized.available = product.selected_or_first_available_variant.available;
+          optimized.variant_id = product.selected_or_first_available_variant.id;
+        }
+        
+        window.__pageflyProducts[productId] = optimized;
+      });
+      
+      console.log('PageFly产品数据已优化: ' + Object.keys(window.__pageflyProducts).length + '个');
+    }
+  }
+  
+  // ============================================
+  // 2. 精简PageFly Collection数据
+  // ============================================
+  function optimizeCollectionData() {
+    if (window.__pageflyCollections) {
+      Object.keys(window.__pageflyCollections).forEach(function(collectionId) {
+        const collection = window.__pageflyCollections[collectionId];
+        window.__pageflyCollections[collectionId] = {
+          id: collection.id,
+          handle: collection.handle,
+          title: collection.title,
+          url: collection.url
+        };
+      });
+      
+      console.log('PageFly Collection数据已优化: ' + Object.keys(window.__pageflyCollections).length + '个');
+    }
+  }
+  
+  // ============================================
+  // 3. 优化图片加载优先级
+  // ============================================
+  function optimizeImageLoading() {
+    // 首屏产品图片eager加载
+    const productImages = document.querySelectorAll('[data-pf-type="ProductBox"] img[loading="lazy"]');
+    let count = 0;
+    
+    productImages.forEach(function(img) {
+      if (count < 6 && isInViewport(img)) {
+        img.loading = 'eager';
+        img.fetchPriority = 'high';
+        count++;
+      }
+    });
+    
+    console.log('已优化 ' + count + ' 个首屏产品图片为eager加载');
+  }
+  
+  function isInViewport(element) {
+    const rect = element.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom >= 0;
+  }
+  
+  // ============================================
+  // 4. 延迟加载非关键资源
+  // ============================================
+  function deferNonCriticalResources() {
+    // 延迟Klaviyo表单加载
+    if (typeof window._klaviyoq !== 'undefined') {
+      setTimeout(function() {
+        const klaviyoForms = document.querySelectorAll('.klaviyo-form-SfhBA4, .klaviyo-form-TYWPNH');
+        klaviyoForms.forEach(function(form) {
+          form.classList.add('klaviyo-deferred');
+        });
+      }, 2000);
+    }
+  }
+  
+  // ============================================
+  // 5. 主执行逻辑
+  // ============================================
+  
+  // 方案A: DOMContentLoaded后立即优化（推荐）
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      // 延迟100ms执行，确保PageFly数据已加载
+      setTimeout(function() {
+        optimizePageFlyData();
+        optimizeCollectionData();
+        optimizeImageLoading();
+        deferNonCriticalResources();
+      }, 100);
+    });
+  } else {
+    // 页面已加载完成
+    setTimeout(function() {
+      optimizePageFlyData();
+      optimizeCollectionData();
+      optimizeImageLoading();
+      deferNonCriticalResources();
+    }, 100);
+  }
+  
+  // 方案B: 使用requestIdleCallback（更优雅）
+  if (typeof requestIdleCallback !== 'undefined') {
+    requestIdleCallback(function() {
+      optimizePageFlyData();
+      optimizeCollectionData();
+    }, { timeout: 1000 });
+  }
+  
+  console.log('PageFly Campaign页面性能优化已启用');
+  
+})();
+</script>
+{% endif %}
+
+<script>
+  window.addEventListener('load', function() {
+    const widget = document.querySelector('.doubly-float');
+    const socialIcons = document.querySelector('.footer-block__list-social');
+    if (widget && socialIcons) {
+      socialIcons.insertAdjacentElement('afterend', widget);
+    }
+  });
+</script>
+
+</body>
+</html>

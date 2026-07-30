@@ -1,0 +1,662 @@
+{{ 'bootstrap-custom.css' | asset_url | stylesheet_tag }}
+{{ 'black-friday-style.css' | asset_url | stylesheet_tag }}
+{{ 'https://ypqfcownt9ghzhjj-45710999709.shopifypreview.com/res-base.css' | asset_url | stylesheet_tag }}
+{{ 'black-friday-res-font.css' | asset_url | stylesheet_tag }}
+{{ 'https://ypqfcownt9ghzhjj-45710999709.shopifypreview.com/res-product-item.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+    .campaign-column-product-list-section{
+        background-color:#000;
+    }
+    .campaign-column-product-list-section .section-heading{
+    }
+    .campaign-column-product-list-section .heading-element{
+        height:40px;
+        width:fit-content;
+        object-fit:contain;
+    }
+    .campaign-column-product-list-section .view-more-product-link{
+        display:flex;
+        justify-content: flex-end;
+    }
+    .campaign-column-product-list-section .column-product-item{
+        overflow:hidden;
+        border-radius:16px;
+        background-color:#FFF;
+        height:100%;
+        display: flex;
+        flex-direction: column;
+    }
+    .campaign-column-product-list-section .column-product-item .featured-image{
+        height:400px;
+    }
+    .campaign-column-product-list-section .column-product-item .featured-image img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+    .campaign-column-product-list-section .column-product-item .product-details{
+        padding:20px 30px 30px;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        flex: 1;
+        justify-content: space-between;
+    }
+    .campaign-column-product-list-section .price-container{
+        display:flex !important;
+        align-items:center !important;
+        gap:8px !important;
+        flex-direction:row !important;
+    }
+    .campaign-column-product-list-section .text-compare-price{
+        order:1 !important;
+    }
+    .campaign-column-product-list-section .text-sale-price{
+        order:2 !important;
+    }
+    .campaign-column-product-list-section .shop-pay-text-desktop,
+    .campaign-column-product-list-section .shop-pay-text-mobile{
+        display:flex !important;
+        align-items:center !important;
+        flex-wrap:wrap !important;
+        gap:4px !important;
+        margin:0 !important;
+    }
+    .campaign-column-product-list-section .shop-pay-container .shop-pay-icon{
+        height:20px !important;
+        width:auto !important;
+        display:inline-block !important;
+        vertical-align:middle !important;
+        margin:0 !important;
+    }
+    
+    /* 强制桌面端显示桌面版本，隐藏移动端版本 */
+    @media (min-width: 769px) {
+        .campaign-column-product-list-section .price-container.d-lg-flex{
+            display:flex !important;
+        }
+        .campaign-column-product-list-section .price-container.d-sm-flex,
+        .campaign-column-product-list-section .shop-pay-text-mobile{
+            display:none !important;
+        }
+        .campaign-column-product-list-section .shop-pay-text-desktop{
+            display:flex !important;
+        }
+    }
+    
+    /* 强制移动端隐藏桌面端版本，显示移动端版本 */
+    @media (max-width: 768px) {
+        .campaign-column-product-list-section .price-container.d-lg-flex,
+        .campaign-column-product-list-section .shop-pay-text-desktop{
+            display:none !important;
+        }
+        .campaign-column-product-list-section .price-container.d-sm-flex{
+            display:flex !important;
+        }
+        .campaign-column-product-list-section .shop-pay-text-mobile{
+            display:flex !important;
+        }
+    }
+
+    /* 按钮容器 */
+    .campaign-column-product-list-section .button-container{
+        display:flex;
+        flex-direction:row;
+        gap:12px;
+        margin-top:20px;
+    }
+    
+    .campaign-column-product-list-section .buy-now-and-add{
+        display:flex;
+        height:55px;
+        flex:1;
+    }
+    .campaign-column-product-list-section .buy-now-and-add .btn-buy-now{
+        background: #C7370F;
+        border-radius: 16px 0px 0px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex:1;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.3s ease;
+    }
+    .campaign-column-product-list-section .buy-now-and-add .btn-buy-now:hover{
+        background: #a52e0c;
+    }
+    .campaign-column-product-list-section .buy-now-and-add .btn-add{
+        background: #E8630A;
+        border-radius: 0px 16px 16px 0px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap:10px;
+        flex:0.5;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    .campaign-column-product-list-section .buy-now-and-add .btn-add:hover{
+        background: #d1570a;
+    }
+    .campaign-column-product-list-section .wishlist-button {
+        display: none !important;
+    }
+    .campaign-column-product-list-section .buy-now-and-add .btn-add img{
+        width:23px;
+        object-fit:contain;
+    }
+    .campaign-column-product-list-section .learn-more-button{
+        border: 1px solid #C7370F;
+        border-radius: 16px 16px 16px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap:10px;
+        flex:1;
+        height:55px;
+        text-decoration:none;
+    }
+    .campaign-column-product-list-section .learn-more-button:hover{
+        background-color:#C7370F;
+    }
+    .campaign-column-product-list-section .learn-more-button:hover span{
+        color:#FFF;
+    }
+
+    .campaign-column-product-list-section .section-heading{
+        margin-left:-30px;
+    }
+    .campaign-column-product-list-section .section-heading {
+        position:relative;
+    }
+    .campaign-column-product-list-section .section-heading:before{
+        content:"";
+        display:inline-block;
+        height:35px;
+        width:35px;
+        top:5px;
+        position:relative;
+        background-image:url({{ section.settings.heading_element | img_url: 'master' }});
+        background-size:contain;
+        background-repeat:no-repeat;
+    }
+    /* FOR MOBILE PHONE */
+    @media only screen and (max-width: 768px) {
+            
+        .campaign-column-product-list-section .section-heading{
+            margin-left:-25px;
+        }
+        .campaign-column-product-list-section .section-heading:before{
+            height:30px;
+            width:30px;
+        }
+        .campaign-column-product-list-section .column-product-item{
+            border-radius:6px;
+        }
+        .campaign-column-product-list-section .column-product-item .product-details{
+            padding:10px 10px 15px;
+        }
+        .campaign-column-product-list-section .column-product-item .featured-image{
+            height:180px;
+        }
+
+        .campaign-column-product-list-section .column-product-list-container .row{
+            --bs-gutter-x: 10px;
+            row-gap:10px;
+        }
+        .campaign-column-product-list-section .wishlist-button{
+            display: none !important;
+        }
+        .campaign-column-product-list-section .wishlist-button svg{
+            width:18px;
+            height: 18px;
+        }
+        
+        /* 移动端尺寸调整 */
+        .campaign-column-product-list-section .price-container.d-sm-flex{
+            gap:6px !important;
+            flex-direction:row !important;
+        }
+        .campaign-column-product-list-section .shop-pay-text-mobile{
+            font-size:10px !important;
+            gap:3px !important;
+        }
+        .campaign-column-product-list-section .shop-pay-text-mobile .shop-pay-icon{
+            height:14px !important;
+            width:auto !important;
+            margin:0 !important;
+        }
+        
+        /* 移动端按钮布局 */
+        .campaign-column-product-list-section .button-container{
+            flex-direction:column;
+            gap:8px;
+            margin-top:12px;
+        }
+        .campaign-column-product-list-section .buy-now-and-add{
+            height:38px;
+            width:100%;
+        }
+        .campaign-column-product-list-section .buy-now-and-add .btn-buy-now{
+            border-radius:6px 0px 0px 6px;
+        }
+        .campaign-column-product-list-section .buy-now-and-add .btn-add{
+            border-radius:0px 6px 6px 0px;
+            gap:5px;
+        }
+        .campaign-column-product-list-section .buy-now-and-add .btn-add img{
+            width:13px;
+        }
+        .campaign-column-product-list-section .learn-more-button{
+            border-radius:6px;
+            height:38px;
+            width:100%;
+        }
+
+    }
+
+    /* ipad Air */
+    @media only screen 
+    and (min-device-width : 768px) 
+    and (max-device-width : 1024px){
+    }
+
+{% endstyle %}
+<div class="container section-content 
+    {% if section.settings.nav_title != blank %} section-scroll
+    {% else %}
+      {% if section.settings.enabled_section_child_scroll %} section-scroll
+       {% endif -%}
+    {% endif %}" 
+
+    {% if section.settings.nav_title != blank %}
+        data-scroll="{{ section.settings.nav_title | handleize }}"
+    {% endif %} 
+    {% if section.settings.enabled_section_child_scroll %}
+        data-child-scroll="{{ section.settings.section_scroll_nav | handleize }}"
+    {% endif %}> 
+    
+    <div class="pb-lg-5 pb-md-5 pb-sm-4">
+        <h2 class="section-heading pp-semibold f-white title-sm text-center">
+            {{ section.settings.heading }}
+        </h2>
+    </div>
+    <div class="view-more-product-link d-flex justify-content-lg-end justify-content-md-end justify-content-sm-center">
+        <a class=""> 
+            <span class="pp-regular body-xl f-white d-lg-block d-md-block d-sm-none">View More Products >></span>
+            <span class="pp-regular body f-white d-lg-none d-md-none d-sm-block">View More Products >></span>
+        </a>
+    </div>
+
+    <div class="column-product-list-container pt-4">
+        <div class="row">
+            
+            {% for block in section.blocks %}
+                <div class="col-6 col-md-6 col-lg-6">
+                    <div class="column-product-item">
+                        <div class="featured-image">
+                            <img src="{{ block.settings.featured_image | img_url: 'master' }}" width="100%" height="100%">
+                        </div>
+                        <div class="product-details">
+                            <div class="top-content">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <p tabindex="0" 
+                                        class="prorw_preview_badge_setup d-block pb-1" 
+                                        id="prorw_preview_badge_id_{{ block.settings.product.id }}" 
+                                        data-block.settings.product-id="{{ block.settings.product.id }}" 
+                                        data-average-ratings="{% if block.settings.product.metafields.proviews.averageRatings != blank %}{{ block.settings.product.metafields.proviews.averageRatings}}{% else %}0{% endif %}" 
+                                        data-count="{% if block.settings.product.metafields.proviews.totalReviewCount != blank %}{{ block.settings.product.metafields.proviews.totalReviewCount}}{% else %}0{% endif %}"> 
+                                    </p> 
+                                    <div class="wishlist-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="35.999" height="31.29" viewBox="0 0 35.999 31.29">
+                                            <path d="m34.632 15.965 1.676-1.682a9.374 9.374 0 0 1 13.538 0 9.987 9.987 0 0 1 0 13.839l-13.538 13.84a2.31 2.31 0 0 1-3.354 0L19.418 28.121a9.985 9.985 0 0 1 0-13.839 9.37 9.37 0 0 1 13.536 0l1.677 1.682Zm13.537 10.472a7.51 7.51 0 0 0 0-10.351 6.93 6.93 0 0 0-10.063 0l-2.639 2.529a1.153 1.153 0 0 1-1.674 0l-2.515-2.65a6.93 6.93 0 0 0-10.065 0 7.52 7.52 0 0 0 0 10.351l13.419 13.961z" transform="translate(-16.632 -11.393)" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="custom-label pb-1">
+                                    <span class="pp-semibold body-xl d-lg-block d-md-block d-sm-none">
+                                        INSTANT HEAT | INFINITE
+                                    </span>
+                                    <span class="pp-semibold body-xs d-lg-none d-md-none d-sm-block">
+                                        INSTANT HEAT | INFINITE
+                                    </span>
+                                </div>
+                                <a href="{{ block.settings.product.url }}" class="product-title d-block title-xs f-black pp-semibold pb-2 d-lg-block d-md-block d-sm-none">
+                                    {{ block.settings.product.title }}
+                                </a>
+                                <a href="{{ block.settings.product.url }}" class="product-title d-block body f-black pp-semibold pb-2 d-lg-none d-md-none d-sm-block">
+                                    {{ block.settings.product.title }}
+                                </a>
+
+                            </div>
+                            <div class="bottom-content">
+                                <div class="price-container pb-2 d-lg-flex d-md-flex d-sm-none" style="align-items:center !important;gap:8px !important;flex-direction:row !important;">
+                                    {% if block.settings.product.selected_or_first_available_variant.price != block.settings.product.selected_or_first_available_variant.compare_at_price %}
+                                        <div class="text-compare-price pp-regular pretitle-lg f-compare-price" style="order:1 !important;">
+                                            <s>{{ block.settings.product.selected_or_first_available_variant.compare_at_price | money }}</s>
+                                        </div>
+                                    {% endif %}
+                                    <div class="text-sale-price pp-semibold pretitle-xl f-main" style="order:2 !important;">
+                                        {{ block.settings.product.selected_or_first_available_variant.price | money }}
+                                    </div>
+                                </div>
+                                <div class="price-container pb-2 d-lg-none d-md-none d-sm-flex" style="align-items:center !important;gap:6px !important;flex-direction:row !important;">
+                                    {% if block.settings.product.selected_or_first_available_variant.price != block.settings.product.selected_or_first_available_variant.compare_at_price %}
+                                        <div class="text-compare-price pp-regular body-xs f-compare-price" style="order:1 !important;">
+                                            <s>{{ block.settings.product.selected_or_first_available_variant.compare_at_price | money }}</s>
+                                        </div>
+                                    {% endif %}
+                                    <div class="text-sale-price pp-bold body-sm f-main" style="order:2 !important;">
+                                        {{ block.settings.product.selected_or_first_available_variant.price | money }}
+                                    </div>
+                                </div>
+                                <div class="shop-pay-container pb-2">
+                                    <p class="pp-regular f-gray body-xl d-lg-block d-md-block d-sm-none shop-pay-text-desktop">
+                                        <span style="display:inline !important;">Pay in 4 interest-free installments of $30.00 with</span>
+                                        <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/45661_2x_7a6071bd-7096-4132-b066-66e804ca4273.png?v=1761060214" class="shop-pay-icon" style="display:inline-block !important;vertical-align:middle !important;height:20px !important;width:auto !important;margin:0 !important;">
+                                    </p>
+                                    <p class="pp-regular f-gray body-sm d-lg-none d-md-none d-sm-block shop-pay-text-mobile">
+                                        <span style="display:inline !important;">Pay in 4 interest-free installments of $30.00 with</span>
+                                        <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/45661_2x_7a6071bd-7096-4132-b066-66e804ca4273.png?v=1761060214" class="shop-pay-icon" style="display:inline-block !important;vertical-align:middle !important;height:14px !important;width:auto !important;margin:0 !important;">
+                                    </p>
+                                </div>
+                                <div class="button-container">
+                                    <div class="buy-now-and-add">
+                                        <a href="{{ block.settings.product.url }}" class="btn-buy-now">
+                                            <span class="pp-semibold f-white body-xl d-lg-inline d-md-inline d-sm-none">Buy Now</span>
+                                            <span class="pp-semibold f-white body-sm d-lg-none d-md-none d-sm-inline">Buy Now</span>
+                                        </a>
+                                        <button type="button" 
+                                                class="btn-add ajax-add-cart-column" 
+                                                data-variant-id="{{ block.settings.product.selected_or_first_available_variant.id }}"
+                                                data-product-title="{{ block.settings.product.title | escape }}">
+                                            <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/76274_2x_d16fe5a8-ac81-452f-b21a-cba27f596eb7.png?v=1758116435" class="icon-atc" width="23" height="23" alt="Add to cart">
+                                            <span class="pp-semibold f-white body-xl d-lg-inline d-md-inline d-sm-none">Add</span>
+                                            <span class="pp-semibold f-white body-sm d-lg-none d-md-none d-sm-inline">Add</span>
+                                        </button>
+                                    </div>
+                                    <a href="{{ block.settings.product.url }}" class="learn-more-button">
+                                        <span class="pp-semibold f-main body-xl d-lg-inline d-md-inline d-sm-none">Learn More</span>
+                                        <span class="pp-semibold f-main body-sm d-lg-none d-md-none d-sm-inline">Learn More</span>
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================
+// 产品详情弹窗系统 for Column Product List Section
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('[Column Product List] Script loaded');
+    
+    // ========== 1. 创建弹窗结构 ==========
+    if (!document.querySelector('#product-detail-modal-column')) {
+        var modal = document.createElement('div');
+        modal.id = 'product-detail-modal-column';
+        modal.className = 'product-modal-column';
+        modal.innerHTML = `
+            <div class="product-modal-overlay-column"></div>
+            <div class="product-modal-container-column">
+                <button class="product-modal-close-column">&times;</button>
+                <div class="product-modal-content-column"></div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    var modal = document.querySelector('#product-detail-modal-column');
+    var modalContent = document.querySelector('.product-modal-content-column');
+    var closeBtn = document.querySelector('.product-modal-close-column');
+    var overlay = document.querySelector('.product-modal-overlay-column');
+
+    // ========== 2. 绑定 Add 按钮点击事件 ==========
+    var addToCartButtons = document.querySelectorAll('.campaign-column-product-list-section .ajax-add-cart-column');
+    console.log('[Column Product List] Found Add buttons:', addToCartButtons.length);
+    
+    addToCartButtons.forEach(function(button) {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('[Column Product List] Add button clicked!');
+            
+            var productTitle = this.closest('.column-product-item').querySelector('.product-title');
+            if (productTitle) {
+                var productUrl = productTitle.getAttribute('href');
+                var productHandle = productUrl.split('/products/')[1];
+                if (productHandle) {
+                    openModal(productHandle);
+                }
+            }
+        });
+    });
+
+    // ========== 3. 打开弹窗并加载产品详情 ==========
+    function openModal(productHandle) {
+        console.log('[Column Product List] Opening modal for product:', productHandle);
+        modal.style.display = 'flex';
+        document.body.classList.add('no-scroll', 'modal-open-column');
+        modalContent.innerHTML = '<div class="loading">Loading...</div>';
+
+        fetch('/products/' + productHandle + '?view=quick-view')
+            .then(function(response) { return response.text(); })
+            .then(function(html) {
+                modalContent.innerHTML = html;
+                cleanModalContent();
+                initModalAddToCart();
+            })
+            .catch(function(error) {
+                console.error('[Column Product List] Error:', error);
+                modalContent.innerHTML = '<p>Failed to load product details.</p>';
+            });
+    }
+
+    // ========== 4. 清理不需要的元素 ==========
+    function cleanModalContent() {
+        var elementsToRemove = [
+            '.breadcrumbs', '.product-single__description', '.product-reviews',
+            '.product-recommendations', '.recently-viewed', '.trust-badges'
+        ];
+        elementsToRemove.forEach(function(selector) {
+            var elements = modalContent.querySelectorAll(selector);
+            elements.forEach(function(el) { el.remove(); });
+        });
+    }
+
+    // ========== 5. 初始化弹窗内的 Add to Cart 功能 ==========
+    function initModalAddToCart() {
+        var addToCartForm = modalContent.querySelector('form[action*="/cart/add"]');
+        if (addToCartForm) {
+            addToCartForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var formData = new FormData(this);
+                fetch('/cart/add.js', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(function(response) { return response.json(); })
+                .then(function(data) {
+                    console.log('[Column Product List] Product added:', data);
+                    setTimeout(function() {
+                        closeModal();
+                    }, 1000);
+                })
+                .catch(function(error) {
+                    console.error('[Column Product List] Add to cart error:', error);
+                });
+            });
+        }
+    }
+
+    // ========== 6. 关闭弹窗 ==========
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.classList.remove('no-scroll', 'modal-open-column');
+        modalContent.innerHTML = '';
+    }
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+    if (overlay) {
+        overlay.addEventListener('click', closeModal);
+    }
+});
+</script>
+
+<style>
+/* ============================================
+   弹窗样式 for Column Product List
+   ============================================ */
+.product-modal-column {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-modal-overlay-column {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+.product-modal-container-column {
+    position: relative;
+    background: white;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    z-index: 2;
+    padding: 30px;
+}
+
+.product-modal-close-column {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    color: #333;
+    z-index: 10;
+    line-height: 1;
+}
+
+.product-modal-close-column:hover {
+    color: #C7370F;
+}
+
+.product-modal-content-column .loading {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+}
+
+/* 移动端适配 */
+@media only screen and (max-width: 768px) {
+    .product-modal-container-column {
+        width: 95%;
+        max-height: 85vh;
+        padding: 20px;
+    }
+    
+    .product-modal-close-column {
+        font-size: 28px;
+        top: 10px;
+        right: 10px;
+    }
+}
+
+body.modal-open-column {
+    overflow: hidden !important;
+}
+
+body.modal-open-column .campaign-column-product-list-section {
+    padding-right: var(--scrollbar-width, 0);
+}
+</style>
+
+{% schema %}
+    {
+        "class": "campaign-column-product-list-section",
+        "name": "Campaign Column Prod List",
+        "templates": ["page"],
+        "limit": 1, 
+        "settings": [
+            {
+                "type": "checkbox",
+                "id": "enabled_section_child_scroll",
+                "label": "Enabled Section Child Scroll"
+            },
+            {
+                "type": "text",
+                "id": "section_scroll_nav",
+                "label": "Section Scroll Nav",
+                "info": "Need to Enabled first Section Scroll"
+            },
+            {
+                "type": "text",
+                "id": "nav_title",
+                "label": "Navigation Title"
+            },
+            {
+                "type": "image_picker",
+                "id": "heading_element",
+                "label": "Heading Element"
+            },
+            {
+                "type": "text",
+                "id": "heading",
+                "label": "Heading",
+                "default": "New Arrivals"
+            }
+        ],
+        "blocks": [
+            {
+                "type": "product",
+                "name": "Product",
+                "settings": [
+                    {
+                        "type": "image_picker",
+                        "id": "featured_image",
+                        "label": "Featured Image"
+                    },
+                    {
+                        "type": "product",
+                        "id": "product",
+                        "label": "Product"
+                    }
+                ]
+            }
+        ],
+        "presets" :[{
+            "name" : "Campaign Column Prod List"
+        }]
+    }
+  {% endschema %} 

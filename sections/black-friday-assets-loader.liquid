@@ -1,0 +1,55 @@
+{% comment %}
+  Black Friday Assets Loader
+  黑五活动页面资源加载器 - 只加载必要的CSS和JS
+{% endcomment %}
+
+{{ 'black-friday-responsive.css' | asset_url | stylesheet_tag }}
+
+<style>
+/* 确保页面不会出现横向滚动条 */
+body.black-friday-page {
+  overflow-x: hidden;
+}
+
+body.black-friday-page * {
+  box-sizing: border-box;
+}
+
+/* 平滑滚动 */
+html.black-friday-page {
+  scroll-behavior: smooth;
+}
+</style>
+
+<script>
+// 为body添加黑五页面标识class
+document.addEventListener('DOMContentLoaded', function() {
+  document.body.classList.add('black-friday-page');
+  document.documentElement.classList.add('black-friday-page');
+});
+</script>
+
+{% schema %}
+{
+  "name": "Black Friday Assets",
+  "tag": "section",
+  "class": "black-friday-assets-loader",
+  "settings": [
+    {
+      "type": "header",
+      "content": "黑五活动页面资源加载"
+    },
+    {
+      "type": "paragraph",
+      "content": "此section用于加载黑五活动页面所需的CSS和JavaScript资源。请将此section放在页面的最顶部。"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Black Friday Assets Loader",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,1358 @@
+{%- liquid
+  assign countdown_date = section.settings.countdown_end_date
+  assign countdown_time = section.settings.countdown_end_time
+  
+  if countdown_date != blank and countdown_time != blank
+    assign end_datetime = countdown_date | append: ' ' | append: countdown_time
+  elsif countdown_date != blank
+    assign end_datetime = countdown_date | append: ' 23:59:59'
+  else
+    assign end_datetime = '2024-12-31 23:59:59'
+  endif
+-%}
+
+<div id="flash_sale" class="flash-sale" 
+     {% if section.settings.background_image %}
+       style="background-image: url('{{ section.settings.background_image | image_url: width: 1920 }}'); background-size: cover; background-position: center; background-repeat: no-repeat;"
+     {% endif %}>
+  <div class="flash-sale-overlay"></div>
+  <div class="flash-sale-container">
+    <!-- Section Header -->
+    <div class="flash-sale-section-header">
+      <div class="flash-sale-header-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.0001 1.99805L13.2301 7.75805L15.7901 4.56805L14.5601 10.328L19.4301 8.51805L16.1801 12.708L21.5601 13.938L16.0001 15.268L19.2501 19.458L14.3801 17.648L14.5601 23.408L12.0001 19.218L9.44009 23.408L9.62009 17.648L4.75009 19.458L8.00009 15.268L2.44009 13.938L7.82009 12.708L4.57009 8.51805L9.44009 10.328L8.21009 4.56805L10.7701 7.75805L12.0001 1.99805Z"/>
+        </svg>
+      </div>
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+
+    <!-- Main Content Card -->
+    <div class="main-card">
+      <!-- Left Panel: Flash Sale Info -->
+      <div class="flash-sale-panel">
+        <div class="flash-sale-header">
+          {% if section.settings.flash_sale_image %}
+            <div class="flash-sale-image-container">
+              <img src="{{ section.settings.flash_sale_image | image_url: width: 600 }}" 
+                   alt="Flash Sale"
+                   class="flash-sale-image"
+                   width="600"
+                   height="300"
+                   loading="lazy">
+            </div>
+          {% else %}
+            <div class="flash-sale-title-wrapper">
+              <div class="flash-sale-title-row">
+                <span class="megaphone-icon">📣</span>
+                <h1 class="flash-title">FLASH</h1>
+                <span class="star-icon">⭐</span>
+              </div>
+              <div class="flash-sale-title-row">
+                <h1 class="sale-title">SALE</h1>
+                <div class="lightning-icons">
+                  <span class="lightning">⚡</span>
+                  <span class="lightning">⚡</span>
+                </div>
+                <div class="discount-tag">
+                  <span class="discount-symbol">%</span>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-section">
+          <p class="countdown-label">Limited-Time Offer :</p>
+          <div class="countdown-timer" data-end-date="{{ end_datetime }}">
+            <div class="countdown-item">
+              <span class="countdown-number" data-days>30</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <span class="countdown-separator">:</span>
+            <div class="countdown-item">
+              <span class="countdown-number" data-hours>24</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <span class="countdown-separator">:</span>
+            <div class="countdown-item">
+              <span class="countdown-number" data-minutes>60</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <span class="countdown-separator">:</span>
+            <div class="countdown-item">
+              <span class="countdown-number" data-seconds>60</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+        </div>
+        </div>
+
+        <!-- Email Subscription -->
+        <div class="email-subscription">
+          <p class="subscription-text">Get Notified On More Deals</p>
+          <form class="subscription-form" action="/contact#contact_form" method="post" accept-charset="UTF-8">
+            <input type="hidden" name="form_type" value="customer">
+            <input type="hidden" name="utf8" value="✓">
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="form-group">
+              <input type="email" 
+                     name="contact[email]" 
+                     placeholder="{{ section.settings.email_placeholder }}"
+                     class="email-input"
+                     required>
+              <button type="submit" class="subscribe-btn">
+                {{ section.settings.subscribe_button_text }}
+              </button>
+        </div>
+          </form>
+      </div>
+    </div>
+    
+      <!-- Right Panel: Product Carousel -->
+      <div class="product-carousel-panel">
+        <div class="product-carousel" data-carousel>
+          <div class="product-track">
+      {% for block in section.blocks %}
+              {% assign product = block.settings.product %}
+        {% if product %}
+                <div class="product-card" {{ block.shopify_attributes }} data-product-id="{{ product.id }}" data-product-handle="{{ product.handle }}" data-product-url="{{ product.url }}">
+                  <!-- Product Image -->
+                  <div class="product-image-container clickable-area">
+                    {% if product.featured_image %}
+                      <img src="{{ product.featured_image | image_url: width: 400 }}" 
+                           alt="{{ product.title }}"
+                           class="product-image"
+                           width="400"
+                           height="500"
+                           loading="lazy">
+                    {% else %}
+                      <div class="product-placeholder">
+                        <div class="placeholder-icon">📦</div>
+                        <p>No Image</p>
+            </div>
+                    {% endif %}
+                    
+                    <!-- Discount Tag -->
+                    {% if block.settings.discount_percentage != blank %}
+                      <div class="product-discount-tag">{{ block.settings.discount_percentage }}% OFF</div>
+                    {% endif %}
+                    
+                    <!-- NEW Tag -->
+                    {% if block.settings.show_new_tag %}
+                      <div class="product-new-tag">NEW</div>
+                {% endif %}
+              </div>
+                  
+                  <div class="product-details-wrapper">
+                  <!-- Color Options (Product Variants) -->
+                  {% if product.options_with_values.size > 0 %}
+                    {% assign color_option_index = '' %}
+                    {% assign size_option_index = '' %}
+                    
+                    {% for option in product.options_with_values %}
+                      {% assign option_name_downcase = option.name | downcase %}
+                      {% if option_name_downcase contains 'color' or option_name_downcase contains 'colour' %}
+                        {% assign color_option_index = forloop.index0 %}
+                      {% endif %}
+                      {% if option_name_downcase contains 'size' %}
+                        {% assign size_option_index = forloop.index0 %}
+                      {% endif %}
+                    {% endfor %}
+                    
+                    <!-- Color Swatches -->
+                    {% if color_option_index != '' %}
+                      {% assign color_option = product.options_with_values[color_option_index] %}
+                      <div class="color-options">
+                        <span class="option-label">Color:</span>
+                        <div class="color-swatches-container">
+                        {% assign displayed_colors = '' %}
+                        {% for variant in product.variants %}
+                          {% assign color_value = variant.options[color_option_index] %}
+                          {% unless displayed_colors contains color_value %}
+                            {% assign displayed_colors = displayed_colors | append: '|' | append: color_value %}
+                            {% assign color_downcase = color_value | downcase | replace: ' ', '' %}
+                            {% assign color_hex = '' %}
+                            
+                            {% case color_downcase %}
+                              {% when 'black' %}
+                                {% assign color_hex = '#000000' %}
+                              {% when 'white' %}
+                                {% assign color_hex = '#FFFFFF' %}
+                              {% when 'red' %}
+                                {% assign color_hex = '#DC143C' %}
+                              {% when 'blue' %}
+                                {% assign color_hex = '#1E90FF' %}
+                              {% when 'navy' %}
+                                {% assign color_hex = '#001F3F' %}
+                              {% when 'navyblue' %}
+                                {% assign color_hex = '#001F3F' %}
+                              {% when 'darkblue' %}
+                                {% assign color_hex = '#00008B' %}
+                              {% when 'lightblue' %}
+                                {% assign color_hex = '#87CEEB' %}
+                              {% when 'green' %}
+                                {% assign color_hex = '#228B22' %}
+                              {% when 'darkgreen' %}
+                                {% assign color_hex = '#006400' %}
+                              {% when 'olive' %}
+                                {% assign color_hex = '#556B2F' %}
+                              {% when 'yellow' %}
+                                {% assign color_hex = '#FFD700' %}
+                              {% when 'orange' %}
+                                {% assign color_hex = '#FF8C00' %}
+                              {% when 'pink' %}
+                                {% assign color_hex = '#FF69B4' %}
+                              {% when 'purple' %}
+                                {% assign color_hex = '#9370DB' %}
+                              {% when 'grey', 'gray' %}
+                                {% assign color_hex = '#808080' %}
+                              {% when 'lightgrey', 'lightgray' %}
+                                {% assign color_hex = '#D3D3D3' %}
+                              {% when 'darkgrey', 'darkgray' %}
+                                {% assign color_hex = '#696969' %}
+                              {% when 'brown' %}
+                                {% assign color_hex = '#8B4513' %}
+                              {% when 'beige' %}
+                                {% assign color_hex = '#F5F5DC' %}
+                              {% when 'khaki' %}
+                                {% assign color_hex = '#C3B091' %}
+                              {% when 'tan' %}
+                                {% assign color_hex = '#D2B48C' %}
+                              {% when 'cream' %}
+                                {% assign color_hex = '#FFFDD0' %}
+                              {% when 'silverpine' %}
+                                {% assign color_hex = '#8B9D83' %}
+                              {% when 'silver' %}
+                                {% assign color_hex = '#C0C0C0' %}
+                              {% when 'gold' %}
+                                {% assign color_hex = '#FFD700' %}
+                              {% else %}
+                                {% if color_downcase contains '#' %}
+                                  {% assign color_hex = color_downcase %}
+                                {% else %}
+                                  {% assign color_hex = '#999999' %}
+                                {% endif %}
+                            {% endcase %}
+                            
+                            <div class="color-swatch variant-option" 
+                                 data-variant-id="{{ variant.id }}"
+                                 data-color="{{ color_value }}"
+                                 data-color-name="{{ color_value }}"
+                                 data-product-id="{{ product.id }}"
+                                 style="background-color: {{ color_hex }}; {% if color_hex == '#FFFFFF' or color_hex == '#F5F5DC' or color_hex == '#FFFDD0' %}border: 1px solid #ddd;{% endif %}"
+                                 title="{{ color_value }}">
+                            </div>
+                          {% endunless %}
+                        {% endfor %}
+                        </div>
+                      </div>
+                    {% endif %}
+                    
+                    <!-- Size Options -->
+                    {% if size_option_index != '' %}
+                      {% assign size_option = product.options_with_values[size_option_index] %}
+                      <div class="size-options">
+                        <span class="option-label">Size:</span>
+                        {% assign displayed_sizes = '' %}
+                        {% for variant in product.variants %}
+                          {% assign size_value = variant.options[size_option_index] %}
+                          {% unless displayed_sizes contains size_value %}
+                            {% assign displayed_sizes = displayed_sizes | append: '|' | append: size_value %}
+                            <button class="size-option variant-option" 
+                                    data-variant-id="{{ variant.id }}"
+                                    data-size="{{ size_value }}"
+                                    data-product-id="{{ product.id }}"
+                                    type="button">
+                              {{ size_value }}
+                            </button>
+                          {% endunless %}
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  {% endif %}
+
+                  <!-- Product Rating -->
+                  <div class="product-rating">
+                    <div class="stars">
+                      {% for i in (1..5) %}
+                        <span class="star">★</span>
+                      {% endfor %}
+                    </div>
+                    <span class="rating-count">{{ product.metafields.reviews.rating_count | default: '586' }}</span>
+                  </div>
+
+                  <!-- Product Info -->
+                  <div class="product-info clickable-area">
+                    <div class="product-brand">{{ product.vendor | default: block.settings.product_brand }}</div>
+                    <h3 class="product-title">{{ product.title }}</h3>
+                    
+                    <!-- Price -->
+                    <div class="product-price">
+                      <span class="current-price">{{ product.price | money }}</span>
+                      {% if product.compare_at_price > product.price %}
+                        <span class="original-price">{{ product.compare_at_price | money }}</span>
+                      {% endif %}
+                    </div>
+            </div>
+
+                  <!-- Add Button -->
+                  <button class="add-button" 
+                          data-product-id="{{ product.id }}"
+                          data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z" fill="currentColor"/>
+                    </svg>
+                    <span class="button-text">Add</span>
+                    <span class="loading-text" style="display: none;">Adding...</span>
+                  </button>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+        <!-- Carousel Navigation -->
+        <button class="carousel-nav carousel-prev" aria-label="Previous products">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="carousel-nav carousel-next" aria-label="Next products">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.59 16.59L10 18L16 12L10 6L8.59 7.41L13.17 12L8.59 16.59Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* 确保 Flash Sale 样式不影响其他部分 */
+.flash-sale * {
+  box-sizing: border-box;
+}
+
+.flash-sale {
+  padding: 40px 0;
+  background: #2d2d2d;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.flash-sale-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.flash-sale-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 150px; /* 左右两侧150px */
+  position: relative;
+  z-index: 2;
+}
+
+.flash-sale-section-header {
+  text-align: center;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+
+.flash-sale-image-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.flash-sale-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.flash-sale-header-icon {
+  color: #ff6b35;
+}
+
+.flash-sale .section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: white;
+}
+
+.main-card {
+  background: #f8f6f0;
+  border-radius: 20px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  margin-top: 137px; /* 产品距离title的div 137px */
+}
+
+/* Left Panel Styles */
+.flash-sale-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flash-sale-header {
+  margin-bottom: 20px;
+}
+
+.flash-sale-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.flash-sale-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flash-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ff6b35;
+  margin: 0;
+  line-height: 1;
+}
+
+.sale-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ff6b35;
+  margin: 0;
+  line-height: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.megaphone-icon {
+  font-size: 1.5rem;
+}
+
+.star-icon {
+  font-size: 1.2rem;
+}
+
+.lightning-icons {
+  display: flex;
+  gap: 2px;
+}
+
+.lightning {
+  color: #ffd700;
+  font-size: 1.2rem;
+}
+
+.discount-tag {
+  width: 28px;
+  height: 28px;
+  background: #ff6b35;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.countdown-section {
+  margin-bottom: 15px;
+}
+
+.countdown-label {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.countdown-item {
+  background: white;
+  border-radius: 6px;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 55px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+.countdown-number {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ff6b35;
+  line-height: 1;
+}
+
+.countdown-item .countdown-label {
+  font-size: 0.65rem;
+  color: #666;
+  margin: 2px 0 0 0;
+  text-transform: uppercase;
+}
+
+.countdown-separator {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.email-subscription {
+  margin-top: -5px;
+}
+
+.subscription-text {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0 0 10px 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 300px;
+}
+
+.email-input {
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: border-color 0.3s ease;
+}
+
+.email-input:focus {
+  outline: none;
+  border-color: #ff6b35;
+}
+
+.subscribe-btn {
+  padding: 10px 16px;
+  background: #ff6b35;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.subscribe-btn:hover {
+  background: #e55a2b;
+  transform: translateY(-2px);
+}
+
+/* Right Panel Styles */
+.flash-sale .product-carousel-panel {
+  position: relative;
+}
+
+.flash-sale .product-carousel {
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.flash-sale .product-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 20px;
+}
+
+.flash-sale .product-card {
+  flex: 0 0 calc(50% - 10px);
+  background: white;
+  border-radius: 12px;
+  padding: 0;
+  position: relative;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.flash-sale .product-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.flash-sale .product-image-container {
+  position: relative;
+  margin-bottom: 0;
+}
+
+.flash-sale .product-image {
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  border-radius: 0;
+  padding: 10px;
+}
+
+.flash-sale .product-placeholder {
+  width: 100%;
+  height: 200px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  text-align: center;
+}
+
+.flash-sale .placeholder-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.flash-sale .product-discount-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff6b35;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.flash-sale .product-new-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #f8f6f0;
+  color: #333;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.flash-sale .option-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+.flash-sale .product-details-wrapper {
+  padding: 15px;
+}
+
+.flash-sale .color-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.flash-sale .color-swatches-container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.flash-sale .size-options {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.flash-sale .color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.flash-sale .color-swatch:hover {
+  border-color: #ff6b35;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 3px 6px rgba(255, 107, 53, 0.3);
+}
+
+.flash-sale .color-swatch.selected {
+  border-color: #ff6b35;
+  border-width: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(255, 107, 53, 0.4);
+}
+
+.flash-sale .size-option {
+  padding: 8px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  background: white;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 45px;
+  text-align: center;
+}
+
+.flash-sale .size-option:hover {
+  border-color: #ff6b35;
+}
+
+.flash-sale .size-option.selected {
+  border-color: #ff6b35;
+  border-width: 3px;
+  color: #ff6b35;
+  background: white;
+}
+
+.flash-sale .variant-option {
+  cursor: pointer;
+}
+
+.flash-sale .clickable-area {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.flash-sale .clickable-area:hover {
+  opacity: 0.8;
+}
+
+.more-colors {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #666;
+  border: 2px solid #e0e0e0;
+}
+
+.flash-sale .product-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.flash-sale .stars {
+  display: flex;
+  gap: 2px;
+}
+
+.flash-sale .star {
+  color: #ff6b35;
+  font-size: 1rem;
+}
+
+.flash-sale .rating-count {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.flash-sale .product-info {
+  margin-bottom: 15px;
+}
+
+.flash-sale .product-brand {
+  font-size: 0.75rem;
+  color: #999;
+  margin-bottom: 6px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.flash-sale .product-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.flash-sale .product-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flash-sale .current-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.flash-sale .original-price {
+  font-size: 1rem;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.flash-sale .add-button {
+  width: 100%;
+  padding: 10px;
+  background: #ff6b35;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flash-sale .add-button:hover {
+  background: #e55a2b;
+  transform: translateY(-2px);
+}
+
+/* Carousel Navigation */
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background: #ff6b35;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.carousel-nav:hover {
+  background: #e55a2b;
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+}
+
+.carousel-prev {
+  left: -24px;
+}
+
+.carousel-next {
+  right: -24px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .flash-sale-container {
+    padding: 0 20px; /* 移动端减少左右间距 */
+  }
+  
+  .flash-sale-image-container {
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  
+  .flash-sale-image {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .main-card {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+    gap: 30px;
+    margin-top: 50px; /* 移动端减少顶部间距 */
+  }
+  
+  .flash-title, .sale-title {
+    font-size: 2.5rem;
+  }
+  
+  .countdown-timer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .countdown-item {
+    min-width: 60px;
+    padding: 12px 15px;
+  }
+  
+  .countdown-number {
+    font-size: 1.5rem;
+  }
+  
+  .product-card {
+    flex: 0 0 100%;
+  }
+  
+  .carousel-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .flash-sale {
+    padding: 40px 0;
+  }
+  
+  .main-card {
+    padding: 20px 15px;
+  }
+  
+  .flash-title, .sale-title {
+    font-size: 2rem;
+  }
+  
+  .countdown-item {
+    min-width: 50px;
+    padding: 10px 12px;
+  }
+  
+  .countdown-number {
+    font-size: 1.2rem;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Countdown Timer
+  const countdownTimer = document.querySelector('.countdown-timer');
+  if (countdownTimer) {
+    const endDate = countdownTimer.dataset.endDate;
+    
+    if (endDate && endDate.trim() !== '') {
+      console.log('Countdown end date:', endDate);
+      const endTime = new Date(endDate).getTime();
+      
+      // 检查日期是否有效
+      if (isNaN(endTime)) {
+        console.error('Invalid countdown date:', endDate);
+        return;
+      }
+      
+      console.log('Countdown end time:', new Date(endTime));
+      
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const timeLeft = endTime - now;
+        
+        if (timeLeft < 0) {
+          countdownTimer.innerHTML = '<div class="countdown-expired">Sale Ended!</div>';
+          return;
+        }
+        
+        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+        
+        const daysEl = countdownTimer.querySelector('[data-days]');
+        const hoursEl = countdownTimer.querySelector('[data-hours]');
+        const minutesEl = countdownTimer.querySelector('[data-minutes]');
+        const secondsEl = countdownTimer.querySelector('[data-seconds]');
+        
+        if (daysEl) daysEl.textContent = days.toString().padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+      }
+      
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    } else {
+      console.warn('No countdown date set');
+    }
+  }
+  
+  // Product Carousel
+  const carousel = document.querySelector('[data-carousel]');
+  if (carousel) {
+    const track = carousel.querySelector('.product-track');
+    const cards = carousel.querySelectorAll('.product-card');
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+    
+    let currentSlide = 0;
+    const totalSlides = cards.length;
+    const cardsPerView = window.innerWidth <= 768 ? 1 : 2;
+    
+    function updateCarousel() {
+      const translateX = -(currentSlide * (100 / cardsPerView));
+      track.style.transform = `translateX(${translateX}%)`;
+    }
+    
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % Math.ceil(totalSlides / cardsPerView);
+      updateCarousel();
+    }
+    
+    function prevSlide() {
+      currentSlide = currentSlide === 0 ? Math.ceil(totalSlides / cardsPerView) - 1 : currentSlide - 1;
+      updateCarousel();
+    }
+    
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+    
+    // Auto-play
+    if (totalSlides > cardsPerView) {
+      setInterval(nextSlide, 5000);
+    }
+  }
+  
+  // Color Selection - Updates available sizes via AJAX
+  document.querySelectorAll('.color-swatch').forEach(function(colorSwatch) {
+    colorSwatch.addEventListener('click', function() {
+      const productCard = this.closest('.product-card');
+      const productHandle = productCard.dataset.productHandle;
+      const selectedColor = this.dataset.color;
+      
+      // Remove selected from all colors
+      productCard.querySelectorAll('.color-swatch').forEach(function(opt) {
+        opt.classList.remove('selected');
+      });
+      this.classList.add('selected');
+      
+      console.log('Color selected:', selectedColor);
+      
+      // Fetch product data to get variants for this color
+      fetch('/products/' + productHandle + '.js')
+        .then(response => response.json())
+        .then(productData => {
+          console.log('Product data:', productData);
+          
+          // Find color option index
+          let colorOptionIndex = -1;
+          let sizeOptionIndex = -1;
+          
+          productData.options.forEach((option, index) => {
+            const optionNameLower = option.toLowerCase();
+            if (optionNameLower.includes('color') || optionNameLower.includes('colour')) {
+              colorOptionIndex = index;
+            }
+            if (optionNameLower.includes('size')) {
+              sizeOptionIndex = index;
+            }
+          });
+          
+          console.log('Color index:', colorOptionIndex, 'Size index:', sizeOptionIndex);
+          
+          // Get available sizes for selected color
+          const sizeOptionsContainer = productCard.querySelector('.size-options');
+          if (sizeOptionsContainer && colorOptionIndex >= 0 && sizeOptionIndex >= 0) {
+            const availableSizes = new Set();
+            const sizeVariantMap = {};
+            
+            productData.variants.forEach(variant => {
+              if (variant.options[colorOptionIndex] === selectedColor && variant.available) {
+                const size = variant.options[sizeOptionIndex];
+                availableSizes.add(size);
+                sizeVariantMap[size] = variant.id;
+              }
+            });
+            
+            console.log('Available sizes for', selectedColor, ':', Array.from(availableSizes));
+            
+            // Update size buttons
+            const sizeButtons = sizeOptionsContainer.querySelectorAll('.size-option');
+            sizeButtons.forEach(button => {
+              const buttonSize = button.dataset.size;
+              button.classList.remove('selected');
+              
+              if (availableSizes.has(buttonSize)) {
+                button.style.display = 'inline-block';
+                button.disabled = false;
+                button.style.opacity = '1';
+                button.dataset.variantId = sizeVariantMap[buttonSize];
+              } else {
+                button.style.display = 'none';
+              }
+            });
+            
+            // Auto-select first available size
+            const firstAvailableSize = sizeOptionsContainer.querySelector('.size-option:not([style*="display: none"])');
+            if (firstAvailableSize) {
+              firstAvailableSize.classList.add('selected');
+              productCard.querySelector('.add-button').dataset.variantId = firstAvailableSize.dataset.variantId;
+            }
+          }
+          
+          // Update product image if variant has image
+          const firstVariant = productData.variants.find(v => 
+            v.options[colorOptionIndex] === selectedColor && v.available
+          );
+          
+          if (firstVariant && firstVariant.featured_image) {
+            const productImage = productCard.querySelector('.product-image');
+            if (productImage) {
+              productImage.src = firstVariant.featured_image.src;
+            }
+          }
+        })
+        .catch(error => {
+          console.error('Error fetching product data:', error);
+        });
+    });
+  });
+  
+  // Size Selection - Only updates selected state, no AJAX
+  document.querySelectorAll('.size-option').forEach(function(sizeOption) {
+    sizeOption.addEventListener('click', function() {
+      const productCard = this.closest('.product-card');
+      
+      // Remove selected from all sizes
+      productCard.querySelectorAll('.size-option').forEach(function(opt) {
+        opt.classList.remove('selected');
+      });
+      this.classList.add('selected');
+      
+      // Update add button with this variant ID
+      const variantId = this.dataset.variantId;
+      productCard.querySelector('.add-button').dataset.variantId = variantId;
+      
+      console.log('Size selected, variant ID:', variantId);
+    });
+  });
+  
+  // Auto-select first available variant for each product
+  document.querySelectorAll('.product-card').forEach(function(card) {
+    const firstColor = card.querySelector('.color-swatch');
+    const firstSize = card.querySelector('.size-option');
+    
+    if (firstColor) {
+      firstColor.classList.add('selected');
+    }
+    if (firstSize) {
+      firstSize.classList.add('selected');
+    }
+  });
+  
+  // Clickable area - Navigate to product detail page with selected variant
+  document.querySelectorAll('.clickable-area').forEach(function(area) {
+    area.addEventListener('click', function(e) {
+      // Prevent navigation if clicking on variant options or add button
+      if (e.target.closest('.variant-option') || 
+          e.target.closest('.add-button') || 
+          e.target.closest('.color-swatch') || 
+          e.target.closest('.size-option')) {
+        return;
+      }
+      
+      const productCard = this.closest('.product-card');
+      const productUrl = productCard.dataset.productUrl;
+      const addButton = productCard.querySelector('.add-button');
+      const variantId = addButton ? addButton.dataset.variantId : '';
+      
+      if (productUrl) {
+        // Navigate to product page with variant parameter
+        if (variantId) {
+          window.location.href = productUrl + '?variant=' + variantId;
+        } else {
+          window.location.href = productUrl;
+        }
+      }
+    });
+  });
+  
+  // Add to Cart AJAX
+  document.querySelectorAll('.add-button').forEach(function(button) {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const productId = this.dataset.productId;
+      const variantId = this.dataset.variantId;
+      const buttonText = this.querySelector('.button-text');
+      const loadingText = this.querySelector('.loading-text');
+      
+      // Show loading state
+      buttonText.style.display = 'none';
+      loadingText.style.display = 'inline';
+      this.disabled = true;
+      
+      // Prepare form data
+      const formData = {
+        'items': [{
+          'id': parseInt(variantId),
+          'quantity': 1
+        }]
+      };
+      
+      // AJAX request to add to cart
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        // Success - show success message
+        buttonText.textContent = 'Added!';
+        buttonText.style.display = 'inline';
+        loadingText.style.display = 'none';
+        this.style.background = '#28a745';
+        
+        // Reset after 2 seconds
+        setTimeout(() => {
+          buttonText.textContent = 'Add';
+          buttonText.style.display = 'inline';
+          loadingText.style.display = 'none';
+          this.style.background = '#ff6b35';
+          this.disabled = false;
+        }, 2000);
+        
+        // Update cart count if cart drawer exists
+        if (typeof window.updateCartCount === 'function') {
+          window.updateCartCount();
+        }
+      })
+      .catch(error => {
+        console.error('Error adding to cart:', error);
+        
+        // Error - show error message
+        buttonText.textContent = 'Error';
+        buttonText.style.display = 'inline';
+        loadingText.style.display = 'none';
+        this.style.background = '#dc3545';
+        
+        // Reset after 2 seconds
+        setTimeout(() => {
+          buttonText.textContent = 'Add';
+          buttonText.style.display = 'inline';
+          loadingText.style.display = 'none';
+          this.style.background = '#ff6b35';
+          this.disabled = false;
+        }, 2000);
+      });
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Flash Sale",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image",
+      "info": "Recommended size: 1920x1080px"
+    },
+    {
+      "type": "image_picker",
+      "id": "flash_sale_image",
+      "label": "Flash Sale Image",
+      "info": "Optional: Upload a custom Flash Sale banner image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Limited-Time Offer"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "Countdown End Date",
+      "info": "Format: YYYY-MM-DD"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_time",
+      "label": "Countdown End Time",
+      "info": "Format: HH:MM"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "subscribe_button_text",
+      "label": "Subscribe Button Text",
+      "default": "Get Notified"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Sale Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "text",
+          "id": "discount_percentage",
+          "label": "Discount Percentage",
+          "default": "50"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_new_tag",
+          "label": "Show NEW Tag",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Flash Sale"
+    }
+  ]
+}
+{% endschema %}

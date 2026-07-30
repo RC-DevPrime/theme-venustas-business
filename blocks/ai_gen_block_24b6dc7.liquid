@@ -1,0 +1,404 @@
+{% doc %}
+  @prompt
+    Add a minimum order quantity check in the cart page. When the total cart item quantity is less than 20 units, display a warning message in orange text saying "Please ensure the order meets the minimum of 20 units before checkout." and disable the checkout button (make it visually grayed out and non-clickable). When the total quantity reaches 20 or more, hide the warning message and re-enable the checkout button. This should work dynamically without page reload as quantities change.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-cart-min-qty-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .ai-cart-min-qty-warning-{{ ai_gen_id }} {
+    padding: {{ block.settings.warning_padding }}px;
+    background-color: {{ block.settings.warning_bg_color }};
+    border: {{ block.settings.warning_border_width }}px solid {{ block.settings.warning_border_color }};
+    border-radius: {{ block.settings.warning_border_radius }}px;
+    margin-bottom: {{ block.settings.warning_margin_bottom }}px;
+    display: none;
+  }
+
+  .ai-cart-min-qty-warning-{{ ai_gen_id }}.active {
+    display: block;
+  }
+
+  .ai-cart-min-qty-warning-text-{{ ai_gen_id }} {
+    color: {{ block.settings.warning_text_color }};
+    font-size: {{ block.settings.warning_font_size }}px;
+    font-weight: {{ block.settings.warning_font_weight }};
+    margin: 0;
+    text-align: {{ block.settings.warning_text_align }};
+  }
+
+  .ai-cart-min-qty-warning-icon-{{ ai_gen_id }} {
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .ai-cart-min-qty-warning-icon-{{ ai_gen_id }} svg {
+    width: {{ block.settings.warning_icon_size }}px;
+    height: {{ block.settings.warning_icon_size }}px;
+    fill: {{ block.settings.warning_text_color }};
+  }
+
+  .ai-cart-min-qty-checkout-disabled-{{ ai_gen_id }} {
+    opacity: {{ block.settings.disabled_opacity }};
+    pointer-events: none;
+    cursor: not-allowed;
+    filter: grayscale({{ block.settings.disabled_grayscale }}%);
+  }
+{% endstyle %}
+
+<cart-minimum-quantity-{{ ai_gen_id }}
+  class="ai-cart-min-qty-{{ ai_gen_id }}"
+  data-minimum-quantity="{{ block.settings.minimum_quantity }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-cart-min-qty-warning-{{ ai_gen_id }}" data-warning-message>
+    <p class="ai-cart-min-qty-warning-text-{{ ai_gen_id }}">
+      {% if block.settings.show_warning_icon %}
+        <span class="ai-cart-min-qty-warning-icon-{{ ai_gen_id }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+        </span>
+      {% endif %}
+      {{ block.settings.warning_message }}
+    </p>
+  </div>
+</cart-minimum-quantity-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CartMinimumQuantity{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.minimumQuantity = parseInt(this.dataset.minimumQuantity);
+        this.warningMessage = this.querySelector('[data-warning-message]');
+        this.checkoutButtons = [];
+      }
+
+      connectedCallback() {
+        this.findCheckoutButtons();
+        this.checkCartQuantity();
+        this.observeCartChanges();
+      }
+
+      findCheckoutButtons() {
+        const selectors = [
+          '[name="checkout"]',
+          '.cart__checkout-button',
+          '.cart__checkout',
+          'button[type="submit"][name="checkout"]',
+          'a[href="/checkout"]',
+          'a[href*="/checkouts/"]',
+          '.shopify-payment-button__button',
+          '.additional-checkout-buttons'
+        ];
+
+        selectors.forEach(selector => {
+          const buttons = document.querySelectorAll(selector);
+          buttons.forEach(button => {
+            if (!this.checkoutButtons.includes(button)) {
+              this.checkoutButtons.push(button);
+            }
+          });
+        });
+      }
+
+      checkCartQuantity() {
+        fetch('/cart.js')
+          .then(response => response.json())
+          .then(cart => {
+            const totalQuantity = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+            this.updateUI(totalQuantity);
+          })
+          .catch(error => {
+            console.error('Error fetching cart:', error);
+          });
+      }
+
+      updateUI(totalQuantity) {
+        const meetsMinimum = totalQuantity >= this.minimumQuantity;
+
+        if (meetsMinimum) {
+          this.warningMessage.classList.remove('active');
+          this.enableCheckoutButtons();
+        } else {
+          this.warningMessage.classList.add('active');
+          this.disableCheckoutButtons();
+        }
+      }
+
+      disableCheckoutButtons() {
+        this.checkoutButtons.forEach(button => {
+          button.classList.add('ai-cart-min-qty-checkout-disabled-{{ ai_gen_id }}');
+          button.setAttribute('aria-disabled', 'true');
+          
+          if (button.tagName === 'BUTTON') {
+            button.disabled = true;
+          }
+          
+          if (button.tagName === 'A') {
+            button.dataset.originalHref = button.href;
+            button.href = 'javascript:void(0);';
+          }
+        });
+      }
+
+      enableCheckoutButtons() {
+        this.checkoutButtons.forEach(button => {
+          button.classList.remove('ai-cart-min-qty-checkout-disabled-{{ ai_gen_id }}');
+          button.setAttribute('aria-disabled', 'false');
+          
+          if (button.tagName === 'BUTTON') {
+            button.disabled = false;
+          }
+          
+          if (button.tagName === 'A' && button.dataset.originalHref) {
+            button.href = button.dataset.originalHref;
+          }
+        });
+      }
+
+      observeCartChanges() {
+        document.addEventListener('cart:updated', () => {
+          this.checkCartQuantity();
+        });
+
+        const cartForm = document.querySelector('form[action="/cart"]');
+        if (cartForm) {
+          cartForm.addEventListener('change', () => {
+            setTimeout(() => {
+              this.checkCartQuantity();
+            }, 300);
+          });
+        }
+
+        const observer = new MutationObserver(() => {
+          this.checkCartQuantity();
+        });
+
+        const cartContainer = document.querySelector('.cart') || document.querySelector('[data-cart]') || document.body;
+        observer.observe(cartContainer, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['value']
+        });
+
+        setInterval(() => {
+          this.checkCartQuantity();
+        }, 2000);
+      }
+    }
+
+    customElements.define('cart-minimum-quantity-{{ ai_gen_id }}', CartMinimumQuantity{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Cart minimum quantity",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Minimum quantity"
+    },
+    {
+      "type": "range",
+      "id": "minimum_quantity",
+      "label": "Minimum order quantity",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Warning message"
+    },
+    {
+      "type": "text",
+      "id": "warning_message",
+      "label": "Warning text",
+      "default": "Please ensure the order meets the minimum of 20 units before checkout."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_warning_icon",
+      "label": "Show warning icon",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "warning_icon_size",
+      "label": "Icon size",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "warning_font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "warning_font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "select",
+      "id": "warning_text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Warning style"
+    },
+    {
+      "type": "color",
+      "id": "warning_text_color",
+      "label": "Text color",
+      "default": "#FF8C00"
+    },
+    {
+      "type": "color",
+      "id": "warning_bg_color",
+      "label": "Background color",
+      "default": "#FFF4E6"
+    },
+    {
+      "type": "color",
+      "id": "warning_border_color",
+      "label": "Border color",
+      "default": "#FFD699"
+    },
+    {
+      "type": "range",
+      "id": "warning_border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "warning_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "warning_padding",
+      "label": "Padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "warning_margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Disabled checkout button"
+    },
+    {
+      "type": "range",
+      "id": "disabled_opacity",
+      "label": "Opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+    },
+    {
+      "type": "range",
+      "id": "disabled_grayscale",
+      "label": "Grayscale",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cart minimum quantity"
+    }
+  ]
+}
+{% endschema %}

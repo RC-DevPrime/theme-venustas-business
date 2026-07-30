@@ -1,0 +1,279 @@
+{%- liquid
+assign current_variant = product.selected_or_first_available_variant
+ 
+assign new_badge_type = settings.new_badge_type | default: 'auto' 
+
+
+  assign new_badge = false
+  assign new_badge_limit = 30
+  assign date_difference = 'now' | date: '%s' | minus: product.published_at | date: '%s' | divided_by: 86400
+  if date_difference <= new_badge_limit
+    assign new_badge = true
+  else
+    for tag in product.tags
+      assign tag_handle = tag | handle
+      if tag_handle == 'new'
+        assign new_badge = true
+      endif
+    endfor
+  endif
+
+-%}
+<div class="product-item">
+    <div class="product-image mb-3" data-link="{{ product.url }}">
+        {% if current_variant.compare_at_price != current_variant.price %}
+            <span class="badge sale-badge " aria-hidden="true">
+                {%- if sale_badge_type == 'discount' -%}
+                    <span class="body-sm pp-semibold">
+                        {%- if badge_detail -%}
+                            {% comment %}{{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}% OFF{% endcomment %}
+                            ${{ current_variant.compare_at_price | minus: current_variant.price | times: 0.01 | round | ceil }} OFF
+                        {%- else -%}
+                            {% liquid 
+                                assign list_compare = product.variants | where: 'compare_at_price'
+                                assign compare = 0
+                                for variant in list_compare
+                                    assign saving = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+                                    if saving > compare
+                                        assign compare = saving
+                                    endif
+                                endfor
+                                if compare  < 1
+                                    assign compare = product.compare_at_price_min | minus: product.price_min | times: 100.0 | divided_by: product.compare_at_price_min | round
+                                endif
+                            %}
+                            -{{ compare | append: '%'}}
+                        {%- endif -%}
+                    </span>
+                {%- elsif sale_badge_type == 'text_discount' -%}
+                    <span class="body-sm pp-semibold">
+                        {%- if badge_detail -%}
+                            {{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}% OFF
+                        {%- else -%}
+                            {% liquid 
+                                assign list_compare = product.variants | where: 'compare_at_price'
+                                assign compare = 0
+                                for variant in list_compare
+                                    assign saving = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+                                    if saving > compare
+                                        assign compare = saving
+                                    endif
+                                endfor
+                                if compare  < 1
+                                    assign compare = product.compare_at_price_min | minus: product.price_min | times: 100.0 | divided_by: product.compare_at_price_min | round
+                                endif
+                            %}
+                            {{ compare | append: '%'}} OFF
+                        {%- endif -%}
+                    </span>
+                {%- else -%}
+                {%- endif -%}
+            </span>
+        {% endif %}
+        
+        {% if new_badge %}
+        <span class="badge new-badge" aria-hidden="true">
+            <span class="body pp-semibold">New</span>
+        </span>
+        {% endif %}
+
+
+        {% if product.variants.size > 1 %}
+        {% assign shown_values = "" %}
+        {% assign option_index_to_display = 0 %} 
+
+        {% for variant in product.variants %}
+            {% assign option_value = variant.options[option_index_to_display] %}
+
+            {% unless shown_values contains option_value %}
+            {%- liquid
+              # Find variant's second image in product.media array
+              assign variant_second_img = blank
+              if variant.image != blank
+                # Find the variant's featured media ID
+                assign variant_media_id = blank
+                if variant.featured_media
+                  assign variant_media_id = variant.featured_media.id
+                elsif variant.image
+                  assign variant_media_id = variant.image.id
+                endif
+                
+                # Find the variant's featured media in product.media and get the next image
+                if variant_media_id != blank
+                  assign found_index = -1
+                  for media in product.media
+                    if media.id == variant_media_id
+                      assign found_index = forloop.index0
+                    endif
+                  endfor
+                  
+                  # Get the next image media after the variant's featured media
+                  if found_index >= 0
+                    assign next_index = found_index | plus: 1
+                    assign media_count = product.media | size
+                    if next_index < media_count
+                      assign current_index = 0
+                      for media in product.media
+                        if current_index == next_index
+                          # Check if it's an image (not video or model)
+                          assign is_image_media = false
+                          if media.media_type == blank or media.media_type == 'image'
+                            assign is_image_media = true
+                          endif
+                          if is_image_media
+                            assign variant_second_img = media
+                          endif
+                        endif
+                        assign current_index = current_index | plus: 1
+                      endfor
+                    endif
+                  endif
+                endif
+              endif
+              
+              # If no variant second image found, use variant.image as fallback
+              if variant_second_img == blank
+                assign variant_second_img = variant.image
+              endif
+            -%}
+            <img 
+                class="{% if forloop.first %}active{% endif %}" 
+                data-variant="{{ variant.id }}" 
+                src="{{ variant.image | product_img_url: '600x' }}"
+                srcset="{{ variant_second_img | img_url: '400x' }} 400w,
+                        {{ variant_second_img | img_url: '600x' }} 600w,
+                        {{ variant_second_img | img_url: '800x' }} 800w"
+                sizes="(max-width: 768px) 50vw, 400px"
+                alt="{{ product.title | escape }}"
+                width="400"
+                height="400"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                {% if forloop.first %}fetchpriority="high"{% endif %}>
+            {% assign shown_values = shown_values | append: option_value | append: "," %}
+            {% endunless %}
+        {% endfor %}
+        {% else %}
+        <img class="active" 
+             src="{{ product.featured_image | img_url: '600x' }}"
+             srcset="{{ product.featured_image | img_url: '400x' }} 400w,
+                     {{ product.featured_image | img_url: '600x' }} 600w,
+                     {{ product.featured_image | img_url: '800x' }} 800w"
+             sizes="(max-width: 768px) 50vw, 400px"
+             alt="{{ product.title | escape }}"
+             width="400"
+             height="400"
+             loading="eager"
+             fetchpriority="high">
+        {% endif %}
+
+        {% if product.metafields.custom.product_card_hover_image != blank %}
+            <img class="hover-image" 
+                 src="{{ product.metafields.custom.product_card_hover_image | img_url: '600x' }}"
+                 alt="{{ product.title | escape }} - hover"
+                 width="400"
+                 height="400"
+                 loading="lazy">
+        {% elsif product.media.size > 1 %}
+            <img class="hover-image" 
+                 src="{{ product.media[1] | img_url: '600x' }}"
+                 alt="{{ product.title | escape }} - hover"
+                 width="400"
+                 height="400"
+                 loading="lazy">
+        {% endif %}
+
+    </div>
+    <div class="product-details position-relative">
+        {% assign index = 0 %}
+        {% assign option_index = 0 %}
+        {% assign color_option_size = 0 %}
+
+        {% for option in product.options_with_values %}
+            {% assign index = option_index | plus: 1 %}
+            {% assign _option = option.name | downcase %}
+            {% if _option == 'color' %}
+                {% assign color_option_size = option.values.size %}
+                {% assign option_index = index %}
+            {% endif %}
+        {% endfor %}
+
+        {% if option_index > 0 %}
+            <div class="block-variant-options pb-2">
+                {% render 'product-variant-colors', product: product %}
+            </div>
+        {% endif %}
+        {% if product.metafields.proviews.totalReviewCount != 0 %}
+            <div class="d-flex align-items-center justify-content-between ">
+                <p tabindex="0" 
+                    class="prorw_preview_badge_setup d-block pb-1" 
+                    id="prorw_preview_badge_id_{{ product.id }}" 
+                    data-product-id="{{ product.id }}" 
+                    data-average-ratings="{% if product.metafields.proviews.averageRatings != blank %}{{ product.metafields.proviews.averageRatings}}{% else %}0{% endif %}" 
+                    data-count="{% if product.metafields.proviews.totalReviewCount != blank %}{{ product.metafields.proviews.totalReviewCount}}{% else %}0{% endif %}"> 
+                </p> 
+                <div class="wishlist-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="35.999" height="31.29" viewBox="0 0 35.999 31.29">
+                        <path d="m34.632 15.965 1.676-1.682a9.374 9.374 0 0 1 13.538 0 9.987 9.987 0 0 1 0 13.839l-13.538 13.84a2.31 2.31 0 0 1-3.354 0L19.418 28.121a9.985 9.985 0 0 1 0-13.839 9.37 9.37 0 0 1 13.536 0l1.677 1.682Zm13.537 10.472a7.51 7.51 0 0 0 0-10.351 6.93 6.93 0 0 0-10.063 0l-2.639 2.529a1.153 1.153 0 0 1-1.674 0l-2.515-2.65a6.93 6.93 0 0 0-10.065 0 7.52 7.52 0 0 0 0 10.351l13.419 13.961z" transform="translate(-16.632 -11.393)" />
+                    </svg>
+                </div>
+            </div>
+        {% endif %}
+        <div class="custom-label pb-1">
+            <span class="pp-semibold body d-lg-block d-md-block d-sm-none">
+                FASHION | CONVENIENT
+            </span>
+            <span class="pp-semibold body-xs d-lg-none d-md-none d-sm-block">
+                FASHION | CONVENIENT
+            </span>
+        </div>
+        <a href="{{ product.url }}" class="product-title d-block pb-2">
+            <span class="d-lg-block d-md-block d-sm-none body-lg pp-bold">
+                {{ product.title }}
+            </span>
+            <span class="d-lg-none d-md-none d-sm-block body pp-semibold l-h-normal">
+                {{ product.title }}
+            </span>
+        </a>
+
+        <div class="footer-details">
+            <div class="price-container">
+                <div class="text-sale-price f-main d-flex">
+                    <div class="pp-bold body-lg d-lg-block d-md-block d-sm-none">
+                        {{ product.selected_or_first_available_variant.price | money }}
+                    </div>
+                    <div class="pp-bold body-sm d-lg-none d-md-none d-sm-block">
+                        {{ product.selected_or_first_available_variant.price | money }}
+                    </div>
+                </div>
+                {% if product.selected_or_first_available_variant.price != product.selected_or_first_available_variant.compare_at_price %}
+                    <div class="text-compare-price f-compare-price d-flex">
+                        <div class="pp-regular body d-lg-block d-md-block d-sm-none">
+                            {{ product.selected_or_first_available_variant.compare_at_price | money }}
+                        </div>
+                        <div class="pp-regular body-xs d-lg-none d-md-none d-sm-block">
+                            {{ product.selected_or_first_available_variant.compare_at_price | money }}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            
+            {% assign product_form_id = 'product-form-' | append: product.id %}
+            {% form 'product', product, id: product_form_id, class: 'product-atc-form form', novalidate: 'novalidate', data-type: 'add-to-cart-form', action: 'javascript:void(0)' %}
+                <input type="hidden" name="id" id="product-main-id" value="{{ product.selected_or_first_available_variant.id }}">
+                <div class="form-btn">
+                    <button type='submit' name="add" class="btn-atc btn btn-main" {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>
+                        <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/76274_2x_d16fe5a8-ac81-452f-b21a-cba27f596eb7.png?v=1758116435" 
+                             class="icon-atc"
+                             alt="Add to cart"
+                             width="20"
+                             height="20"
+                             loading="lazy">
+                        <span class="body-sm pp-semibold f-white">
+                                Add
+                        </span>
+                    </button>
+                </div>
+            {% endform %}
+        </div>
+    </div>
+</div>

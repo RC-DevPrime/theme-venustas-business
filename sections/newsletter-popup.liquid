@@ -1,0 +1,475 @@
+{%- liquid
+  assign countdown_date = section.settings.countdown_end_date
+  assign countdown_time = section.settings.countdown_end_time
+  assign end_datetime = countdown_date | append: ' ' | append: countdown_time
+-%}
+
+<div class="newsletter-popup" id="newsletter-popup">
+  <div class="popup-backdrop"></div>
+  <div class="popup-content">
+    <button class="popup-close" onclick="closeNewsletterPopup()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/>
+      </svg>
+    </button>
+    
+    <div class="popup-header">
+      <h2 class="popup-title">{{ section.settings.title }}</h2>
+      {% if section.settings.show_confetti %}
+        <div class="confetti">
+          <div class="confetti-piece"></div>
+          <div class="confetti-piece"></div>
+          <div class="confetti-piece"></div>
+          <div class="confetti-piece"></div>
+          <div class="confetti-piece"></div>
+        </div>
+      {% endif %}
+    </div>
+    
+    <div class="popup-body">
+      <p class="popup-description">{{ section.settings.description }}</p>
+      
+      <!-- Countdown Timer -->
+      <div class="countdown-timer" data-end-date="{{ end_datetime }}">
+        <div class="countdown-item">
+          <span class="countdown-number" data-days>00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" data-hours>00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" data-minutes>00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" data-seconds>00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      
+      <!-- Email Subscription -->
+      <form class="popup-form" action="/contact#contact_form" method="post" accept-charset="UTF-8">
+        <input type="hidden" name="form_type" value="customer">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="form-group">
+          <input type="email" 
+                 name="contact[email]" 
+                 placeholder="{{ section.settings.email_placeholder }}"
+                 class="email-input"
+                 required>
+          <button type="submit" class="subscribe-btn">
+            {{ section.settings.subscribe_button_text }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+.newsletter-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.newsletter-popup.show {
+  display: flex;
+}
+
+.popup-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.popup-content {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  animation: popupSlideIn 0.5s ease-out;
+}
+
+@keyframes popupSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.popup-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.popup-close:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.popup-header {
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.popup-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ff6b35;
+  margin: 0;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100px;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ff6b35;
+  animation: confettiFall 3s ease-in-out infinite;
+}
+
+.confetti-piece:nth-child(1) {
+  left: 20%;
+  animation-delay: 0s;
+  background: #ff6b35;
+}
+
+.confetti-piece:nth-child(2) {
+  left: 40%;
+  animation-delay: 0.5s;
+  background: #ffd700;
+}
+
+.confetti-piece:nth-child(3) {
+  left: 60%;
+  animation-delay: 1s;
+  background: #ff6b35;
+}
+
+.confetti-piece:nth-child(4) {
+  left: 80%;
+  animation-delay: 1.5s;
+  background: #ffd700;
+}
+
+.confetti-piece:nth-child(5) {
+  left: 50%;
+  animation-delay: 2s;
+  background: #ff6b35;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.popup-body {
+  color: #333;
+}
+
+.popup-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0 0 30px 0;
+  color: #666;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.countdown-item {
+  text-align: center;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #e9ecef;
+  min-width: 70px;
+}
+
+.countdown-number {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ff6b35;
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+.form-group {
+  display: flex;
+  gap: 10px;
+}
+
+.email-input {
+  flex: 1;
+  padding: 15px 20px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.email-input:focus {
+  outline: none;
+  border-color: #ff6b35;
+}
+
+.subscribe-btn {
+  padding: 15px 25px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.subscribe-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .popup-content {
+    padding: 30px 20px;
+    max-width: 400px;
+  }
+  
+  .popup-title {
+    font-size: 1.8rem;
+  }
+  
+  .countdown-timer {
+    gap: 10px;
+  }
+  
+  .countdown-item {
+    padding: 12px;
+    min-width: 60px;
+  }
+  
+  .countdown-number {
+    font-size: 1.5rem;
+  }
+  
+  .form-group {
+    flex-direction: column;
+  }
+  
+  .subscribe-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .popup-content {
+    padding: 25px 15px;
+    width: 95%;
+  }
+  
+  .popup-title {
+    font-size: 1.6rem;
+  }
+  
+  .countdown-timer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .countdown-item {
+    padding: 10px;
+    min-width: 50px;
+  }
+  
+  .countdown-number {
+    font-size: 1.3rem;
+  }
+}
+</style>
+
+<script>
+// Newsletter popup functionality
+function showNewsletterPopup() {
+  const popup = document.getElementById('newsletter-popup');
+  if (popup) {
+    popup.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeNewsletterPopup() {
+  const popup = document.getElementById('newsletter-popup');
+  if (popup) {
+    popup.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+}
+
+// Show popup after 3 seconds
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(showNewsletterPopup, 3000);
+});
+
+// Close popup when clicking backdrop
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('popup-backdrop')) {
+    closeNewsletterPopup();
+  }
+});
+
+// Close popup with Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeNewsletterPopup();
+  }
+});
+
+// Countdown timer
+document.addEventListener('DOMContentLoaded', function() {
+  const countdownTimer = document.querySelector('.countdown-timer');
+  if (!countdownTimer) return;
+  
+  const endDate = countdownTimer.dataset.endDate;
+  const endTime = new Date(endDate).getTime();
+  
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const timeLeft = endTime - now;
+    
+    if (timeLeft < 0) {
+      countdownTimer.innerHTML = '<div class="countdown-expired">Sale Ended!</div>';
+      return;
+    }
+    
+    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+    
+    const daysEl = countdownTimer.querySelector('[data-days]');
+    const hoursEl = countdownTimer.querySelector('[data-hours]');
+    const minutesEl = countdownTimer.querySelector('[data-minutes]');
+    const secondsEl = countdownTimer.querySelector('[data-seconds]');
+    
+    if (daysEl) daysEl.textContent = days.toString().padStart(2, '0');
+    if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+  }
+  
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+});
+</script>
+
+{% schema %}
+{
+  "name": "Newsletter Popup",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Black Friday Sale"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Don't miss out on our biggest sale of the year! Subscribe now to get exclusive deals."
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "Countdown End Date",
+      "info": "Format: YYYY-MM-DD"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_time",
+      "label": "Countdown End Time",
+      "info": "Format: HH:MM"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "subscribe_button_text",
+      "label": "Subscribe Button Text",
+      "default": "Subscribe Now"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_confetti",
+      "label": "Show Confetti",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Popup"
+    }
+  ]
+}
+{% endschema %}

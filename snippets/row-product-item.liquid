@@ -1,0 +1,100 @@
+<div class="col-lg-12 col-md-12 col-sm-6 mb-lg-4 mb-md-4 mb-sm-3">
+    <div class="row-product-item h-100" data-is-odd="{{ is_odd }}">
+        <div class="row h-100 g-0">
+            <!-- 图片部分 - 第1个产品在左(order-1)，第2个产品在右(order-2) -->
+            <div class="col-lg-6 col-md-6 col-sm-12 {% if is_odd == 0 %}order-lg-2 order-md-2{% else %}order-lg-1 order-md-1{% endif %} order-sm-1">
+                <div class="featured-image h-100">
+                    <img src="{{ block.settings.featured_image | image_url: width: 800 }}" width="800" height="600" alt="{{ block.settings.product.title | escape }}">
+                </div>
+            </div>
+            <!-- 文字描述部分 -->
+            <div class="col-lg-6 col-md-6 col-sm-12 {% if is_odd == 0 %}order-lg-1 order-md-1{% else %}order-lg-2 order-md-2{% endif %} order-sm-2">
+                <div class="col-lg-11 col-md-11 col-sm-12 mx-auto h-100">
+                    <div class="d-flex flex-column justify-content-between h-100 py-lg-5 py-md-5 py-sm-1 px-lg-0 px-md-0 px-sm-2">
+                        <div class="top-content">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <p tabindex="0" 
+                                    class="prorw_preview_badge_setup d-block pb-1" 
+                                    id="prorw_preview_badge_id_{{ block.settings.product.id }}" 
+                                    data-block.settings.product-id="{{ block.settings.product.id }}" 
+                                    data-average-ratings="{% if block.settings.product.metafields.proviews.averageRatings != blank %}{{ block.settings.product.metafields.proviews.averageRatings}}{% else %}0{% endif %}" 
+                                    data-count="{% if block.settings.product.metafields.proviews.totalReviewCount != blank %}{{ block.settings.product.metafields.proviews.totalReviewCount}}{% else %}0{% endif %}"> 
+                                </p> 
+                                <div class="wishlist-button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="35.999" height="31.29" viewBox="0 0 35.999 31.29">
+                                        <path d="m34.632 15.965 1.676-1.682a9.374 9.374 0 0 1 13.538 0 9.987 9.987 0 0 1 0 13.839l-13.538 13.84a2.31 2.31 0 0 1-3.354 0L19.418 28.121a9.985 9.985 0 0 1 0-13.839 9.37 9.37 0 0 1 13.536 0l1.677 1.682Zm13.537 10.472a7.51 7.51 0 0 0 0-10.351 6.93 6.93 0 0 0-10.063 0l-2.639 2.529a1.153 1.153 0 0 1-1.674 0l-2.515-2.65a6.93 6.93 0 0 0-10.065 0 7.52 7.52 0 0 0 0 10.351l13.419 13.961z" transform="translate(-16.632 -11.393)" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="custom-label pb-1">
+                                <span class="pp-semibold body-xl d-lg-block d-md-block d-sm-none">
+                                    INSTANT HEAT | INFINITE
+                                </span>
+                                <span class="pp-semibold body-xs d-lg-none d-md-none d-sm-block">
+                                    INSTANT HEAT | INFINITE
+                                </span>
+                            </div>
+                            <a href="{{ block.settings.product.url }}" class="product-title d-block title-xs f-black pp-semibold pb-2 d-lg-block d-md-block d-sm-none">
+                                {{ block.settings.product.title }}
+                            </a>
+                            <a href="{{ block.settings.product.url }}" class="product-title d-block body f-black pp-semibold pb-2 d-lg-none d-md-none d-sm-block">
+                                {{ block.settings.product.title }}
+                            </a>
+
+                        </div>
+                        <div class="bottom-content">
+                            <div class="price-container pb-2 d-lg-block d-md-block d-sm-none">
+                                <div class="text-sale-price pp-semibold pretitle-xl f-main d-flex">
+                                    {{ block.settings.product.selected_or_first_available_variant.price | money }}
+                                </div>
+                                {% if block.settings.product.selected_or_first_available_variant.price != block.settings.product.selected_or_first_available_variant.compare_at_price %}
+                                    <div class="text-compare-price pp-regular pretitle-lg f-compare-price d-flex">
+                                        {{ block.settings.product.selected_or_first_available_variant.compare_at_price | money }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="price-container pb-2 d-lg-none d-md-none d-sm-block">
+                                <div class="text-sale-price pp-bold body-sm f-main d-flex">
+                                    {{ block.settings.product.selected_or_first_available_variant.price | money }}
+                                </div>
+                                {% if block.settings.product.selected_or_first_available_variant.price != block.settings.product.selected_or_first_available_variant.compare_at_price %}
+                                    <div class="text-compare-price pp-regular body-xs f-compare-price d-flex">
+                                        {{ block.settings.product.selected_or_first_available_variant.compare_at_price | money }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="shop-pay-container pb-2">
+                                <p class="pp-regular f-gray body-xl d-lg-block d-md-block d-sm-none">Pay in 4 interest-free installments of $30.00 with 
+                                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/45661_2x_7a6071bd-7096-4132-b066-66e804ca4273.png?v=1761060214" class="shop-pay-icon" width="60" height="25" alt="Shop Pay"></p>
+                                <p class="pp-regular f-gray body-sm d-lg-none d-md-none d-sm-block">Pay in 4 interest-free installments of $30.00 with 
+                                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/45661_2x_7a6071bd-7096-4132-b066-66e804ca4273.png?v=1761060214" class="shop-pay-icon" width="60" height="25" alt="Shop Pay"></p>
+                            </div>
+                            <div class="d-flex flex-lg-row flex-md-row flex-sm-column gap-lg-2 gap-md-2 gap-sm-1 mt-lg-3 mt-md-3 mt-sm-2">
+                                <div class="buy-now-and-add col-lg-6 col-md-6 col-sm-12">
+                                    <form action="{{ routes.cart_add_url }}" method="post" class="btn-buy-now col-8">
+                                        <input type="hidden" name="id" value="{{ block.settings.product.selected_or_first_available_variant.id }}">
+                                        <input type="hidden" name="return_to" value="/checkout">
+                                        <button type="submit" class="w-100 h-100 border-0 bg-transparent">
+                                            <span class="pp-semibold f-white body-xl">Buy Now</span>
+                                        </button>
+                                    </form>
+                                    <button type="button" 
+                                            class="btn-add col-4 ajax-add-cart-row" 
+                                            data-variant-id="{{ block.settings.product.selected_or_first_available_variant.id }}"
+                                            data-product-title="{{ block.settings.product.title | escape }}">
+                                        <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/76274_2x_d16fe5a8-ac81-452f-b21a-cba27f596eb7.png?v=1758116435" class="icon-atc" width="23" height="23" alt="Add to cart">
+                                        <span class="pp-semibold f-white body-xl">Add</span>
+                                    </button>
+                                </div>
+                                <a href="{{ block.settings.product.url }}" class="learn-more-button col-lg-6 col-md-6 col-sm-12">
+                                    <span class="pp-semibold f-main body-xl">Learn More</span>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

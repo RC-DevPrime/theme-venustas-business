@@ -1,0 +1,989 @@
+{% style %}
+    .campaign-tab-product-list-section{
+        background-color:#000;
+    }
+    .campaign-tab-product-list-section .section-heading{
+    }
+    .campaign-tab-product-list-section .heading-element{
+        height:40px;
+        width:fit-content;
+        object-fit:contain;
+    }
+    .campaign-tab-product-list-section .tab-list-container{
+        display:flex;
+        gap:1.2rem;
+    }
+    .campaign-tab-product-list-section .tab-list-container span{
+        flex:1;
+        background: #353231;
+        border-radius: 16px 16px 16px 16px;
+        height:55px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        transition: all 0.3s ease;
+        cursor:pointer;
+    }
+    .campaign-tab-product-list-section .tab-list-container span:hover,
+    
+    .campaign-tab-product-list-section .tab-list-container span.active{
+        background: #C7370F;
+    }
+    .campaign-tab-product-list-section .tab-content-item{
+        display:none;
+    }
+    .campaign-tab-product-list-section .tab-content-item.open{
+        display:block;
+    }
+    .campaign-tab-product-list-section .tab-content-list-container{
+        margin-top:30px;
+    }
+    .campaign-tab-product-list-section .tab-content-list-container .tab-product-item{
+        background: #FFFFFF;
+        border-radius: 16px;
+        padding:20px 30px;
+        display:flex;
+        flex-direction:column;
+    }
+    
+    .campaign-tab-product-list-section .tab-content-list-container .tab-product-item .product-image{
+        height:250px;
+    }
+    .campaign-tab-product-list-section .tab-content-list-container .tab-product-item .product-image img{
+        width: 100%;
+        height: 100%;
+        object-fit:contain;
+    }
+    .campaign-tab-product-list-section .tab-content-list-container .row{
+        --bs-gutter-x: 15px;
+        --bs-gutter-y: 25px;;
+    }
+
+    .campaign-tab-product-list-section .tab-content-list-container .btn-load-more{
+        display:none; /* hide extra Load More */
+    }
+
+    .campaign-tab-product-list-section .tab-content-list-container .price-container{
+        display:flex;
+        gap:8px;
+        align-items:center;
+    }
+
+    
+    .campaign-tab-product-list-section .buy-now-and-add{
+        display:flex;
+        height:45px;
+    }
+    .campaign-tab-product-list-section .buy-now-and-add .btn-buy-now{
+        background: #C7370F;
+        border-radius: 16px 0px 0px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .campaign-tab-product-list-section .buy-now-and-add .btn-buy-now:hover{
+        background: #a52e0c;
+    }
+    .campaign-tab-product-list-section .buy-now-and-add .btn-add{
+        background: #E8630A;
+        border-radius: 0px 16px 16px 0px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap:10px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .campaign-tab-product-list-section .buy-now-and-add .btn-add:hover{
+        background: #d15708;
+    }
+    .campaign-tab-product-list-section .buy-now-and-add .btn-add.loading{
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    .campaign-tab-product-list-section .buy-now-and-add .btn-add img{
+        width:23px;
+        object-fit:contain;
+    }
+    .campaign-tab-product-list-section .learn-more-button{
+        height:45px;
+        border: 1px solid #C7370F;
+        border-radius: 16px 16px 16px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap:10px;
+    }
+    .campaign-tab-product-list-section .learn-more-button:hover{
+        background-color:#C7370F;
+    }
+    .campaign-tab-product-list-section .learn-more-button:hover span{
+        color:#FFF;
+    }
+    .campaign-tab-product-list-section .product-details{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex:1;
+    }
+
+
+    .campaign-tab-product-list-section .section-heading{
+        margin-left:-30px;
+    }
+    .campaign-tab-product-list-section .section-heading {
+        position:relative;
+    }
+    .campaign-tab-product-list-section .section-heading:before{
+        content:"";
+        display:inline-block;
+        height:35px;
+        width:35px;
+        top:5px;
+        position:relative;
+        background-image:url({{ section.settings.heading_element | image_url: width: 100 }});
+        background-size:contain;
+        background-repeat:no-repeat;
+    }
+
+    /* FOR MOBILE PHONE */
+    @media only screen and (max-width: 768px) {
+            
+        .campaign-tab-product-list-section .section-heading{
+            margin-left:-25px;
+        }
+        .campaign-tab-product-list-section .section-heading:before{
+            height:30px;
+            width:30px;
+        }
+        .campaign-tab-product-list-section .tab-content-list-container .tab-product-item{
+            padding:20px 10px;
+            border-radius:8px;
+        }
+        /* 2 products per row */
+        .campaign-tab-product-list-section .tab-content-list-container .tab-product-container{
+            width: 50%;
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+        /* Responsive image */
+        .campaign-tab-product-list-section .tab-content-list-container .tab-product-item .product-image{ height: clamp(150px, 36vw, 200px); }
+        .campaign-tab-product-list-section .tab-content-list-container .tab-product-item .product-image img{ object-fit: contain; }
+        /* Responsive text */
+        .campaign-tab-product-list-section .tab-content-list-container .tab-product-item h4.body{ font-size: clamp(12px, 3.6vw, 14px); line-height: 1.4; }
+        .campaign-tab-product-list-section .tab-content-list-container .price-container .text-sale-price{ font-size: clamp(13px, 3.8vw, 15px); }
+        .campaign-tab-product-list-section .tab-content-list-container .price-container .text-compare-price{ font-size: clamp(10px, 3.0vw, 12px); }
+        .campaign-tab-product-list-section .buy-now-and-add{ height: 36px; }
+        .campaign-tab-product-list-section .buy-now-and-add .btn-add span{ font-size: clamp(11px, 3.2vw, 12px); }
+        .campaign-tab-product-list-section .buy-now-and-add .btn-add img{
+            width:14px;
+            object-fit:contain;
+        }
+        .campaign-tab-product-list-section .learn-more-button{
+            height:30px;
+            border-radius:6px;
+        }
+        .campaign-tab-product-list-section .learn-more-button span{
+            font-size:10px;
+        }
+        .campaign-tab-product-list-section .buy-now-and-add{
+            height:30px;
+        }
+        
+        .campaign-tab-product-list-section .buy-now-and-add .btn-buy-now{
+            border-radius: 6px 0px 0px 6px;
+        }
+        .campaign-tab-product-list-section .buy-now-and-add .btn-buy-now span,
+        .campaign-tab-product-list-section .buy-now-and-add .btn-add span{
+            font-size:10px;
+        }
+        .campaign-tab-product-list-section .buy-now-and-add .btn-add{
+            border-radius: 0px 6px 6px 0px;
+            gap:6px;
+        }
+        .campaign-tab-product-list-section .tab-content-list-container .row{
+            --bs-gutter-x: 10px;
+            --bs-gutter-y: 20px;
+        }
+        .campaign-tab-product-list-section .tab-list-container{
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            gap:8px;
+        }
+        .campaign-tab-product-list-section .tab-list-container span{
+            flex: 0 0 auto;
+            white-space: nowrap;
+            min-width: 150px;
+            height: 38px;
+            border-radius: 8px 8px 8px 8px;
+            padding: 5px 20px;
+        }
+
+    }
+
+    /* ipad Air */
+    @media only screen 
+    and (min-device-width : 768px) 
+    and (max-device-width : 1024px){
+    }
+
+{% endstyle %}
+<div class="container section-content 
+    {% if section.settings.nav_title != blank %} section-scroll
+    {% else %}
+      {% if section.settings.enabled_section_child_scroll %} section-scroll
+       {% endif -%}
+    {% endif %}" 
+
+    {% if section.settings.nav_title != blank %}
+        data-scroll="{{ section.settings.nav_title | handleize }}"
+    {% endif %} 
+    {% if section.settings.enabled_section_child_scroll %}
+        data-child-scroll="{{ section.settings.section_scroll_nav | handleize }}"
+    {% endif %}> 
+
+    <div class="pb-lg-5 pb-md-5 pb-sm-4">
+        <h2 class="section-heading pp-semibold f-white title-sm text-center">
+            {{ section.settings.heading }}
+        </h2>
+    </div>
+    <div class="tab-list-container col-lg-10 col-md-11 col-sm-12 mx-auto">
+        {% for block in section.blocks %}
+            <span class="pp-semibold f-white body-xl {% if forloop.index == 1 %}active{% endif %}" tab-id="{{ block.settings.tab | handleize }}">
+                {{ block.settings.tab }}
+            </span>
+        {% endfor %}
+    </div>
+    <div class="tab-content-list-container">
+        {% for block in section.blocks %}
+            <div class="tab-content-item {% if forloop.index == 1 %}open{% endif %}" tab-id="{{ block.settings.tab | handleize }}">
+                <div class="row">
+
+                    {% assign tab_collection = collections[block.settings.collection] %}
+                    {% if tab_collection and tab_collection.products_count > 0 %}
+                    {% for product in tab_collection.products limit: 12 %}
+                        <div class="tab-product-container col-lg-3 col-md-3 col-sm-6">
+                            <div class="tab-product-item h-100">
+                                <div class="product-image">
+                                    <img src="{{ product.featured_image | image_url: width: 600 }}" width="600" height="600" alt="{{ product.title | escape }}"> 
+                                </div>
+                                <div class="product-details pt-lg-0 pt-md-0 pt-sm-2">
+                                    <h4 class="pp-semibold body-xl f-black l-h-normal d-lg-block d-md-block d-sm-none">{{ product.title }}</h4>
+                                    <h4 class="pp-semibold body f-black l-h-normal d-lg-none d-md-none d-sm-block">{{ product.title }}</h4>
+                                    
+                                    <div class="price-container d-lg-flex d-md-flex d-sm-none">
+                                        <div class="text-sale-price pp-bold body-lg f-main d-flex">
+                                            {{ product.selected_or_first_available_variant.price | money }}
+                                        </div>
+                                        {% if product.selected_or_first_available_variant.price != product.selected_or_first_available_variant.compare_at_price %}
+                                            <div class="text-compare-price pp-regular body f-compare-price d-flex">
+                                                {{ product.selected_or_first_available_variant.compare_at_price | money }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <div class="d-flex flex-column gap-lg-2 gap-md-2 gap-sm-1 mt-lg-3 mt-md-3 mt-sm-2">
+                                        <div class="price-container d-lg-none d-md-none d-sm-flex">
+                                            <div class="text-sale-price pp-bold body-lg f-main d-flex">
+                                                {{ product.selected_or_first_available_variant.price | money }}
+                                            </div>
+                                            {% if product.selected_or_first_available_variant.price != product.selected_or_first_available_variant.compare_at_price %}
+                                                <div class="text-compare-price pp-regular body f-compare-price d-flex">
+                                                    {{ product.selected_or_first_available_variant.compare_at_price | money }}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="buy-now-and-add">
+                                            <form action="{{ routes.cart_add_url }}" method="post" class="btn-buy-now col-8">
+                                                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                                                <input type="hidden" name="return_to" value="/checkout">
+                                                <button type="submit" class="w-100 h-100 border-0 bg-transparent">
+                                                    <span class="pp-semibold f-white body">Buy Now</span>
+                                                </button>
+                                            </form>
+                                            <button type="button" 
+                                                    class="btn-add col-4 ajax-add-cart-tab" 
+                                                    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                                                    data-product-title="{{ product.title | escape }}">
+                                                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/76274_2x_d16fe5a8-ac81-452f-b21a-cba27f596eb7.png?v=1758116435" class="icon-atc" width="23" height="23" alt="Add to cart">
+                                                <span class="pp-semibold f-white body">Add</span>
+                                            </button>
+                                        </div>
+                                        <a href="{{ product.url }}" class="learn-more-button">
+                                            <span class="pp-semibold f-main body">Learn More</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    {% else %}
+                        <div class="col-12">
+                            <div class="text-center f-white body">No products found for this collection.</div>
+                        </div>
+                    {% endif %}
+
+                </div>
+                <div class="d-flex align-items-center justify-content-center mt-lg-5 mt-md-5 mt-sm-3">
+                    <div class="btn-load-more">
+                        <span class="pp-regular body-lg f-white">Load More</span>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+// Tab switching functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.campaign-tab-product-list-section .tab-list-container span');
+    const tabContents = document.querySelectorAll('.campaign-tab-product-list-section .tab-content-item');
+    
+    tabButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            const tabId = this.getAttribute('tab-id');
+            
+            // Remove active class from all buttons
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Hide all tab contents
+            tabContents.forEach(content => content.classList.remove('open'));
+            // Show selected tab content
+            const targetContent = document.querySelector('.campaign-tab-product-list-section .tab-content-item[tab-id="' + tabId + '"]');
+            if (targetContent) {
+                targetContent.classList.add('open');
+            }
+        });
+    });
+});
+
+// ============================================
+// 产品详情弹窗系统 for Tab Product List Section
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // ========== 1. 创建弹窗结构 ==========
+    if (!document.querySelector('#product-detail-modal-tab-list')) {
+        const modal = document.createElement('div');
+        modal.id = 'product-detail-modal-tab-list';
+        modal.className = 'product-modal-tab-list';
+        modal.innerHTML = `
+            <div class="product-modal-overlay-tab-list"></div>
+            <div class="product-modal-container-tab-list">
+                <button class="product-modal-close-tab-list" aria-label="Close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="product-modal-content-tab-list"></div>
+            </div>`;
+        document.body.appendChild(modal);
+        
+        // ========== 2. 添加CSS样式 ==========
+        const style = document.createElement('style');
+        style.textContent = `
+            /* 弹窗基础样式 - 默认隐藏 */
+            .product-modal-tab-list {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                display: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                will-change: opacity;
+            }
+            
+            /* 显示状态 */
+            .product-modal-tab-list.show {
+                display: block;
+            }
+            
+            .product-modal-tab-list.active {
+                opacity: 1;
+            }
+            
+            /* 关闭动画完成后移除will-change */
+            .product-modal-tab-list:not(.show) {
+                will-change: auto;
+            }
+            
+            /* 遮罩层 - 防止点击背景 */
+            .product-modal-overlay-tab-list {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+                backdrop-filter: blur(2px);
+            }
+            
+            /* 弹窗容器 */
+            .product-modal-container-tab-list {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.9);
+                max-width: 960px;
+                width: 95vw;
+                max-height: 90vh;
+                background: #fff;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                will-change: transform;
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
+                transform-style: preserve-3d;
+            }
+            
+            .product-modal-tab-list.active .product-modal-container-tab-list {
+                transform: translate(-50%, -50%) scale(1) translateZ(0);
+            }
+            
+            /* 关闭动画完成后移除will-change */
+            .product-modal-tab-list:not(.show) .product-modal-container-tab-list {
+                will-change: auto;
+            }
+            
+            /* 关闭按钮 */
+            .product-modal-close-tab-list {
+                position: absolute;
+                top: 16px;
+                right: 16px;
+                z-index: 10;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.95);
+                border: none;
+                border-radius: 50%;
+                cursor: pointer;
+                color: #333;
+                transition: all 0.2s ease;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+            
+            .product-modal-close-tab-list:hover {
+                background: #fff;
+                color: #C7370F;
+                transform: rotate(90deg);
+            }
+            
+            .product-modal-close-tab-list:active {
+                transform: rotate(90deg) scale(0.9);
+            }
+            
+            /* 内容区域 */
+            .product-modal-content-tab-list {
+                width: 100%;
+                height: 100%;
+                max-height: 90vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            /* 滚动条样式 */
+            .product-modal-content-tab-list::-webkit-scrollbar {
+                width: 8px;
+            }
+            
+            .product-modal-content-tab-list::-webkit-scrollbar-track {
+                background: #f1f1f1;
+            }
+            
+            .product-modal-content-tab-list::-webkit-scrollbar-thumb {
+                background: #888;
+                border-radius: 4px;
+            }
+            
+            .product-modal-content-tab-list::-webkit-scrollbar-thumb:hover {
+                background: #555;
+            }
+            
+            /* 防止body滚动 - 优化滚动条闪烁 */
+            body.modal-open-tab-list {
+                overflow: hidden;
+                padding-right: var(--scrollbar-width, 0);
+            }
+            
+            /* 防止页面宽度跳动 */
+            body.modal-open-tab-list .campaign-tab-product-list-section {
+                padding-right: var(--scrollbar-width, 0);
+            }
+            
+            /* 移动端样式 */
+            @media (max-width: 768px) {
+                .product-modal-container-tab-list {
+                    top: auto;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    transform: translateY(100%) translateZ(0);
+                    max-width: 100%;
+                    width: 100%;
+                    max-height: 95vh;
+                    border-radius: 16px 16px 0 0;
+                    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+                
+                .product-modal-tab-list.active .product-modal-container-tab-list {
+                    transform: translateY(0) translateZ(0);
+                }
+                
+                .product-modal-close-tab-list {
+                    top: 12px;
+                    right: 12px;
+                    width: 36px;
+                    height: 36px;
+                }
+                
+                /* 移动端优化：防止滚动条闪烁 */
+                body.modal-open-tab-list {
+                    position: fixed;
+                    width: 100%;
+                    padding-right: 0 !important;
+                }
+            }
+            
+            /* 加载动画 */
+            .product-modal-loading-tab-list {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 400px;
+                font-size: 16px;
+                color: #666;
+            }
+            
+            .product-modal-loading-tab-list::after {
+                content: '';
+                width: 40px;
+                height: 40px;
+                margin-left: 10px;
+                border: 4px solid #f3f3f3;
+                border-top: 4px solid #C7370F;
+                border-radius: 50%;
+                animation: spin-tab-list 1s linear infinite;
+            }
+            
+            @keyframes spin-tab-list {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // ========== 3. 定义打开弹窗函数 ==========
+        window.openProductModalTabList = function(productHandle) {
+            if (!productHandle) {
+                console.error('❌ Product handle is required');
+                return;
+            }
+            
+            const modal = document.querySelector('#product-detail-modal-tab-list');
+            const content = modal.querySelector('.product-modal-content-tab-list');
+            
+            // 保存当前滚动位置（防止关闭时跳动）
+            const scrollY = window.scrollY || window.pageYOffset;
+            modal.dataset.scrollY = scrollY;
+            
+            // 计算滚动条宽度（防止页面跳动）
+            const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+            if (scrollbarWidth > 0) {
+                document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth + 'px');
+            }
+            
+            // 移动端：使用fixed定位前保存滚动位置
+            if (window.innerWidth <= 768) {
+                document.body.style.top = `-${scrollY}px`;
+            }
+            
+            // 显示加载状态
+            content.innerHTML = '<div class="product-modal-loading-tab-list">Loading product details...</div>';
+            
+            // 显示弹窗（先显示，再添加active类以触发动画）
+            modal.classList.add('show');
+            requestAnimationFrame(() => {
+                document.body.classList.add('modal-open-tab-list');
+                requestAnimationFrame(() => {
+                    modal.classList.add('active');
+                });
+            });
+            
+            // 尝试多个URL加载产品详情
+            const tryUrls = [
+                `/products/${productHandle}?view=main-product-left-thumbs`,
+                `/products/${productHandle}?section_id=main-product-left-thumbs`,
+                `/?section_id=main-product-left-thumbs&product_handle=${encodeURIComponent(productHandle)}`
+            ];
+            
+            (async () => {
+                let loaded = false;
+                
+                for (const url of tryUrls) {
+                    try {
+                        const response = await fetch(url, { credentials: 'same-origin' });
+                        const html = await response.text();
+                        
+                        if (response.ok && html && html.length > 100) {
+                            console.log('✅ Product details loaded successfully');
+                            
+                            // 先插入HTML
+                            content.innerHTML = html;
+                            loaded = true;
+                            
+                            // ========== 立即移除不需要的script标签（防止初始化错误） ==========
+                            try {
+                                const scriptsToRemove = content.querySelectorAll('script');
+                                let removedCount = 0;
+                                
+                                scriptsToRemove.forEach(script => {
+                                    const scriptContent = script.textContent || '';
+                                    const scriptSrc = script.src || '';
+                                    
+                                    // 移除可能导致错误的脚本
+                                    if (scriptContent.includes('slick') || 
+                                        scriptContent.includes('AnnouncementBar') ||
+                                        scriptContent.includes('masonry') ||
+                                        scriptContent.includes('instagram') ||
+                                        scriptContent.includes('newsletter') ||
+                                        scriptContent.includes('customElements.define') ||
+                                        scriptSrc.includes('announcement') ||
+                                        scriptSrc.includes('instagram') ||
+                                        scriptSrc.includes('newsletter')) {
+                                        script.remove();
+                                        removedCount++;
+                                    }
+                                });
+                                
+                                if (removedCount > 0) {
+                                    console.log('Removed', removedCount, 'problematic scripts');
+                                }
+                            } catch (error) {
+                                console.warn('Error removing scripts:', error);
+                            }
+                            
+                            // ========== 捕获弹窗内的错误（防止影响主页面） ==========
+                            window.addEventListener('error', function(e) {
+                                if (e.target && content.contains(e.target)) {
+                                    // 错误来自弹窗内容，阻止传播
+                                    e.stopPropagation();
+                                    console.warn('Error in modal content (suppressed):', e.message);
+                                    return false;
+                                }
+                            }, true);
+                            
+                            // ========== 隐藏不需要的部分 ==========
+                            setTimeout(() => {
+                                let hiddenCount = 0;
+                                
+                                try {
+                                    // 隐藏头部导航
+                                    const headerSelectors = [
+                                    'header', '.header', '.site-header', '.page-header',
+                                    'sticky-header', '.sticky-header', '.announcement-bar',
+                                    '.header-wrapper', '.shopify-section-header',
+                                    '[data-section-type="header"]', '.header-section'
+                                ];
+                                
+                                    headerSelectors.forEach(selector => {
+                                        const headers = content.querySelectorAll(selector);
+                                        headers.forEach(header => {
+                                            header.style.display = 'none';
+                                            hiddenCount++;
+                        });
+                    });
+                                } catch (error) {
+                                    console.warn('Error hiding headers:', error);
+                                }
+                                
+                                // 隐藏 Related Products / You May Also Like
+                                try {
+                                    const relatedSelectors = [
+                                    '.related-products', '.product-recommendations',
+                                    '[data-section-type="related-products"]', '.you-may-also-like',
+                                    '.also-bought', '.recently-viewed', '.similar-products',
+                                    '.recommended-products', '#shopify-section-product-recommendations',
+                                    '.shopify-product-recommendations'
+                                ];
+                                
+                                    relatedSelectors.forEach(selector => {
+                                        const sections = content.querySelectorAll(selector);
+                                        sections.forEach(section => {
+                                            section.style.display = 'none';
+                                            hiddenCount++;
+                                        });
+                                    });
+                                } catch (error) {
+                                    console.warn('Error hiding related products:', error);
+                                }
+                                
+                                // 隐藏页脚
+                                try {
+                                    const footerSelectors = [
+                                    'footer', '.footer', '.site-footer',
+                                    '.page-footer', '[data-section-type="footer"]'
+                                ];
+                                
+                                    footerSelectors.forEach(selector => {
+                                        const footers = content.querySelectorAll(selector);
+                                        footers.forEach(footer => {
+                                            footer.style.display = 'none';
+                                            hiddenCount++;
+                                        });
+                                    });
+                                } catch (error) {
+                                    console.warn('Error hiding footers:', error);
+                                }
+                                
+                                // 隐藏其他不需要的section
+                                try {
+                                    const otherSelectors = [
+                                    '.breadcrumb', '.breadcrumbs', '.navigation', '.nav-bar',
+                                    '.sticky-add-to-cart', '.productView-stickyCart',
+                                    '[data-sticky-add-to-cart]', '.newsletter',
+                                    '.newsletter-section', '.instagram-feed',
+                                    '.social-links', '.back-to-top'
+                                ];
+                                
+                                    otherSelectors.forEach(selector => {
+                                        const elements = content.querySelectorAll(selector);
+                                        elements.forEach(element => {
+                                            element.style.display = 'none';
+                                            hiddenCount++;
+                                        });
+                                    });
+                                } catch (error) {
+                                    console.warn('Error hiding other elements:', error);
+                                }
+                                
+                                console.log('🧹 Cleaned modal: hidden', hiddenCount, 'elements');
+                                
+                                // 监听弹窗内的Add to Cart按钮
+                                try {
+                                    const addButtons = content.querySelectorAll('[data-btn-addToCart], .btn-add-to-cart, button[name="add"]');
+                                    addButtons.forEach(btn => {
+                                        btn.addEventListener('click', function() {
+                                            // 添加成功后1秒关闭弹窗
+                                            setTimeout(() => {
+                                                window.closeProductModalTabList();
+                                            }, 1000);
+                                        });
+                                    });
+                                    console.log('🛒 Bound', addButtons.length, 'Add to Cart buttons');
+                                } catch (error) {
+                                    console.warn('Error binding Add to Cart buttons:', error);
+                                }
+                                
+                                console.log('✅ Modal ready - cleaned', hiddenCount, 'elements');
+                            }, 500);
+                            
+                            break;
+                        }
+                    } catch (error) {
+                        console.error('Error loading URL:', url, error);
+                    }
+                }
+                
+                // 如果所有URL都失败，显示错误
+                if (!loaded) {
+                    console.error('Failed to load product details from all URLs');
+                    content.innerHTML = `
+                        <div style="padding:40px;text-align:center;">
+                            <h3 style="margin-bottom:20px;">Unable to load product details</h3>
+                            <p style="margin-bottom:20px;color:#666;">Please try again or visit the product page directly.</p>
+                            <a href="/products/${productHandle}" 
+                               style="display:inline-block;padding:12px 24px;background:#C7370F;color:#fff;text-decoration:none;border-radius:6px;">
+                                View Product Page
+                            </a>
+                        </div>
+                    `;
+                }
+            })();
+        };
+        
+        // ========== 4. 定义关闭弹窗函数 ==========
+        window.closeProductModalTabList = function() {
+            const modal = document.querySelector('#product-detail-modal-tab-list');
+            if (!modal || !modal.classList.contains('active')) return;
+            
+            // 获取保存的滚动位置
+            const scrollY = parseInt(modal.dataset.scrollY || '0', 10);
+            
+            // Step 1: 移除active类触发淡出动画
+            modal.classList.remove('active');
+            
+            // Step 2: 等待淡出动画完成后，再移除body类（防止滚动条闪烁）
+            setTimeout(() => {
+                // 移除body的modal-open类
+                document.body.classList.remove('modal-open-tab-list');
+                
+                // 移动端：恢复滚动位置
+                if (window.innerWidth <= 768) {
+                    document.body.style.removeProperty('top');
+                    // 恢复到之前的滚动位置（无动画，避免闪烁）
+                    if (scrollY > 0) {
+                        window.scrollTo(0, scrollY);
+                    }
+                }
+                
+                // 重置滚动条宽度变量
+                document.documentElement.style.removeProperty('--scrollbar-width');
+                
+                // Step 3: 再等待一帧后完全隐藏弹窗
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        modal.classList.remove('show');
+                        
+                        // Step 4: 清空内容（最后执行，避免DOM变化引起闪烁）
+                        setTimeout(() => {
+                            modal.querySelector('.product-modal-content-tab-list').innerHTML = '';
+                            // 清除保存的滚动位置
+                            delete modal.dataset.scrollY;
+                        }, 50);
+                    });
+            });
+            }, 300);
+        };
+        
+        // ========== 5. 绑定关闭事件 ==========
+        // 点击遮罩层关闭
+        modal.querySelector('.product-modal-overlay-tab-list').addEventListener('click', function() {
+            window.closeProductModalTabList();
+        });
+        
+        // 点击关闭按钮关闭
+        modal.querySelector('.product-modal-close-tab-list').addEventListener('click', function() {
+            window.closeProductModalTabList();
+        });
+        
+        // 触摸事件（移动端优化）
+        modal.querySelector('.product-modal-overlay-tab-list').addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            window.closeProductModalTabList();
+        }, { passive: false });
+        
+        modal.querySelector('.product-modal-close-tab-list').addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            window.closeProductModalTabList();
+        }, { passive: false });
+        
+        // ESC键关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                window.closeProductModalTabList(); 
+            }
+        });
+    }
+    
+    // ========== 6. 绑定"Add"按钮点击事件，改为打开弹窗 ==========
+    const addToCartButtons = document.querySelectorAll('.campaign-tab-product-list-section .ajax-add-cart-tab');
+    addToCartButtons.forEach(function(button) {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // 从按钮所在的产品项中找到产品链接
+            const productItem = button.closest('.tab-product-item');
+            if (!productItem) {
+                console.error('Product item not found');
+                return;
+            }
+            
+            const productLink = productItem.querySelector('a[href*="/products/"]');
+            if (!productLink) {
+                console.error('Product link not found');
+                return;
+            }
+            
+            const href = productLink.getAttribute('href');
+            const match = href.match(/\/products\/([^/?]+)/);
+            
+            if (match && match[1]) {
+                const productHandle = match[1];
+                console.log('Opening modal for product:', productHandle);
+                
+                // 调用打开弹窗函数
+                if (typeof window.openProductModalTabList === 'function') {
+                    window.openProductModalTabList(productHandle);
+                } else {
+                    console.error('openProductModalTabList function not found');
+                }
+            } else {
+                console.error('Could not extract product handle from URL:', href);
+            }
+        });
+    });
+});
+</script>
+
+{% schema %}
+    {
+        "class": "campaign-tab-product-list-section",
+        "name": "Campaign Tab Product List",
+        "limit": 1, 
+        "settings": [
+            {
+                "type": "checkbox",
+                "id": "enabled_section_child_scroll",
+                "label": "Enabled Section Child Scroll"
+            },
+            {
+                "type": "text",
+                "id": "section_scroll_nav",
+                "label": "Section Scroll Nav",
+                "info": "Need to Enabled first Section Scroll"
+            },
+            {
+                "type": "text",
+                "id": "nav_title",
+                "label": "Navigation Title"
+            },
+            {
+                "type": "image_picker",
+                "id": "heading_element",
+                "label": "Heading Element"
+            },
+            {
+                "type": "text",
+                "id": "heading",
+                "label": "Heading",
+                "default": "Add-Ons & Accessories"
+            }
+        ],
+        "blocks": [
+            {
+                "type": "tab",
+                "name": "Tab",
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "tab",
+                        "label": "Tab"
+                    },
+                    {
+                        "type": "collection",
+                        "id": "collection",
+                        "label": "Collection"
+                    }
+                ]
+            }
+        ],
+        "presets" :[{
+            "name" : "Campaign Tab Product List"
+        }]
+    }
+  {% endschema %} 

@@ -1,0 +1,462 @@
+<div id="gift_box" class="gift-box">
+  <div class="container">
+    <div class="section-header">
+      {% if section.settings.show_icon %}
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 7H4C2.9 7 2 7.9 2 9V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V9C22 7.9 21.1 7 20 7ZM20 19H4V9H20V19Z" fill="currentColor"/>
+          </svg>
+        </div>
+      {% endif %}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+      <p class="section-description">{{ section.settings.description }}</p>
+    </div>
+    
+    <div class="gift-box-content">
+      <div class="steps-section">
+        <div class="steps-list">
+          {% assign steps_array = section.settings.steps | split: '\n' %}
+          {% for step in steps_array %}
+            <div class="step-item">
+              <div class="step-number">{{ forloop.index }}</div>
+              <div class="step-text">{{ step }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      
+      <div class="gift-illustration">
+        <div class="gift-box-visual">
+          <div class="box-lid"></div>
+          <div class="box-body"></div>
+          <div class="gift-items">
+            <div class="gift-item gloves"></div>
+            <div class="gift-item jacket"></div>
+            <div class="gift-item water-bottle"></div>
+          </div>
+          <div class="ribbon"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.gift-box {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white;
+}
+
+.gift-box .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(45deg, #ffd700, #ffed4e);
+  border-radius: 50%;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 20px 0;
+}
+
+.section-description {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.gift-box-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.step-item:hover {
+  transform: translateX(10px);
+  background: rgba(255, 107, 53, 0.2);
+  border-color: #ff6b35;
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: white;
+}
+
+.gift-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 400px;
+}
+
+.gift-box-visual {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+  animation: float 3s ease-in-out infinite;
+}
+
+.box-body {
+  width: 150px;
+  height: 100px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  border-radius: 10px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+}
+
+.box-lid {
+  width: 160px;
+  height: 20px;
+  background: linear-gradient(45deg, #ff8c42, #ffa726);
+  border-radius: 10px;
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.2);
+}
+
+.gift-items {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+
+.gift-item {
+  position: absolute;
+  border-radius: 5px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.gloves {
+  width: 30px;
+  height: 20px;
+  background: #333;
+  top: 20%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.jacket {
+  width: 40px;
+  height: 30px;
+  background: #007bff;
+  top: 30%;
+  right: 20%;
+  animation-delay: 0.5s;
+}
+
+.water-bottle {
+  width: 15px;
+  height: 25px;
+  background: #28a745;
+  bottom: 30%;
+  left: 30%;
+  animation-delay: 1s;
+}
+
+.ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 80px;
+  background: linear-gradient(45deg, #ffd700, #ffed4e);
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.ribbon::before,
+.ribbon::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 4px;
+  background: linear-gradient(45deg, #ffd700, #ffed4e);
+  border-radius: 2px;
+  top: 20px;
+}
+
+.ribbon::before {
+  left: -10px;
+  transform: rotate(-45deg);
+}
+
+.ribbon::after {
+  right: -10px;
+  transform: rotate(45deg);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotateY(0deg); }
+  50% { transform: translateY(-20px) rotateY(10deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .gift-box {
+    padding: 60px 0;
+  }
+  
+  .gift-box .container {
+    padding: 0 15px;
+  }
+  
+  .section-header {
+    margin-bottom: 40px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .section-description {
+    font-size: 1rem;
+    max-width: 100%;
+    padding: 0 10px;
+  }
+  
+  .gift-box-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .steps-list {
+    gap: 20px;
+  }
+  
+  .step-item {
+    padding: 15px;
+    flex-direction: row;
+  }
+  
+  .step-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  
+  .step-text {
+    font-size: 1rem;
+    flex: 1;
+  }
+  
+  .gift-illustration {
+    height: 300px;
+  }
+  
+  .gift-box-visual {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .box-body {
+    width: 120px;
+    height: 80px;
+  }
+  
+  .box-lid {
+    width: 130px;
+    height: 15px;
+    top: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gift-box {
+    padding: 40px 0;
+  }
+  
+  .gift-box .container {
+    padding: 0 15px;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+    word-wrap: break-word;
+  }
+  
+  .section-description {
+    font-size: 0.95rem;
+    max-width: 100%;
+    padding: 0 5px;
+    word-wrap: break-word;
+  }
+  
+  .gift-box-content {
+    gap: 30px;
+  }
+  
+  .steps-list {
+    gap: 15px;
+  }
+  
+  .step-item {
+    padding: 12px;
+    gap: 15px;
+    flex-direction: row;
+  }
+  
+  .step-number {
+    width: 35px;
+    height: 35px;
+    font-size: 0.9rem;
+  }
+  
+  .step-text {
+    font-size: 0.9rem;
+    flex: 1;
+    word-wrap: break-word;
+  }
+  
+  .gift-illustration {
+    height: 250px;
+  }
+  
+  .gift-box-visual {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .box-body {
+    width: 100px;
+    height: 60px;
+  }
+  
+  .box-lid {
+    width: 110px;
+    height: 12px;
+    top: 45px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Gift Box",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Build your Warmth Gift Box"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Create the perfect gift set for your loved ones with our curated heated apparel collection."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        }
+      ],
+      "default": "gift"
+    },
+    {
+      "type": "text",
+      "id": "steps",
+      "label": "Steps",
+      "info": "Enter each step on a new line",
+      "default": "1. Select Gift\n2. Add-Ons\n3. Checkout\n4. Get Warm"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift Box"
+    }
+  ]
+}
+{% endschema %}

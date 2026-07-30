@@ -1,0 +1,329 @@
+<div id="faq_section" class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+    
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>How long does it take for my order to arrive?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Standard shipping typically takes 3-5 business days within the continental US. Express shipping options are available for faster delivery. International shipping times vary by location.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>What is your return policy?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>We offer a 30-day return policy for all unused items in their original packaging. Returns are free and easy - just contact our customer service team to initiate the process.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>How do I care for my heated apparel?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Most of our heated apparel can be machine washed on gentle cycle and air dried. Always remove the battery before washing. Check the care label on each item for specific instructions.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>What is the battery life of your products?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Battery life varies by product and heat setting. On high heat, most products last 3-6 hours. On low heat, you can expect 6-12 hours of continuous use. Battery life also depends on ambient temperature.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Are your products safe to wear?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, all our heated apparel is designed with safety in mind. Our products feature automatic shut-off, temperature control, and are made with fire-resistant materials. They are certified safe for everyday use.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Do you offer international shipping?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, we ship to most countries worldwide. International shipping rates and delivery times vary by destination. Please check our shipping page for specific rates to your country.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>What if my product stops working?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>All our products come with a 1-year warranty. If your product stops working within the warranty period, we'll repair or replace it free of charge. Contact our support team for assistance.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Can I wash my heated apparel?</span>
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, but always remove the battery first. Most items can be machine washed on gentle cycle with cold water. Air dry only - never use a dryer as it can damage the heating elements.</p>
+        </div>
+      </div>
+    </div>
+    
+    {% if section.settings.show_load_more %}
+      <div class="load-more-section">
+        <button class="load-more-btn" onclick="loadMoreFAQs()">
+          {{ section.settings.load_more_text }}
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+.faq-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid #e9ecef;
+  margin-bottom: 0;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 25px 0;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+  color: #ff6b35;
+}
+
+.faq-icon {
+  transition: transform 0.3s ease;
+  color: #ff6b35;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px;
+}
+
+.faq-answer p {
+  padding: 0 0 25px 0;
+  margin: 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+.load-more-section {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.load-more-btn {
+  padding: 15px 40px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.load-more-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .faq-section {
+    padding: 60px 0;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .faq-question {
+    padding: 20px 0;
+    font-size: 1rem;
+  }
+  
+  .faq-answer p {
+    padding: 0 0 20px 0;
+  }
+  
+  .load-more-btn {
+    padding: 12px 30px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-section {
+    padding: 40px 0;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .faq-question {
+    padding: 15px 0;
+    font-size: 0.95rem;
+  }
+  
+  .faq-answer p {
+    padding: 0 0 15px 0;
+    font-size: 0.9rem;
+  }
+  
+  .load-more-btn {
+    padding: 10px 25px;
+    font-size: 0.85rem;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const faqItems = document.querySelectorAll('.faq-item');
+  
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    
+    question.addEventListener('click', function() {
+      const isActive = item.classList.contains('active');
+      
+      // Close all other FAQ items
+      faqItems.forEach(otherItem => {
+        if (otherItem !== item) {
+          otherItem.classList.remove('active');
+        }
+      });
+      
+      // Toggle current item
+      if (isActive) {
+        item.classList.remove('active');
+      } else {
+        item.classList.add('active');
+      }
+    });
+  });
+});
+
+function loadMoreFAQs() {
+  // This would typically load more FAQ items via AJAX
+  console.log('Loading more FAQs...');
+  
+  // For demo purposes, we'll just show an alert
+  alert('More FAQs would be loaded here in a real implementation.');
+}
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_load_more",
+      "label": "Show Load More Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "load_more_text",
+      "label": "Load More Text",
+      "default": "Load More"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Section"
+    }
+  ]
+}
+{% endschema %}
+
+

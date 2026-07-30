@@ -1,0 +1,261 @@
+<style>
+  
+  nav.header.header-hide{
+    display:none;
+  }
+  #shopify-section-{{ section.id }}{
+  }
+  .page-header-nav-section .main-nav-header-section{
+    background: {{ section.settings.background_color }};
+  }
+  .page-header-nav-section .product-header-sticky {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 4;
+}
+  .main-container-holder .product-header-sticky{
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 4;
+  }
+  .page-header-nav-section::-webkit-scrollbar {
+      display:none;
+  }
+
+  .page-header-nav-section .nav-item{
+    border-bottom:3px solid {{ section.settings.background_color }};
+    line-height:normal;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    padding: 12px 0;
+  }
+  .page-header-nav-section .nav-item:hover{
+    color: {{ section.settings.underline_color }} !important;
+  }
+  .page-header-nav-section .nav-item.active{
+    border-color: {{ section.settings.underline_color }};
+    color: {{ section.settings.underline_color }} !important;
+  }
+  /* FOR MOBILE PHONE */
+  @media only screen and (max-width: 768px) {
+    .page-header-nav-section .main-container-holder{
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .page-header-nav-section .main-container-holder::-webkit-scrollbar {
+        display: none;
+    }
+    .page-header-nav-section .page-width{
+      width: fit-content;
+      min-width: 100%;
+    }
+    .page-header-nav-section .nav-item{
+        white-space: nowrap;
+        margin: 0px 15px !important;
+        padding: 10px 0 !important;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+    .page-header-nav-section .nav-item:first-child{
+        margin-left: 0px !important;
+    }
+    .page-header-nav-section .nav-item:last-child{
+        margin-right: 0px !important;
+    }
+  }
+  
+  /* ipad Air */
+  @media only screen 
+    and (min-device-width : 768px) 
+    and (max-device-width : 1024px){
+    .page-header-nav-section .main-container-holder{
+        overflow-x: scroll;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .page-header-nav-section .page-width{
+      width:fit-content;
+    }
+    .page-header-nav-section .nav-item{
+        white-space: nowrap;
+        margin: 0px 15px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+  }
+
+</style>
+<div class="main-nav-header-section">
+  <div class="container">
+    <div class="main-container-holder d-flex align-items-center justify-content-lg-center justify-content-md-center justify-content-sm-start">
+      {% for block in section.blocks %}
+        <span class="nav-item mx-4 py-3 pp-medium body-lg {% if forloop.index == 1 %}active{% endif %}"
+          data-scroll="{{ block.settings.nav_title | handleize }}"
+          style="color: {{ section.settings.heading_color }};"
+          >
+          {{ block.settings.nav_title }}
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const navItems = document.querySelectorAll('.page-header-nav-section .nav-item');
+  const navHeader = document.querySelector('.page-header-nav-section .main-nav-header-section');
+  
+  if (!navItems.length) return;
+  
+  // Smooth scroll to section when nav item is clicked
+  navItems.forEach(function(navItem) {
+    // Click event
+    navItem.addEventListener('click', function(e) {
+      e.preventDefault();
+      handleNavClick(this);
+    });
+    
+    // Touch event for mobile
+    navItem.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      handleNavClick(this);
+    }, { passive: false });
+  });
+  
+  function handleNavClick(navItem) {
+    const targetScroll = navItem.dataset.scroll;
+    if (!targetScroll) return;
+    
+    // Remove active class from all nav items
+    navItems.forEach(item => item.classList.remove('active'));
+    
+    // Add active class to clicked item
+    navItem.classList.add('active');
+    
+    // Find target section by data-scroll attribute
+    const targetSection = document.querySelector('[data-scroll="' + targetScroll + '"]');
+    if (!targetSection) {
+      console.warn('Target section not found:', targetScroll);
+      return;
+    }
+    
+    // Calculate scroll position (account for fixed header)
+    const headerHeight = navHeader ? navHeader.offsetHeight : 0;
+    const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+    
+    // Smooth scroll to target
+    window.scrollTo({
+      top: targetPosition,
+      behavior: 'smooth'
+    });
+  }
+  
+  // 优化：合并 scroll 监听器，使用 requestAnimationFrame
+  let ticking = false;
+  let lastScroll = 0;
+  
+  function updateOnScroll() {
+    const currentScroll = window.pageYOffset;
+    const scrollPosition = currentScroll + (navHeader ? navHeader.offsetHeight : 0) + 100;
+    
+    // 更新 sticky header 状态
+    if (currentScroll > 100) {
+      navHeader.classList.add('product-header-sticky');
+    } else {
+      navHeader.classList.remove('product-header-sticky');
+    }
+    
+    // 更新 active 导航项
+    let currentSection = null;
+    
+    navItems.forEach(function(navItem) {
+      const targetScroll = navItem.dataset.scroll;
+      const targetElement = document.querySelector('[data-scroll="' + targetScroll + '"]');
+      
+      if (targetElement) {
+        const sectionTop = targetElement.offsetTop;
+        const sectionBottom = sectionTop + targetElement.offsetHeight;
+        
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+          currentSection = navItem;
+        }
+      }
+    });
+    
+    if (currentSection) {
+      navItems.forEach(item => item.classList.remove('active'));
+      currentSection.classList.add('active');
+    }
+    
+    lastScroll = currentScroll;
+    ticking = false;
+  }
+  
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateOnScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+});
+</script>
+
+{% schema %}
+    {
+        "class": "page-header-nav-section",
+        "name": "Navigation Header",
+        "templates": ["page"],
+        "limit": 1, 
+        "settings": [
+            {
+                "type": "text",
+                "id": "heading",
+                "label": "Heading"
+            },
+            {
+                "type": "color",
+                "id": "background_color",
+                "label": "Background Color",
+                "default": "#FCFFF8"
+            },
+            {
+                "type": "color",
+                "id": "heading_color",
+                "label": "Heading Color",
+                "default": "#000000"
+            },
+            {
+                "type": "color",
+                "id": "underline_color",
+                "label": "Underline Color",
+                "default": "#FF4438"
+            }
+        ],
+        "blocks": [
+            {
+              "type": "Navigation",
+              "name":"Navigation",
+              "settings": [
+                  {
+                    "type": "text",
+                    "id": "nav_title",
+                    "label": "Nav Title"
+                  }
+              ]
+            }
+        ],
+        "presets" :[{
+            "name" : "Navigation Header"
+        }]
+    }
+  {% endschema %} 

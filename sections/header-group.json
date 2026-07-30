@@ -1,0 +1,345 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p><span style=\"color:#ed6c33\"><b>3-Year</b></span> Heating Elements Warranty<span style=\"color:#ed6c33\"><b> (Web Only)</b></span></p>",
+            "btn_color": "#cc0e14",
+            "btn_border_color": "#2da116",
+            "btn_bg_color": "#727272",
+            "btn_bg_color_gradient": "linear-gradient(46deg, rgba(112, 159, 218, 1) 13%, rgba(170, 248, 219, 1) 86%)"
+          }
+        },
+        "announcement_79t3rc": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "<p><a href=\"https://venustas.com/pages/return-and-exchange-policy\">\n<span><span style=\"color:#ed6c33\"></span></span></a><a href=\"https://venustas.com/pages/return-and-exchange-policy\" style=\"font-weight:bold;color:#ed6c33;text-decoration: underline;\">Holiday Returns Extended</a> — Until Jan 15th, 2026\n</p>",
+            "btn_color": "#cc0e14",
+            "btn_border_color": "#2da116",
+            "btn_bg_color": "#727272",
+            "btn_bg_color_gradient": "linear-gradient(46deg, rgba(112, 159, 218, 1) 13%, rgba(170, 248, 219, 1) 86%)"
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0",
+        "announcement_79t3rc"
+      ],
+      "settings": {
+        "enable_announcement": false,
+        "layout": "slider",
+        "enable_close": false,
+        "color_text": "#ffffff",
+        "bg_color_text": "#232323",
+        "bg_color_text_gradient": "",
+        "font_size_text": 14,
+        "font_style_text": "normal",
+        "font_weight_text": "500",
+        "arrow_active": true,
+        "content_max_width": 100,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "header_navigation_compact_GqQChD": {
+      "type": "header-navigation-compact",
+      "blocks": {
+        "logo_FekfB9": {
+          "type": "logo",
+          "settings": {
+            "logo_position": "always",
+            "logo": "shopify://shop_images/2_4x_4e8f3fa6-f61d-44e6-9479-aaea3ba9a9a2.png",
+            "logo_width": 120,
+            "logo_width_fixed": 100,
+            "logo_text": "",
+            "logo_font_size": 20,
+            "logo_font_weight": "900",
+            "logo_text_transform": "uppercase",
+            "logo_color": "#000000"
+          }
+        },
+        "main_menu_mF8LcE": {
+          "type": "main_menu",
+          "settings": {
+            "menu": "main-menu",
+            "menu_top_spacing": 20,
+            "menu_bottom_spacing": 20,
+            "grid_gap_menu_item": 14,
+            "alignment": "center",
+            "bg_mega_menu": "#f8f8f8",
+            "bg_mega_menu_gradient": "",
+            "lv_1_color": "#000000",
+            "lv_1_color_hover": "#000000",
+            "lv_2_color": "#000000",
+            "lv_2_color_hover": "#000000",
+            "lv_3_color": "#000000",
+            "lv_3_color_hover": "#000000",
+            "sale_item_1": "",
+            "sale_item_2": "",
+            "sale_item_3": "",
+            "sale_item_color": "#d12442",
+            "label_position": "always",
+            "show_label_blink": true,
+            "new_label_1": "",
+            "new_label_2": "",
+            "new_label_3": "",
+            "new_label_color": "#ffffff",
+            "new_label_bg": "#bae4ed",
+            "new_label_bg_gradient": "",
+            "sale_label_1": "",
+            "sale_label_2": "",
+            "sale_label_3": "",
+            "sale_label_color": "#ffffff",
+            "sale_label_bg": "#d12442",
+            "sale_label_bg_gradient": "",
+            "hot_label_1": "",
+            "hot_label_2": "",
+            "hot_label_3": "",
+            "hot_label_color": "#ffffff",
+            "hot_label_bg": "#fff993",
+            "hot_label_bg_gradient": ""
+          }
+        },
+        "header_icons_xamMQh": {
+          "type": "header_icons",
+          "settings": {
+            "show_language_currency": true,
+            "show_search": true,
+            "show_customer": true,
+            "show_wishlist": false,
+            "show_cart": true,
+            "text_font_size": 16,
+            "show_language_currency_sticky": false,
+            "show_search_sticky": true,
+            "show_customer_sticky": false,
+            "show_wishlist_sticky": false,
+            "show_cart_sticky": true,
+            "header_icons_color": "#202020",
+            "header_icons_color_hover": "#202020",
+            "search_border_color": "#e6e6e6",
+            "search_dropdown_bg": "#fafafa",
+            "search_dropdown_bg_gradient": "",
+            "search_dropdown_color": "#505050",
+            "search_dropdown_placeholder_color": "#bcbcbc",
+            "search_dropdown_icon_color": "#ba7a2d",
+            "cart_count_bubble_color": "#ffffff",
+            "cart_count_bubble_bg": "#ba7a2d",
+            "cart_count_bubble_bg_gradient": ""
+          }
+        },
+        "megamenu_style_1_xweNLJ": {
+          "type": "megamenu_style_1",
+          "settings": {
+            "layout_block": "custom_width",
+            "header_custom_width_size": 1200,
+            "item": "Men",
+            "column": 4,
+            "show_banner_1": true,
+            "banner_1": "shopify://shop_images/M2168-men-heated-jacket.jpg",
+            "banner_url_1": "https://business.venustas.com/products/mens-heated-jacket-7-4v",
+            "text_banner_1": "Men's Heated Jacket 7.4V",
+            "text_button_banner_1": "Shop Now",
+            "show_product": false,
+            "product_title": "",
+            "product_collection": "unisex-heated-fleece-hoodie-7-4v"
+          }
+        },
+        "megamenu_style_1_FFyky4": {
+          "type": "megamenu_style_1",
+          "settings": {
+            "layout_block": "custom_width",
+            "header_custom_width_size": 1200,
+            "item": "Women",
+            "column": 4,
+            "show_banner_1": true,
+            "banner_1": "shopify://shop_images/W2118-Heated-Vest.jpg",
+            "banner_url_1": "https://business.venustas.com/products/womens-heated-vest-7-4v",
+            "text_banner_1": "Women's Classic Heated Vest 7.4V",
+            "text_button_banner_1": "Shop Now",
+            "show_product": false,
+            "product_title": "",
+            "product_collection": ""
+          }
+        },
+        "megamenu_style_3_gMPqAH": {
+          "type": "megamenu_style_3",
+          "settings": {
+            "layout_block": "custom_width",
+            "header_custom_width_size": 1200,
+            "mega_tyle": "style1",
+            "item": "Kids",
+            "column": 4,
+            "show_banner_1": true,
+            "banner_1": "shopify://shop_images/boy-mega-menu.png",
+            "banner_url_1": "https://business.venustas.com/collections/kids?filter.p.m.custom.gender=Boy%27s",
+            "show_banner_2": true,
+            "banner_2": "shopify://shop_images/girl-mega-menu.png",
+            "banner_url_2": "https://business.venustas.com/collections/kids?filter.p.m.custom.gender=Girl%27s",
+            "show_banner_3": false,
+            "banner_url_3": "",
+            "show_banner_4": false,
+            "banner_url_4": "",
+            "show_banner_5": false,
+            "banner_url_5": ""
+          }
+        },
+        "megamenu_style_1_fy4xwF": {
+          "type": "megamenu_style_1",
+          "settings": {
+            "layout_block": "custom_width",
+            "header_custom_width_size": 1200,
+            "item": "Accessories",
+            "column": 2,
+            "show_banner_1": true,
+            "banner_1": "shopify://shop_images/socks_S10.jpg",
+            "banner_url_1": "shopify://collections/heated-socks",
+            "text_banner_1": "Unisex Heated Socks 7.4V",
+            "text_button_banner_1": "Shop Now",
+            "show_product": false,
+            "product_title": "",
+            "product_collection": "20w-dual-port-power-adapter-for-5k-battery"
+          }
+        },
+        "megamenu_style_1_yg7gMt": {
+          "type": "megamenu_style_1",
+          "settings": {
+            "layout_block": "custom_width",
+            "header_custom_width_size": 1200,
+            "item": "FEATURED",
+            "column": 2,
+            "show_banner_1": true,
+            "banner_1": "shopify://shop_images/M19-heated-jacket.png",
+            "banner_url_1": "https://business.venustas.com/products/mens-waterproof-heated-lightweight-fellex-jacket",
+            "text_banner_1": "Men's Waterproof Heated Jacket 12V",
+            "text_button_banner_1": "Shop Now",
+            "show_product": false,
+            "product_title": "Featured Products",
+            "product_collection": ""
+          }
+        },
+        "megamenu_style_1_BCjxzq": {
+          "type": "megamenu_style_1",
+          "settings": {
+            "layout_block": "custom_width",
+            "header_custom_width_size": 1200,
+            "item": "Custom",
+            "column": 2,
+            "show_banner_1": true,
+            "banner_1": "shopify://shop_images/M2118-Heated-Vest.jpg",
+            "banner_url_1": "https://business.venustas.com/products/mens-classic-heated-vest-7-4v",
+            "text_banner_1": "Men's Classic Heated Vest 7.4V",
+            "text_button_banner_1": "Shop Now",
+            "show_product": false,
+            "product_title": "Featured Products",
+            "product_collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_FekfB9",
+        "main_menu_mF8LcE",
+        "header_icons_xamMQh",
+        "megamenu_style_1_xweNLJ",
+        "megamenu_style_1_FFyky4",
+        "megamenu_style_3_gMPqAH",
+        "megamenu_style_1_fy4xwF",
+        "megamenu_style_1_yg7gMt",
+        "megamenu_style_1_BCjxzq"
+      ],
+      "custom_css": [
+        ".list-menu.list-menu--inline.text-center .menu-lv-item.menu-lv-1.text-left.no-megamenu:nth-child(1) a {color: #b93205; font-weight: bold;}",
+        ".section-header-navigation .main-menu .menu-lv-1:last-child .menu-lv-1__action {color: #b93205;}"
+      ],
+      "settings": {
+        "container": "full",
+        "padding_full_width": 75,
+        "sticky_header_type": "always",
+        "sticky_header_width": "full",
+        "header_navigation_bg": "#ffffff",
+        "header_navigation_bg_gradient": "",
+        "header_navigation_border_top": "#e6e6e6",
+        "header_navigation_border_bottom": "#e6e6e6"
+      }
+    },
+    "header-mobile": {
+      "type": "header-mobile",
+      "blocks": {
+        "7de2266e-0cd4-4fda-9f09-06f75a17f944": {
+          "type": "menu",
+          "settings": {
+            "color": "#232323"
+          }
+        },
+        "search_EwTahk": {
+          "type": "search",
+          "settings": {
+            "color": "#232323"
+          }
+        },
+        "550fbd21-75fb-4051-9dee-77d91b5239f0": {
+          "type": "logo",
+          "settings": {
+            "logo_mobile": "shopify://shop_images/logo_878754e2-1fb2-4dd2-b6d6-3e4c97c56a5b.png",
+            "logo_width_mobile": 90,
+            "logo_text": "",
+            "logo_font_size": 20,
+            "logo_font_weight": "900",
+            "logo_text_transform": "uppercase",
+            "logo_color": "#232323"
+          }
+        },
+        "20dae707-64c0-4ea3-a05e-561cae9836d8": {
+          "type": "customer",
+          "settings": {
+            "icon": "1",
+            "color": "#232323"
+          }
+        },
+        "633f9dae-3f65-4bda-9ca8-9d3e231aaf9d": {
+          "type": "cart",
+          "settings": {
+            "icon": "2",
+            "color": "#232323",
+            "color_bubble": "#ffffff",
+            "bg_bubble": "#ed6c33"
+          }
+        }
+      },
+      "block_order": [
+        "7de2266e-0cd4-4fda-9f09-06f75a17f944",
+        "search_EwTahk",
+        "550fbd21-75fb-4051-9dee-77d91b5239f0",
+        "20dae707-64c0-4ea3-a05e-561cae9836d8",
+        "633f9dae-3f65-4bda-9ca8-9d3e231aaf9d"
+      ],
+      "custom_css": [],
+      "settings": {
+        "background": "#ffffff",
+        "gradient": "",
+        "sticky_header_type": "always",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header_navigation_compact_GqQChD",
+    "header-mobile"
+  ]
+}

@@ -1,0 +1,2462 @@
+{% style %}
+    .campaign-flash-sale-section{
+        background: linear-gradient( 182deg, #2E2A29 0%, #1E1E1E 100%);
+    }
+    .campaign-flash-sale-section .section-heading{
+    }
+    .campaign-flash-sale-section .heading-element{
+        height:40px;
+        width:fit-content;
+        object-fit:contain;
+    }
+    
+    .campaign-flash-sale-section .inner-section{
+        background-image:url({{ section.settings.background_image | img_url: 'master' }});
+        background-size:cover;
+        background-position:center;
+        padding:40px;
+        border-radius: 12px 12px 12px 12px;
+    }
+    
+    .campaign-flash-sale-section .inner-section .row.flash-row{
+        --bs-gutter-x: 60px;
+    }
+    .campaign-flash-sale-section .left-content-container .image-container{
+        width:100%;
+        height:100%;
+    }
+    .campaign-flash-sale-section .left-content-container .image-container img{
+        width:100%;
+        height:100%;
+        object-fit:contain;
+    }
+
+
+    /* Countdown container */
+    .campaign-flash-sale-section .countdown {
+        display: flex;
+        gap: 2rem;
+        text-align: center;
+        align-items: center;
+    }
+
+    /* Time box */
+    .campaign-flash-sale-section .time-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: #FFF;
+        padding: 15px 7px 7px;
+        width: 85px;
+        border-radius: 4px 4px 4px 4px;
+        position:relative;
+    }
+    .campaign-flash-sale-section .time-box:after{
+    content:":";    
+    position: absolute;
+    right: -20%;
+    top: 30%;
+    color: #000;
+    font-weight:500;
+
+    }
+    .campaign-flash-sale-section .time-box:last-child:after{
+    display:none;
+    }
+        
+    /* Number layout */
+    .campaign-flash-sale-section .number {
+    --size: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15em;
+    font-size: var(--size);
+    font-weight: 700;
+    line-height: 1;
+    height: 1em;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    }
+
+    /* Digit wrapper */
+    .campaign-flash-sale-section .digit {
+    position: relative;
+    width: 1ch;
+    height: 1em;
+    overflow: hidden;
+    }
+
+    /* Each moving digit */
+    .campaign-flash-sale-section .digit span {
+        position: absolute;
+        color: #C7370F;
+        left: 0;
+        right: 0;
+        text-align: center;
+        transform: translateY(0);
+        opacity: 1;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        font-weight: 700 !important;
+    }
+
+    /* old number goes up */
+    .campaign-flash-sale-section .digit span.to-up {
+    transform: translateY(-100%);
+    opacity: 0;
+    }
+
+    /* new number starts below and rises */
+    .campaign-flash-sale-section .digit span.below {
+    transform: translateY(100%);
+    opacity: 0;
+    }
+    .campaign-flash-sale-section .digit span.below.rise {
+    transform: translateY(0);
+    opacity: 1;
+    }
+
+    /* Label */
+    .campaign-flash-sale-section .label {
+    font-size: 16px;
+    margin-top: 10px;
+    line-height:normal;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+    .campaign-flash-sale-section .digit span {
+        transition: none;
+    }
+    }
+
+    .campaign-flash-sale-section .fill-heading{
+        background: #C7370F;
+        padding:6px 30px;
+        width:fit-content;
+        border-radius:10px;
+        position:relative;
+    }
+    .campaign-flash-sale-section .fill-heading .element-img{
+        position: absolute;
+        width: 60px;
+        right: -11%;
+        bottom: -40%;
+    }
+    .campaign-flash-sale-section .fill-heading span{
+        font-size:94px;
+        line-height: 105px;
+    }
+    .campaign-flash-sale-section .outline-heading{
+        width:fit-content;
+        transform: rotate(353deg) translateY(20%) translateX(2%);
+        position: relative;
+        z-index: 1;
+    }
+    .campaign-flash-sale-section .outline-heading span{
+        font-size:100px;
+        color: #000000;
+        -webkit-text-stroke: 1px #ffffff;
+    }
+    .campaign-flash-sale-section .form-subscription-container{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        width:80%;
+        margin-top:30px;
+    }
+    .campaign-flash-sale-section .form-subscription-container input{
+        flex:1;
+        background: #FFF;
+        border:none;
+        border-radius: 12px 12px 12px 12px;
+        padding:15px 15px;
+    }
+    .campaign-flash-sale-section .form-subscription-container button{
+        border:none;
+        padding:10px 35px;
+        background: #C7370F;
+        border-radius: 12px 12px 12px 12px;
+    }
+
+    /* Klaviyo Form Styles */
+    .campaign-flash-sale-section .klaviyo-form-WgFTvN form{
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+    .campaign-flash-sale-section .klaviyo-form-WgFTvN input[type="email"]{
+        flex: 1 !important;
+        background: #FFF !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 15px !important;
+        font-size: 16px !important;
+        width: 100% !important;
+    }
+    .campaign-flash-sale-section .klaviyo-form-WgFTvN button[type="submit"],
+    .campaign-flash-sale-section .klaviyo-form-WgFTvN button.klaviyo-submit-button{
+        border: none !important;
+        padding: 10px 35px !important;
+        background: #C7370F !important;
+        border-radius: 12px !important;
+        color: #FFF !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        width: 100% !important;
+    }
+    .campaign-flash-sale-section .klaviyo-form-WgFTvN button[type="submit"]:hover,
+    .campaign-flash-sale-section .klaviyo-form-WgFTvN button.klaviyo-submit-button:hover{
+        background: #a52e0c !important;
+    }
+
+    .campaign-flash-sale-section .limited-time-offer-slider .float-nav{
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+        z-index: 10;
+        pointer-events: none;
+    }
+    .campaign-flash-sale-section .limited-time-offer-slider .float-nav button{
+        position: absolute;
+        background: #F2E0BD;
+        width: 45px;
+        height: 45px;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        pointer-events: auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
+    .campaign-flash-sale-section .limited-time-offer-slider .float-nav button:hover{
+        background: #e6c99a;
+        transform: scale(1.1);
+    }
+    .campaign-flash-sale-section .limited-time-offer-slider .float-nav button:disabled{
+        opacity: 0.3;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+    .campaign-flash-sale-section .limited-time-offer-slider .float-nav .owl-prev{
+        left: -20px;
+    }
+    .campaign-flash-sale-section .limited-time-offer-slider .float-nav .owl-next{
+        right: -20px;
+    }
+    .campaign-flash-sale-section .limited-time-offer-slider .swiper-slide{
+        height:auto;
+    }
+    .campaign-flash-sale-section .limited-time-offer-slider .swiper-slide .product-item{
+        /* background-color:#FFF;
+        padding:15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column; */
+    }
+    /* .campaign-flash-sale-section .product-item:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .campaign-flash-sale-section .product-item .product-image{
+        position: relative;
+        margin-bottom: 15px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #f8f8f8;
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .campaign-flash-sale-section .product-item .product-image a{
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    .campaign-flash-sale-section .product-item .product-image img{
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+        display: block;
+    }
+    .campaign-flash-sale-section .product-item .product-image:hover img{
+        transform: scale(1.08);
+    } */
+    .campaign-flash-sale-section .sale-badge{
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #C7370F;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    .campaign-flash-sale-section .product-info{
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+    .campaign-flash-sale-section .product-title{
+        margin: 0 0 10px 0;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+    .campaign-flash-sale-section .product-title a{
+        color: #333;
+        text-decoration: none;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .campaign-flash-sale-section .product-title a:hover{
+        color: #C7370F;
+    }
+    .campaign-flash-sale-section .product-colors{
+        display: flex;
+        gap: 8px;
+        margin: 0 0 10px 0;
+        flex-wrap: wrap;
+    }
+    .campaign-flash-sale-section .product-rating{
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 8px 0;
+    }
+    .campaign-flash-sale-section .product-rating .stars{
+        display: flex;
+        gap: 2px;
+    }
+    .campaign-flash-sale-section .product-rating .stars i{
+        color: #FFB800;
+        font-size: 14px;
+    }
+    .campaign-flash-sale-section .product-rating .review-count{
+        color: #666;
+        font-size: 13px;
+    }
+    .campaign-flash-sale-section .product-tags{
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 0 0 10px 0;
+    }
+    .campaign-flash-sale-section .product-tags .tag-item{
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        color: #666;
+        padding: 2px 0;
+        letter-spacing: 0.5px;
+    }
+    .campaign-flash-sale-section .product-tags .tag-item:not(:last-child)::after{
+        content: " | ";
+        color: #999;
+        margin-left: 6px;
+    }
+    .campaign-flash-sale-section .product-bottom-row{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: auto;
+    }
+    .campaign-flash-sale-section .product-price-wrapper{
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+    }
+    .campaign-flash-sale-section .btn-wishlist{
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        color: #666;
+        font-size: 20px;
+        transition: all 0.3s ease;
+    }
+    .campaign-flash-sale-section .btn-wishlist:hover{
+        color: #C7370F;
+        transform: scale(1.1);
+    }
+    .campaign-flash-sale-section .btn-wishlist.active{
+        color: #C7370F;
+    }
+    .campaign-flash-sale-section .btn-wishlist.active i{
+        font-weight: 900;
+    }
+    .campaign-flash-sale-section .product-price{
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .campaign-flash-sale-section .price-sale{
+        color: #C7370F;
+        font-weight: 700;
+        font-size: 18px;
+    }
+    .campaign-flash-sale-section .price-compare{
+        color: #999;
+        text-decoration: line-through;
+        font-size: 14px;
+    }
+    .campaign-flash-sale-section .price-regular{
+        color: #333;
+        font-weight: 600;
+        font-size: 18px;
+    }
+    .campaign-flash-sale-section .color-option{
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid #ddd;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    .campaign-flash-sale-section .color-option:hover{
+        border-color: #C7370F;
+        transform: scale(1.1);
+    }
+    .campaign-flash-sale-section .color-option.active{
+        border-color: #C7370F;
+        box-shadow: 0 0 0 2px rgba(199, 55, 15, 0.2);
+    }
+    .campaign-flash-sale-section .size-type-buttons{
+        display: none;
+        gap: 8px;
+        margin: 8px 0;
+    }
+    .campaign-flash-sale-section .size-type-buttons.show{
+        display: flex;
+    }
+    .campaign-flash-sale-section .size-type-btn{
+        padding: 6px 16px;
+        background: #f5f5f5;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        color: #666;
+        transition: all 0.3s ease;
+    }
+    .campaign-flash-sale-section .size-type-btn:hover{
+        border-color: #C7370F;
+        color: #C7370F;
+    }
+    .campaign-flash-sale-section .size-type-btn.active{
+        background: #C7370F;
+        border-color: #C7370F;
+        color: white;
+    }
+    .campaign-flash-sale-section .product-sizes{
+        display: flex;
+        gap: 8px;
+        margin: 8px 0 10px 0;
+        flex-wrap: wrap;
+    }
+    .campaign-flash-sale-section .size-option{
+        padding: 6px 12px;
+        background: #f5f5f5;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        color: #666;
+        transition: all 0.3s ease;
+        min-width: 40px;
+        text-align: center;
+    }
+    .campaign-flash-sale-section .size-option:hover{
+        border-color: #C7370F;
+        color: #C7370F;
+    }
+    .campaign-flash-sale-section .size-option.active{
+        background: #C7370F;
+        border-color: #C7370F;
+        color: white;
+    }
+    .campaign-flash-sale-section .size-option.hidden{
+        display: none;
+    }
+    .campaign-flash-sale-section .btn-add-to-cart{
+        background: #C7370F;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+    .campaign-flash-sale-section .btn-add-to-cart:hover{
+        background: #a52e0c;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(199, 55, 15, 0.3);
+    }
+    .campaign-flash-sale-section .btn-add-to-cart i{
+        font-size: 14px;
+    }
+    .campaign-flash-sale-section .btn-add-to-cart.disabled{
+        background: #ccc;
+        cursor: not-allowed;
+    }
+    .campaign-flash-sale-section .limited-time-offer-slider .float-nav button i{
+        font-size:16px;
+    }
+
+    
+    .campaign-flash-sale-section  .section-heading{
+        margin-left:-30px;
+    }
+    .campaign-flash-sale-section .section-heading span{
+        position:relative;
+    }
+    .campaign-flash-sale-section .section-heading:before{
+        content:"";
+        display:inline-block;
+        height:35px;
+        width:35px;
+        top:0;
+        position:relative;
+        background-image:url({{ section.settings.heading_element | img_url: 'master' }});
+        background-size:contain;
+        background-repeat:no-repeat;
+    }
+    /* FOR MOBILE PHONE */
+    @media only screen and (max-width: 768px) {
+        .campaign-flash-sale-section  .section-heading{
+            margin-left:-25px;
+        }
+        .campaign-flash-sale-section .section-heading:before{
+            height:30px;
+            width:30px;
+        }
+        .campaign-flash-sale-section .form-subscription-container{
+            width:92%;
+        }
+        /* Klaviyo Form Mobile Styles */
+        .campaign-flash-sale-section .klaviyo-form-WgFTvN form{
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+        }
+        .campaign-flash-sale-section .klaviyo-form-WgFTvN input[type="email"]{
+            padding: 12px 15px !important;
+            font-size: 14px !important;
+            width: 100% !important;
+        }
+        .campaign-flash-sale-section .klaviyo-form-WgFTvN button[type="submit"],
+        .campaign-flash-sale-section .klaviyo-form-WgFTvN button.klaviyo-submit-button{
+            padding: 10px 20px !important;
+            font-size: 14px !important;
+            width: 100% !important;
+        }
+        .campaign-flash-sale-section .inner-section{
+            padding:30px 10px;
+        }
+        .campaign-flash-sale-section .inner-section .row.flash-row{
+            --bs-gutter-x: 0px;
+        }
+        .campaign-flash-sale-section .countdown{
+            justify-content:center;
+        }
+        .campaign-flash-sale-section .limited-time-offer-slider .float-nav .owl-prev{
+            left: -15px;
+        }
+        .campaign-flash-sale-section .limited-time-offer-slider .float-nav .owl-next{
+            right: -15px;
+        }
+        .campaign-flash-sale-section .btn-add-to-cart{
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        /* .campaign-flash-sale-section .product-item .product-image{
+            min-height: clamp(160px, 32vh, 220px);
+        }
+        .campaign-flash-sale-section .product-item .product-image img{
+            height: clamp(160px, 32vh, 220px);
+        } */
+        .campaign-flash-sale-section .color-option{
+            width: 24px;
+            height: 24px;
+        }
+        .campaign-flash-sale-section .size-type-btn{
+            padding: 5px 12px;
+            font-size: clamp(11px, 3.0vw, 12px);
+        }
+        .campaign-flash-sale-section .size-option{
+            padding: 5px 10px;
+            font-size: clamp(10px, 2.8vw, 11px);
+            min-width: 36px;
+        }
+        .campaign-flash-sale-section .product-colors{
+            gap: 6px;
+            margin: 0 0 10px 0;
+        }
+        .campaign-flash-sale-section .product-rating .stars i{ font-size: clamp(10px, 2.8vw, 12px); }
+        .campaign-flash-sale-section .product-rating .review-count{ font-size: clamp(10px, 2.8vw, 11px); }
+        .campaign-flash-sale-section .product-tags .tag-item{ font-size: clamp(9px, 2.6vw, 11px); }
+        .campaign-flash-sale-section .product-bottom-row{
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .campaign-flash-sale-section .btn-add-to-cart{ width: auto; justify-content: center; padding: 6px 12px; font-size: clamp(11px, 3.2vw, 12px); }
+        .campaign-flash-sale-section .btn-wishlist{ font-size: clamp(16px, 4.6vw, 18px); }
+        .campaign-flash-sale-section .product-price-wrapper{ gap: 6px; }
+        .campaign-flash-sale-section .product-title{ font-size: clamp(13px, 3.8vw, 15px); }
+        .campaign-flash-sale-section .price-sale, .campaign-flash-sale-section .price-regular{ font-size: clamp(14px, 3.8vw, 16px); }
+        .campaign-flash-sale-section .price-compare{ font-size: clamp(10px, 2.8vw, 12px); }
+
+        /* Mobile bottom summary for first two products */
+        .campaign-flash-sale-section .mobile-bottom-products{
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .campaign-flash-sale-section .mobile-bottom-products .mini-card{
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+        .campaign-flash-sale-section .mobile-bottom-products .mini-thumb{
+            width: 64px;
+            height: 64px;
+            border-radius: 6px;
+            background: #f6f6f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .campaign-flash-sale-section .mobile-bottom-products .mini-thumb img{
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .campaign-flash-sale-section .mobile-bottom-products .mini-title{
+            font-size: clamp(12px, 3.4vw, 14px);
+            line-height: 1.3;
+            color: #222;
+            margin: 0 0 4px 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .campaign-flash-sale-section .mobile-bottom-products .mini-price{
+            font-size: clamp(12px, 3.6vw, 15px);
+            font-weight: 700;
+            color: #C7370F;
+        }
+
+        /* Two-up cards match final mobile style; keep bottom summaries visible */
+    }
+
+    /* ipad Air */
+    @media only screen 
+    and (min-device-width : 768px) 
+    and (max-device-width : 1024px){
+    }
+
+
+/* MOBILES ----------------------------------------------------------------------------------- */
+
+@media only screen and (min-width: 0px) {
+  .campaign-flash-sale-section .number {
+    --size: 24px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.4rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:11px;
+  }
+}
+@media only screen and (min-width: 375px) {
+  .campaign-flash-sale-section .number {
+    --size: 24px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.4rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:11px;
+  }
+}
+@media only screen and (min-width: 390px) {
+  .campaign-flash-sale-section .number {
+    --size: 24px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.4rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:11px;
+  }
+}
+@media only screen and (min-width: 414px) {
+  .campaign-flash-sale-section .number {
+    --size: 24px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.4rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:11px;
+  }
+}
+@media only screen and (min-width: 428px) {
+  .campaign-flash-sale-section .number {
+    --size: 26px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.4rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:11px;
+  }
+}
+@media only screen and (min-width: 480px) {
+  .campaign-flash-sale-section .number {
+    --size: 26px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.4rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:12px;
+  }
+}
+
+/* TABLETS ----------------------------------------------------------------------------------- */
+
+@media only screen and (min-width: 768px) {
+  .campaign-flash-sale-section .number {
+    --size: 26px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.2rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:15px;
+  }
+  .campaign-flash-sale-section .product-bottom-row{
+    flex-direction: row;
+  }
+  .campaign-flash-sale-section .btn-add-to-cart{
+    width: auto;
+  }
+}
+
+
+/* LAPTOPS --------------------------------------------------------------------------------- */
+
+@media only screen and (min-width: 1280px) {
+  .campaign-flash-sale-section .number {
+    --size: 26px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.4rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:16px;
+  }
+}
+@media only screen and (min-width: 1366px) {
+  .campaign-flash-sale-section .number {
+    --size: 28px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.6rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:16px;
+  }
+}
+@media only screen and (min-width: 1440px) {
+  .campaign-flash-sale-section .number {
+    --size: 28px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.6rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:16px;
+  }
+}
+@media only screen and (min-width: 1536px) {
+  .campaign-flash-sale-section .number {
+    --size: 30px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.8rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:16px;
+  }
+}
+@media only screen and (min-width: 1600px) {
+  .campaign-flash-sale-section .number {
+    --size: 30px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:1.8rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:16px;
+  }
+}
+
+/* COMPUTERS --------------------------------------------------------------------------------- */
+@media only screen and (min-width: 1920px) {
+  .campaign-flash-sale-section .number {
+    --size: 34px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:2rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:16px;
+  }
+}
+@media only screen and (min-width: 2560px) {
+  .campaign-flash-sale-section .number {
+    --size: 34px;
+  }
+  .campaign-flash-sale-section .countdown{
+    gap:2rem
+  }
+  .campaign-flash-sale-section .label{
+    font-size:16px;
+  }
+}
+
+{% endstyle %}
+<div id="flash_sale" data-target-date="{{ section.settings.countdown_date | default: '2025-12-31T23:59:59' }}"  class="campaign-flash-sale-section   
+    {% if section.settings.nav_title != blank %} section-scroll
+    {% else %}
+      {% if section.settings.enabled_section_child_scroll %} section-scroll
+       {% endif -%}
+    {% endif %}" 
+
+    {% if section.settings.nav_title != blank %}
+        data-scroll="{{ section.settings.nav_title | handleize }}"
+    {% endif %} 
+    {% if section.settings.enabled_section_child_scroll %}
+        data-child-scroll="{{ section.settings.section_scroll_nav | handleize }}"
+    {% endif %}> 
+    <div class="container section-content">
+        <div class="pb-lg-5 pb-md-5 pb-sm-4">
+            <h2 class="section-heading pp-semibold f-white title-sm text-center">
+                {{ section.settings.heading }}
+            </h2>
+        </div>
+
+        <div class="inner-section">
+            <div class="row flash-row">
+                <div class="col-lg-5 col-md-5 col-sm-12">
+                    <div class="left-content-container">
+                        <div class="image-container">
+                            <img src="{{ section.settings.featured_banner | img_url: 'large' }}" 
+                                 width="600" 
+                                 height="600" 
+                                 alt="Flash Sale Banner"
+                                 loading="lazy">
+                        </div>
+                        <div class="countdown-banner-container mt-lg-5 mt-md-5 mt-sm-4 ps-lg-4 ps-md-4 ps-sm-0">
+                            <p class="pp-semibold body-lg f-black pb-lg-3 pb-md-3 pb-sm-2">
+                                Limited-Time Offer:
+                            </p>
+                            <div class="countdown">
+                                <div class="time-box">
+                                <div class="number" id="days">
+                                    <span class="digit tens"><span>0</span></span>
+                                    <span class="digit ones"><span>0</span></span>
+                                </div>
+                                <div class="label">Days</div>
+                                </div>
+
+                                <div class="time-box">
+                                <div class="number" id="hours">
+                                    <span class="digit tens"><span>0</span></span>
+                                    <span class="digit ones"><span>0</span></span>
+                                </div>
+                                <div class="label">Hours</div>
+                                </div>
+
+                                <div class="time-box">
+                                <div class="number" id="minutes">
+                                    <span class="digit tens"><span>0</span></span>
+                                    <span class="digit ones"><span>0</span></span>
+                                </div>
+                                <div class="label">Minutes</div>
+                                </div>
+
+                                <div class="time-box">
+                                <div class="number" id="seconds">
+                                    <span class="digit tens"><span>0</span></span>
+                                    <span class="digit ones"><span>0</span></span>
+                                </div>
+                                <div class="label">Seconds</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-subscription-container ps-lg-4 ps-md-4 ps-sm-0"> 
+                            <p class="pp-semibold body-xl f-black d-lg-block d-md-block d-sm-none" style="padding-bottom: 20px;">
+                                Get Notified on More Deals
+                            </p>
+                            <p class="pp-semibold body-lg f-black d-lg-none d-md-none d-sm-block" style="padding-bottom: 15px;">
+                                Get Notified on More Deals
+                            </p>
+                            <div class="klaviyo-form-WgFTvN"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 col-md-7 col-sm-12 ">
+                    <div class="col-lg-11 col-md-11 col-sm-12 position-relative">
+                        <div class="limited-time-offer-slider overflow-hidden pt-lg-0 pt-md-0 pt-sm-4 position-relative">
+                            <div class="swiper-wrapper">
+                                {% for product in section.settings.product-list %}
+                                    <div class="swiper-slide">
+                                        {% render 'product-item', product: product, sale_badge_type: section.settings.sale_badge_type, badge_detail: true %}
+                                    </div>
+                                {% endfor %}
+                                {% comment %} {% for product in section.settings.product-list %}
+                                    <div class="swiper-slide">
+                                        <div class="product-item">
+                                            {% if product.featured_image %}
+                                                <div class="product-image">
+                                                    <a href="{{ product.url }}">
+                                                        <img src="{{ product.featured_image | img_url: 'master' }}" 
+                                                             alt="{{ product.title | escape }}"
+                                                             width="400" height="400"
+                                                             loading="lazy">
+                                                    </a>
+                                                    {% if product.compare_at_price > product.price %}
+                                                        <div class="sale-badge">
+                                                            {% assign discount = product.compare_at_price | minus: product.price %}
+                                                            {% assign discount_percentage = discount | times: 100 | divided_by: product.compare_at_price %}
+                                                            <span class="badge-text">-{{ discount_percentage }}%</span>
+                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                            {% endif %}
+                                            
+                                            <div class="product-info">
+                                                <h4 class="product-title">
+                                                    <a href="{{ product.url }}">{{ product.title }}</a>
+                                                </h4>
+                                                
+                                                {% comment %} 1. Color Swatches {% endcomment %}
+                                                {% if product.variants.size > 1 %}
+                                                    <div class="product-colors">
+                                                        {% assign displayed_colors = "" %}
+                                                        {% for variant in product.variants %}
+                                                            {% if variant.option1 %}
+                                                                {% assign color_name = variant.option1 | downcase | strip %}
+                                                                {% unless displayed_colors contains color_name %}
+                                                                    {% assign displayed_colors = displayed_colors | append: color_name | append: "," %}
+                                                                    {% assign color_swatch_file = variant.option1 | handle | append: '.png' %}
+                                                                    <div class="color-option" 
+                                                                         data-variant-id="{{ variant.id }}"
+                                                                         data-color="{{ color_name }}"
+                                                                         data-variant-image="{% if variant.featured_image %}{{ variant.featured_image | img_url: 'master' }}{% endif %}"
+                                                                         title="{{ variant.option1 }}"
+                                                                         style="background-image: url('{{ color_swatch_file | file_url }}'); background-size: cover; background-position: center;">
+                                                                    </div>
+                                                                {% endunless %}
+                                                            {% endif %}
+                                {% endfor %}
+                                                    </div>
+                                                {% endif %}
+                                                
+                                                {% comment %} 1.5. Size Type Buttons (Standard/Tall) - only for black {% endcomment %}
+                                                <div class="size-type-buttons" data-product-id="{{ product.id }}">
+                                                    <button type="button" class="size-type-btn active" data-type="standard">Standard</button>
+                                                    <button type="button" class="size-type-btn" data-type="tall">Tall</button>
+                                                </div>
+                                                
+                                                {% comment %} 1.6. Size Options {% endcomment %}
+                                                {% if product.options_with_values.size > 0 %}
+                                                    {% for option in product.options_with_values %}
+                                                        {% assign option_name_lower = option.name | downcase %}
+                                                        {% if option_name_lower contains 'size' %}
+                                                            <div class="product-sizes">
+                                                                {% assign shown_sizes = '' %}
+                                                                {% for variant in product.variants %}
+                                                                    {% assign size_value = variant.option2 | default: variant.option1 %}
+                                                                    {% unless shown_sizes contains size_value %}
+                                                                        {% assign shown_sizes = shown_sizes | append: '|' | append: size_value %}
+                                                                        {% assign size_upper = size_value | upcase %}
+                                                                        {% assign is_standard = false %}
+                                                                        {% if size_upper == 'S' or size_upper == 'M' or size_upper == 'L' or size_upper == 'XL' or size_upper == '2XL' or size_upper == '3XL' or size_upper == '4XL' or size_upper == '5XL' %}
+                                                                            {% assign is_standard = true %}
+                                                                        {% endif %}
+                                                                        <div class="size-option {% unless is_standard %}size-tall{% endunless %}" 
+                                                                             data-variant-id="{{ variant.id }}"
+                                                                             data-size="{{ size_value }}"
+                                                                             data-size-type="{% if is_standard %}standard{% else %}tall{% endif %}"
+                                                                             title="{{ size_value }}">
+                                                                            {{ size_value }}
+                                                                        </div>
+                                                                    {% endunless %}
+                                                                {% endfor %}
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                {% endif %}
+                                                
+                                                {% comment %} 2. Product Rating and Reviews {% endcomment %}
+                                                <div class="product-rating">
+                                                    <div class="stars">
+                                                        {% assign rating = 5 %}
+                                                        {% if product.metafields.reviews.rating.value %}
+                                                            {% assign rating = product.metafields.reviews.rating.value %}
+                                                        {% endif %}
+                                                        {% for i in (1..5) %}
+                                                            {% if i <= rating %}
+                                                                <i class="fa-solid fa-star"></i>
+                                                            {% else %}
+                                                                <i class="fa-regular fa-star"></i>
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </div>
+                                                    <span class="review-count">
+                                                        {% if product.metafields.reviews.rating_count %}
+                                                            ({{ product.metafields.reviews.rating_count }})
+                                                        {% else %}
+                                                            (0)
+                                                        {% endif %}
+                                                    </span>
+                                                </div>
+                                                
+                                                {% comment %} 3. Product Tags {% endcomment %}
+                                                {% if product.tags.size > 0 %}
+                                                    <div class="product-tags">
+                                                        {% assign tag_count = 0 %}
+                                                        {% for tag in product.tags %}
+                                                            {% if tag_count < 2 %}
+                                                                {% unless tag contains '__' or tag contains 'meta-' %}
+                                                                    <span class="tag-item">{{ tag | upcase }}</span>
+                                                                    {% assign tag_count = tag_count | plus: 1 %}
+                                                                {% endunless %}
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </div>
+                                                {% endif %}
+                                                
+                                                {% comment %} 4. Price, Wishlist and Add Button in Same Row {% endcomment %}
+                                                <div class="product-bottom-row">
+                                                    <div class="product-price-wrapper">
+                                                        <button type="button" class="btn-wishlist" data-product-id="{{ product.id }}" title="Add to Wishlist">
+                                                            <i class="fa-regular fa-heart"></i>
+                                                        </button>
+                                                        <div class="product-price">
+                                                            {% if product.compare_at_price > product.price %}
+                                                                <span class="price-sale">{{ product.price | money }}</span>
+                                                                <span class="price-compare">{{ product.compare_at_price | money }}</span>
+                                                            {% else %}
+                                                                <span class="price-regular">{{ product.price | money }}</span>
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    {% if product.available %}
+                                                        <button type="button" class="btn-add-to-cart js-open-quick-view" 
+                                                                data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                                                                data-product-handle="{{ product.handle }}"
+                                                                data-product-id="{{ product.id }}"
+                                                                data-product-title="{{ product.title | escape }}">
+                                                            <span>Add</span>
+                                                            <i class="fa-solid fa-shopping-bag"></i>
+                                                        </button>
+                                                    {% else %}
+                                                        <button class="btn-add-to-cart disabled" disabled>
+                                                            <span>Sold Out</span>
+                                                        </button>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %} {% endcomment %}
+
+                            
+                            
+                            
+                            </div>
+                            <div class="float-nav d-lg-block d-md-block d-sm-none">
+                                <button type="button" role="presentation" class="owl-prev">
+                                    <i class="fa-solid fa-chevron-left f-main"></i>
+                                </button>
+                                <button type="button" role="presentation" class="owl-next">
+                                    <i class="fa-solid fa-chevron-right f-main"></i>
+                                </button>
+                            </div>
+                        </div>
+                        {% comment %} Mobile bottom quick summary (first 2 products) {% endcomment %}
+                        <div class="mobile-bottom-products d-lg-none d-md-none d-sm-grid">
+                            {% assign products_size = section.settings.product-list.size %}
+                            {% if products_size > 0 %}
+                                {% for product in section.settings.product-list limit: 2 %}
+                                    <a class="mini-card" href="{{ product.url }}">
+                                        <div class="mini-thumb">
+                                            {% if product.featured_image %}
+                                                <img src="{{ product.featured_image | img_url: '120x' }}" 
+                                                     alt="{{ product.title | escape }}" 
+                                                     width="64" 
+                                                     height="64"
+                                                     loading="lazy">
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            <p class="mini-title">{{ product.title }}</p>
+                                            <div class="mini-price">
+                                                {% if product.compare_at_price > product.price %}
+                                                    {{ product.price | money }}
+                                                {% else %}
+                                                    {{ product.price | money }}
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // fallback for older browsers
+    window.requestAnimationFrame = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
+
+    function setupDigits(section) {
+    section.querySelectorAll('.digit').forEach(digit => {
+        const value = digit.textContent.trim() || '0';
+        digit.textContent = '';
+        const span = document.createElement('span');
+        span.textContent = value;
+        digit.appendChild(span);
+        digit.dataset.value = value;
+    });
+    }
+
+    function animateDigit(digitEl, newVal) {
+    const oldVal = digitEl.dataset.value;
+    if (oldVal === String(newVal)) return;
+    digitEl.dataset.value = newVal;
+
+    const oldSpan = document.createElement('span');
+    oldSpan.textContent = oldVal ?? '';
+
+    const newSpan = document.createElement('span');
+    newSpan.textContent = newVal;
+    newSpan.classList.add('below');
+
+    digitEl.innerHTML = '';
+    digitEl.appendChild(oldSpan);
+    digitEl.appendChild(newSpan);
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+        oldSpan.classList.add('to-up');
+        newSpan.classList.add('rise');
+        });
+    });
+
+    // ============================================
+    // 产品详情弹窗系统
+    // ============================================
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        // ========== 1. 创建弹窗结构 ==========
+        if (!document.querySelector('#product-detail-modal')) {
+            const modal = document.createElement('div');
+            modal.id = 'product-detail-modal';
+            modal.className = 'product-modal';
+            modal.innerHTML = `
+                <div class="product-modal-overlay"></div>
+                <div class="product-modal-container">
+                    <button class="product-modal-close" aria-label="Close">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="product-modal-content"></div>
+                </div>`;
+            document.body.appendChild(modal);
+            
+            // ========== 2. 添加CSS样式 ==========
+            const style = document.createElement('style');
+            style.textContent = `
+                /* 弹窗基础样式 - 默认隐藏 */
+                .product-modal {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 9999;
+                    display: none;
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                    will-change: opacity;
+                }
+                
+                /* 显示状态 */
+                .product-modal.show {
+                    display: block;
+                }
+                
+                .product-modal.active {
+                    opacity: 1;
+                }
+                
+                /* 关闭动画完成后移除will-change */
+                .product-modal:not(.show) {
+                    will-change: auto;
+                }
+                
+                /* 遮罩层 - 防止点击背景 */
+                .product-modal-overlay {
+                    position: absolute;
+                    inset: 0;
+                    background: rgba(0, 0, 0, 0.6);
+                    cursor: pointer;
+                    -webkit-tap-highlight-color: transparent;
+                    backdrop-filter: blur(2px);
+                }
+                
+                /* 弹窗容器 */
+                .product-modal-container {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%) scale(0.9);
+                    max-width: 960px;
+                    width: 95vw;
+                    max-height: 90vh;
+                    background: #fff;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    will-change: transform;
+                    backface-visibility: hidden;
+                    -webkit-backface-visibility: hidden;
+                    transform-style: preserve-3d;
+                }
+                
+                .product-modal.active .product-modal-container {
+                    transform: translate(-50%, -50%) scale(1) translateZ(0);
+                }
+                
+                /* 关闭动画完成后移除will-change */
+                .product-modal:not(.show) .product-modal-container {
+                    will-change: auto;
+                }
+                
+                /* 关闭按钮 */
+                .product-modal-close {
+                    position: absolute;
+                    top: 16px;
+                    right: 16px;
+                    z-index: 10;
+                    width: 40px;
+                    height: 40px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: rgba(255, 255, 255, 0.95);
+                    border: none;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    color: #333;
+                    transition: all 0.2s ease;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                }
+                
+                .product-modal-close:hover {
+                    background: #fff;
+                    color: #C7370F;
+                    transform: rotate(90deg);
+                }
+                
+                .product-modal-close:active {
+                    transform: rotate(90deg) scale(0.9);
+                }
+                
+                /* 内容区域 */
+                .product-modal-content {
+                    width: 100%;
+                    height: 100%;
+                    max-height: 90vh;
+                    overflow-y: auto;
+                    overflow-x: hidden;
+                    -webkit-overflow-scrolling: touch;
+                }
+                
+                /* 滚动条样式 */
+                .product-modal-content::-webkit-scrollbar {
+                    width: 8px;
+                }
+                
+                .product-modal-content::-webkit-scrollbar-track {
+                    background: #f1f1f1;
+                }
+                
+                .product-modal-content::-webkit-scrollbar-thumb {
+                    background: #888;
+                    border-radius: 4px;
+                }
+                
+                .product-modal-content::-webkit-scrollbar-thumb:hover {
+                    background: #555;
+                }
+                
+                /* 防止body滚动 - 优化滚动条闪烁 */
+                body.modal-open {
+                    overflow: hidden;
+                    padding-right: var(--scrollbar-width, 0);
+                }
+                
+                /* 防止页面宽度跳动 */
+                body.modal-open .campaign-flash-sale-section {
+                    padding-right: var(--scrollbar-width, 0);
+                }
+                
+                /* 移动端样式 */
+                @media (max-width: 768px) {
+                    .product-modal-container {
+                        top: auto;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        transform: translateY(100%) translateZ(0);
+                        max-width: 100%;
+                        width: 100%;
+                        max-height: 95vh;
+                        border-radius: 16px 16px 0 0;
+                        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+                    
+                    .product-modal.active .product-modal-container {
+                        transform: translateY(0) translateZ(0);
+                    }
+                    
+                    .product-modal-close {
+                        top: 12px;
+                        right: 12px;
+                        width: 36px;
+                        height: 36px;
+                    }
+                    
+                    /* 移动端优化：防止滚动条闪烁 */
+                    body.modal-open {
+                        position: fixed;
+                        width: 100%;
+                        padding-right: 0 !important;
+                    }
+                }
+                
+                /* 加载动画 */
+                .product-modal-loading {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 400px;
+                    font-size: 16px;
+                    color: #666;
+                }
+                
+                .product-modal-loading::after {
+                    content: '';
+                    width: 40px;
+                    height: 40px;
+                    margin-left: 10px;
+                    border: 4px solid #f3f3f3;
+                    border-top: 4px solid #C7370F;
+                    border-radius: 50%;
+                    animation: spin 1s linear infinite;
+                }
+                
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // ========== 3. 定义打开弹窗函数 ==========
+            window.openProductModal = function(productHandle) {
+                if (!productHandle) {
+                    console.error('❌ Product handle is required');
+                    return;
+                }
+                
+                const modal = document.querySelector('#product-detail-modal');
+                const content = modal.querySelector('.product-modal-content');
+                
+                // 保存当前滚动位置（防止关闭时跳动）
+                const scrollY = window.scrollY || window.pageYOffset;
+                modal.dataset.scrollY = scrollY;
+                
+                // 计算滚动条宽度（防止页面跳动）
+                const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+                if (scrollbarWidth > 0) {
+                    document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth + 'px');
+                }
+                
+                // 移动端：使用fixed定位前保存滚动位置
+                if (window.innerWidth <= 768) {
+                    document.body.style.top = `-${scrollY}px`;
+                }
+                
+                // 显示加载状态
+                content.innerHTML = '<div class="product-modal-loading">Loading product details...</div>';
+                
+                // 显示弹窗（先显示，再添加active类以触发动画）
+                modal.classList.add('show');
+                requestAnimationFrame(() => {
+                    document.body.classList.add('modal-open');
+                    requestAnimationFrame(() => {
+                        modal.classList.add('active');
+                    });
+                });
+                
+                // 尝试多个URL加载产品详情
+                const tryUrls = [
+                    `/products/${productHandle}?view=main-product-left-thumbs`,
+                    `/products/${productHandle}?section_id=main-product-left-thumbs`,
+                    `/?section_id=main-product-left-thumbs&product_handle=${encodeURIComponent(productHandle)}`
+                ];
+                
+                (async () => {
+                    let loaded = false;
+                    
+                    for (const url of tryUrls) {
+                        try {
+                            const response = await fetch(url, { credentials: 'same-origin' });
+                            const html = await response.text();
+                            
+                            if (response.ok && html && html.length > 100) {
+                                console.log('✅ Product details loaded successfully');
+                                
+                                // 先插入HTML
+                                content.innerHTML = html;
+                                loaded = true;
+                                
+                                // ========== 立即移除不需要的script标签（防止初始化错误） ==========
+                                try {
+                                    const scriptsToRemove = content.querySelectorAll('script');
+                                    let removedCount = 0;
+                                    
+                                    scriptsToRemove.forEach(script => {
+                                        const scriptContent = script.textContent || '';
+                                        const scriptSrc = script.src || '';
+                                        
+                                        // 移除可能导致错误的脚本
+                                        if (scriptContent.includes('slick') || 
+                                            scriptContent.includes('AnnouncementBar') ||
+                                            scriptContent.includes('masonry') ||
+                                            scriptContent.includes('instagram') ||
+                                            scriptContent.includes('newsletter') ||
+                                            scriptContent.includes('customElements.define') ||
+                                            scriptSrc.includes('announcement') ||
+                                            scriptSrc.includes('instagram') ||
+                                            scriptSrc.includes('newsletter')) {
+                                            script.remove();
+                                            removedCount++;
+                                        }
+                                    });
+                                    
+                                    if (removedCount > 0) {
+                                        console.log('Removed', removedCount, 'problematic scripts');
+                                    }
+                                } catch (error) {
+                                    console.warn('Error removing scripts:', error);
+                                }
+                                
+                                // ========== 捕获弹窗内的错误（防止影响主页面） ==========
+                                window.addEventListener('error', function(e) {
+                                    if (e.target && content.contains(e.target)) {
+                                        // 错误来自弹窗内容，阻止传播
+                                        e.stopPropagation();
+                                        console.warn('Error in modal content (suppressed):', e.message);
+                                        return false;
+                                    }
+                                }, true);
+                                
+                                // ========== 只保留颜色和型号选择器，隐藏其他所有内容 ==========
+                                setTimeout(() => {
+                                    // 找到产品表单容器（包含变体选择器和加购按钮）
+                                    const productForm = content.querySelector('form[action*="/cart/add"], .product-form, [class*="product-form"]');
+                                    
+                                    if (productForm) {
+                                        // 找到所有变体选择器容器（包含label和选择器）
+                                        const variantContainers = productForm.querySelectorAll(
+                                            '.product-form__item, ' +
+                                            '.product-form__input, ' +
+                                            '.variant-selector, ' +
+                                            '.product-options, ' +
+                                            '[class*="variant"], ' +
+                                            '[class*="option"]'
+                                        );
+                                        
+                                        const addButton = productForm.querySelector(
+                                            'button[type="submit"][name="add"], ' +
+                                            'button[name="add"], ' +
+                                            '[data-btn-addToCart], ' +
+                                            '.btn-add-to-cart, ' +
+                                            '.product-form__buttons button, ' +
+                                            '.product-form__submit button'
+                                        );
+                                        
+                                        // 创建新的简化容器
+                                        const simpleContainer = document.createElement('div');
+                                        simpleContainer.style.cssText = 'padding: 20px; max-width: 500px; margin: 0 auto;';
+                                        
+                                        // 复制表单结构但只保留变体选择器和按钮
+                                        const newForm = document.createElement('form');
+                                        newForm.action = productForm.action || '/cart/add';
+                                        newForm.method = productForm.method || 'post';
+                                        newForm.setAttribute('enctype', 'multipart/form-data');
+                                        
+                                        // 如果有变体容器，复制整个容器（包含label和选择器）
+                                        if (variantContainers.length > 0) {
+                                            variantContainers.forEach(container => {
+                                                const cloned = container.cloneNode(true);
+                                                cloned.style.cssText = 'margin-bottom: 20px;';
+                                                newForm.appendChild(cloned);
+                                            });
+                                        } else {
+                                            // 如果没有容器，直接查找选择器和label
+                                            const variantInputs = productForm.querySelectorAll(
+                                                'input[type="radio"][name*="option"], ' +
+                                                'select[name*="option"], ' +
+                                                'input[name="id"], ' +
+                                                'select[name="id"]'
+                                            );
+                                            
+                                            variantInputs.forEach(input => {
+                                                // 找到对应的label
+                                                const label = productForm.querySelector(`label[for="${input.id}"]`);
+                                                if (label) {
+                                                    const labelDiv = document.createElement('div');
+                                                    labelDiv.style.cssText = 'margin-bottom: 10px; font-weight: bold;';
+                                                    labelDiv.appendChild(label.cloneNode(true));
+                                                    newForm.appendChild(labelDiv);
+                                                }
+                                                
+                                                const inputDiv = document.createElement('div');
+                                                inputDiv.style.cssText = 'margin-bottom: 20px;';
+                                                inputDiv.appendChild(input.cloneNode(true));
+                                                newForm.appendChild(inputDiv);
+                                            });
+                                        }
+                                        
+                                        // 复制Add to Cart按钮
+                                        if (addButton) {
+                                            const btnDiv = document.createElement('div');
+                                            btnDiv.style.cssText = 'margin-top: 20px;';
+                                            const clonedBtn = addButton.cloneNode(true);
+                                            clonedBtn.style.cssText = 'width: 100%; padding: 15px; margin-top: 20px; background: #C7370F; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold;';
+                                            btnDiv.appendChild(clonedBtn);
+                                            newForm.appendChild(btnDiv);
+                                        }
+                                        
+                                        simpleContainer.appendChild(newForm);
+                                        
+                                        // 替换整个内容
+                                        content.innerHTML = '';
+                                        content.appendChild(simpleContainer);
+                                        
+                                        console.log('✅ Modal simplified: only variant selectors and Add to Cart button');
+                                    } else {
+                                        // 如果找不到表单，尝试隐藏所有非变体选择器相关的内容
+                                        const allElements = content.querySelectorAll('*');
+                                        allElements.forEach(el => {
+                                            const tagName = el.tagName.toLowerCase();
+                                            const className = el.className || '';
+                                            const id = el.id || '';
+                                            const name = el.getAttribute('name') || '';
+                                            
+                                            // 保留变体选择器相关元素
+                                            const isVariantRelated = 
+                                                tagName === 'form' ||
+                                                tagName === 'input' && (name.includes('option') || name.includes('id')) ||
+                                                tagName === 'select' && (name.includes('option') || name.includes('id')) ||
+                                                tagName === 'option' ||
+                                                tagName === 'label' ||
+                                                tagName === 'button' && (name === 'add' || className.includes('add') || className.includes('cart')) ||
+                                                className.includes('variant') ||
+                                                className.includes('option') ||
+                                                className.includes('product-form') ||
+                                                id.includes('variant') ||
+                                                id.includes('option');
+                                            
+                                            if (!isVariantRelated && el.tagName !== 'BODY' && el.tagName !== 'HTML') {
+                                                el.style.display = 'none';
+                                            }
+                                        });
+                                        
+                                        console.log('⚠️ Product form not found, hiding non-variant elements');
+                                    }
+                                    
+                                    // 监听弹窗内的Add to Cart按钮和表单提交
+                                    try {
+                                        // 监听表单提交
+                                        const forms = content.querySelectorAll('form[action*="/cart/add"]');
+                                        forms.forEach(form => {
+                                            form.addEventListener('submit', function(e) {
+                                                e.preventDefault();
+                                                
+                                                const formData = new FormData(this);
+                                                
+                                                // 使用AJAX提交
+                                                fetch('/cart/add.js', {
+                                                    method: 'POST',
+                                                    body: formData
+                                                })
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    console.log('✅ Product added to cart:', data);
+                                                    // 添加成功后1秒关闭弹窗
+                                                    setTimeout(() => {
+                                                        window.closeProductModal();
+                                                    }, 1000);
+                                                })
+                                                .catch(error => {
+                                                    console.error('❌ Error adding to cart:', error);
+                                                });
+                                            });
+                                        });
+                                        
+                                        // 也监听按钮点击（兼容性）
+                                        const addButtons = content.querySelectorAll('[data-btn-addToCart], .btn-add-to-cart, button[name="add"], button[type="submit"]');
+                                        addButtons.forEach(btn => {
+                                            btn.addEventListener('click', function(e) {
+                                                // 如果按钮在表单内，让表单处理提交
+                                                if (btn.closest('form')) {
+                                                    return; // 让表单的submit事件处理
+                                                }
+                                                
+                                                e.preventDefault();
+                                                // 添加成功后1秒关闭弹窗
+                                                setTimeout(() => {
+                                                    window.closeProductModal();
+                                                }, 1000);
+                                            });
+                                        });
+                                        
+                                        console.log('🛒 Bound', forms.length, 'forms and', addButtons.length, 'Add to Cart buttons');
+                                    } catch (error) {
+                                        console.warn('Error binding Add to Cart buttons:', error);
+                                    }
+                                    
+                                    console.log('✅ Modal ready - showing only variant selectors and Add to Cart button');
+                                }, 500);
+                                
+                                break;
+                            }
+                        } catch (error) {
+                            console.error('Error loading URL:', url, error);
+                        }
+                    }
+                    
+                    // 如果所有URL都失败，显示错误
+                    if (!loaded) {
+                        console.error('Failed to load product details from all URLs');
+                        content.innerHTML = `
+                            <div style="padding:40px;text-align:center;">
+                                <h3 style="margin-bottom:20px;">Unable to load product details</h3>
+                                <p style="margin-bottom:20px;color:#666;">Please try again or visit the product page directly.</p>
+                                <a href="/products/${productHandle}" 
+                                   style="display:inline-block;padding:12px 24px;background:#C7370F;color:#fff;text-decoration:none;border-radius:6px;">
+                                    View Product Page
+                                </a>
+                            </div>
+                        `;
+                    }
+                })();
+            };
+            
+            // ========== 4. 定义关闭弹窗函数 ==========
+            window.closeProductModal = function() {
+                const modal = document.querySelector('#product-detail-modal');
+                if (!modal || !modal.classList.contains('active')) return;
+                
+                // 获取保存的滚动位置
+                const scrollY = parseInt(modal.dataset.scrollY || '0', 10);
+                
+                // Step 1: 移除active类触发淡出动画
+                modal.classList.remove('active');
+                
+                // Step 2: 等待淡出动画完成后，再移除body类（防止滚动条闪烁）
+                setTimeout(() => {
+                    // 移除body的modal-open类
+                    document.body.classList.remove('modal-open');
+                    
+                    // 移动端：恢复滚动位置
+                    if (window.innerWidth <= 768) {
+                        document.body.style.removeProperty('top');
+                        // 恢复到之前的滚动位置（无动画，避免闪烁）
+                        if (scrollY > 0) {
+                            window.scrollTo(0, scrollY);
+                        }
+                    }
+                    
+                    // 重置滚动条宽度变量
+                    document.documentElement.style.removeProperty('--scrollbar-width');
+                    
+                    // Step 3: 再等待一帧后完全隐藏弹窗
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            modal.classList.remove('show');
+                            
+                            // Step 4: 清空内容（最后执行，避免DOM变化引起闪烁）
+                            setTimeout(() => {
+                                modal.querySelector('.product-modal-content').innerHTML = '';
+                                // 清除保存的滚动位置
+                                delete modal.dataset.scrollY;
+                            }, 50);
+                        });
+                    });
+                }, 300);
+            };
+            
+            // ========== 5. 绑定关闭事件 ==========
+            // 点击遮罩层关闭
+            modal.querySelector('.product-modal-overlay').addEventListener('click', function() {
+                window.closeProductModal();
+            });
+            
+            // 点击关闭按钮关闭
+            modal.querySelector('.product-modal-close').addEventListener('click', function() {
+                window.closeProductModal();
+            });
+            
+            // 触摸事件（移动端优化）
+            modal.querySelector('.product-modal-overlay').addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                window.closeProductModal();
+            }, { passive: false });
+            
+            modal.querySelector('.product-modal-close').addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                window.closeProductModal();
+            }, { passive: false });
+            
+            // ESC键关闭
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    window.closeProductModal(); 
+                }
+            });
+        }
+    });
+
+    setTimeout(() => {
+        digitEl.innerHTML = '';
+        const final = document.createElement('span');
+        final.textContent = newVal;
+        digitEl.appendChild(final);
+    }, 550);
+    }
+
+    function setupCountdown(section) {
+    setupDigits(section);
+
+    const targetDateStr = section.dataset.targetDate;
+    if (!targetDateStr) return;
+
+    const targetDate = new Date(targetDateStr).getTime();
+    
+    // 优化：缓存DOM查询
+    const countdownContainer = section.querySelector('.countdown');
+    if (!countdownContainer) return;
+    
+    const elements = {
+      days: { tens: null, ones: null },
+      hours: { tens: null, ones: null },
+      minutes: { tens: null, ones: null },
+      seconds: { tens: null, ones: null }
+    };
+    
+    Object.keys(elements).forEach(id => {
+      const el = section.querySelector(`#${id}`);
+      if (el) {
+        elements[id].tens = el.querySelector('.tens');
+        elements[id].ones = el.querySelector('.ones');
+      }
+    });
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+        countdownContainer.innerHTML = '<div class="label">Countdown finished!</div>';
+        return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        const timeMap = [
+        { id: 'days', value: days },
+        { id: 'hours', value: hours },
+        { id: 'minutes', value: minutes },
+        { id: 'seconds', value: seconds },
+        ];
+
+        timeMap.forEach(({ id, value }) => {
+        const tensEl = elements[id].tens;
+        const onesEl = elements[id].ones;
+        if (!tensEl || !onesEl) return;
+
+        const tens = Math.floor(value / 10);
+        const ones = value % 10;
+
+        if (tensEl.dataset.value !== String(tens)) animateDigit(tensEl, tens);
+        if (onesEl.dataset.value !== String(ones)) animateDigit(onesEl, ones);
+        });
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    }
+
+    // 立即初始化倒计时
+    document.querySelectorAll('.campaign-flash-sale-section').forEach(section => {
+      setupCountdown(section);
+    });
+
+    // Initialize Swiper for product slider
+    document.addEventListener('DOMContentLoaded', function() {
+        const productSlider = document.querySelector('.limited-time-offer-slider');
+        if (!productSlider) return;
+
+        const prevButton = productSlider.querySelector('.owl-prev');
+        const nextButton = productSlider.querySelector('.owl-next');
+        
+        // 等待Swiper库加载
+        function initSwiper() {
+          if (typeof Swiper === 'undefined') {
+            setTimeout(initSwiper, 100);
+            return;
+          }
+          
+          const swiper = new Swiper('.limited-time-offer-slider', {
+            slidesPerView: 2,
+            spaceBetween: 16,
+            loop: false,
+            speed: 600,
+            grabCursor: true,
+            watchOverflow: true,
+            navigation: {
+                nextEl: '.owl-next',
+                prevEl: '.owl-prev',
+            },
+            breakpoints: {
+                0: {
+                    slidesPerView: 2,
+                    spaceBetween: 12,
+                },
+                480: {
+                    slidesPerView: 2,
+                    spaceBetween: 14,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 16,
+                },
+                1024: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                1280: {
+                    slidesPerView: 2,
+                    spaceBetween: 24,
+                }
+            },
+            on: {
+                init: function() {
+                    updateNavigationButtons(this);
+                },
+                slideChange: function() {
+                    updateNavigationButtons(this);
+                },
+                resize: function() {
+                    updateNavigationButtons(this);
+                }
+            }
+        });
+
+        function updateNavigationButtons(swiperInstance) {
+            if (prevButton) {
+                prevButton.disabled = swiperInstance.isBeginning;
+            }
+            if (nextButton) {
+                nextButton.disabled = swiperInstance.isEnd;
+            }
+        }
+      }
+      
+      // 调用初始化
+      initSwiper();
+    });
+
+    // Color variant selection functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const productItems = document.querySelectorAll('.campaign-flash-sale-section .product-item');
+        
+        productItems.forEach(function(productItem) {
+            const colorOptions = productItem.querySelectorAll('.color-option');
+            const addButton = productItem.querySelector('.ajax-add-to-cart');
+            const productImage = productItem.querySelector('.product-image img');
+            
+            if (colorOptions.length > 0) {
+                // Set first color as active
+                colorOptions[0].classList.add('active');
+                
+                colorOptions.forEach(function(colorOption) {
+                    colorOption.addEventListener('click', function() {
+                        // Remove active class from all options
+                        colorOptions.forEach(opt => opt.classList.remove('active'));
+                        
+                        // Add active class to clicked option
+                        this.classList.add('active');
+                        
+                        // Update variant ID in button
+                        const variantId = this.getAttribute('data-variant-id');
+                        if (addButton && variantId) {
+                            addButton.setAttribute('data-variant-id', variantId);
+                        }
+                        
+                        // Update product image from variant image data
+                        const variantImageUrl = this.getAttribute('data-variant-image');
+                        if (productImage && variantImageUrl && variantImageUrl !== '' && variantImageUrl !== 'null') {
+                            productImage.src = variantImageUrl;
+                        }
+                        
+                        // Show/hide Standard/Tall buttons based on color
+                        const colorName = this.getAttribute('data-color');
+                        const sizeTypeButtons = productItem.querySelector('.size-type-buttons');
+                        if (sizeTypeButtons) {
+                            if (colorName && colorName.toLowerCase().includes('black')) {
+                                sizeTypeButtons.classList.add('show');
+                            } else {
+                                sizeTypeButtons.classList.remove('show');
+                            }
+                        }
+                    });
+                });
+                
+                // Initialize: check if first color is black
+                const firstColor = colorOptions[0].getAttribute('data-color');
+                const sizeTypeButtons = productItem.querySelector('.size-type-buttons');
+                if (sizeTypeButtons && firstColor && firstColor.toLowerCase().includes('black')) {
+                    sizeTypeButtons.classList.add('show');
+                }
+            }
+            
+            // Standard/Tall button functionality
+            const sizeTypeButtons = productItem.querySelectorAll('.size-type-btn');
+            const sizeOptions = productItem.querySelectorAll('.size-option');
+            
+            sizeTypeButtons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    // Update active state
+                    sizeTypeButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const selectedType = this.getAttribute('data-type');
+                    
+                    // Show/hide sizes based on type
+                    sizeOptions.forEach(function(sizeOpt) {
+                        const sizeType = sizeOpt.getAttribute('data-size-type');
+                        if (sizeType === selectedType) {
+                            sizeOpt.classList.remove('hidden');
+                        } else {
+                            sizeOpt.classList.add('hidden');
+                        }
+                    });
+                    
+                    // Auto-select first visible size
+                    const firstVisible = productItem.querySelector('.size-option:not(.hidden)');
+                    if (firstVisible) {
+                        sizeOptions.forEach(opt => opt.classList.remove('active'));
+                        firstVisible.classList.add('active');
+                        const variantId = firstVisible.getAttribute('data-variant-id');
+                        if (addButton && variantId) {
+                            addButton.setAttribute('data-variant-id', variantId);
+                        }
+                    }
+                });
+            });
+            
+            // Size option click handler
+            sizeOptions.forEach(function(sizeOpt) {
+                sizeOpt.addEventListener('click', function() {
+                    sizeOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const variantId = this.getAttribute('data-variant-id');
+                    if (addButton && variantId) {
+                        addButton.setAttribute('data-variant-id', variantId);
+                    }
+                });
+            });
+            
+            // Initialize: show only standard sizes by default (if size type buttons exist)
+            const sizeTypeContainer = productItem.querySelector('.size-type-buttons');
+            if (sizeTypeContainer && sizeTypeContainer.classList.contains('show')) {
+                sizeOptions.forEach(function(sizeOpt) {
+                    if (sizeOpt.getAttribute('data-size-type') !== 'standard') {
+                        sizeOpt.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    });
+
+    // Ajax Add to Cart functionality for product-item forms
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle variant image clicks to update variant ID
+        const productItems = document.querySelectorAll('.campaign-flash-sale-section .product-item');
+        
+        productItems.forEach(function(item) {
+            const variantImages = item.querySelectorAll('.product-image img[data-variant]');
+            const variantInput = item.querySelector('input[name="id"]');
+            
+            if (variantImages.length > 0 && variantInput) {
+                variantImages.forEach(function(img) {
+                    img.style.cursor = 'pointer';
+                    img.style.touchAction = 'manipulation';
+                    img.style.webkitTapHighlightColor = 'transparent';
+                    
+                    // Click event
+                    img.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        // Remove active class from all images
+                        variantImages.forEach(i => i.classList.remove('active'));
+                        // Add active to clicked image
+                        this.classList.add('active');
+                        // Update hidden input
+                        const variantId = this.getAttribute('data-variant');
+                        if (variantId) {
+                            variantInput.value = variantId;
+                        }
+                    });
+                    
+                    // Touch event for mobile
+                    img.addEventListener('touchstart', function(e) {
+                        e.stopPropagation();
+                        // Remove active class from all images
+                        variantImages.forEach(i => i.classList.remove('active'));
+                        // Add active to touched image
+                        this.classList.add('active');
+                        // Update hidden input
+                        const variantId = this.getAttribute('data-variant');
+                        if (variantId) {
+                            variantInput.value = variantId;
+                        }
+                    }, { passive: true });
+                });
+            }
+        });
+        
+        // Handle product-item form submissions
+        const productForms = document.querySelectorAll('.campaign-flash-sale-section .product-atc-form');
+        
+        productForms.forEach(function(form) {
+            const submitButton = form.querySelector('button[type="submit"]');
+            
+            // Add touch event for mobile responsiveness
+            if (submitButton) {
+                submitButton.style.touchAction = 'manipulation';
+                submitButton.style.webkitTapHighlightColor = 'transparent';
+            }
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const variantInput = form.querySelector('input[name="id"]');
+                const submitButton = form.querySelector('button[type="submit"]');
+                
+                if (!variantInput || !submitButton) return;
+                
+                // Get product handle from the closest product item
+                const productItem = form.closest('.product-item');
+                const productLink = productItem ? productItem.querySelector('a[href*="/products/"]') : null;
+                let productHandle = null;
+                
+                if (productLink) {
+                    const href = productLink.getAttribute('href');
+                    const match = href.match(/\/products\/([^/?]+)/);
+                    if (match) {
+                        productHandle = match[1];
+                    }
+                }
+                
+                // Check if product has multiple variants (check if there are variant images)
+                const variantImages = productItem ? productItem.querySelectorAll('.product-image img[data-variant]') : [];
+                const hasMultipleVariants = variantImages.length > 1;
+                
+                // ========== 根据产品ID打开弹窗 ==========
+                if (productHandle) {
+                    
+                    // 调用打开弹窗函数
+                    if (typeof window.openProductModal === 'function') {
+                        window.openProductModal(productHandle);
+                    } else {
+                        console.error('openProductModal function not found');
+                    }
+                    return; // 阻止后续的直接加购流程
+                }
+                
+                // ========== 如果没有product handle，直接加入购物车 ==========
+                console.warn('No product handle found, adding to cart directly');
+                const variantId = variantInput.value;
+                if (!variantId) {
+                    alert('Please select a product variant.');
+                    return;
+                }
+                
+                // Disable button and show loading state
+                const originalText = submitButton.innerHTML;
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<span class="body-sm pp-semibold f-white">Adding...</span>';
+                
+                // Add to cart via Ajax
+                fetch('/cart/add.js', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        id: variantId,
+                        quantity: 1
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Restore button state with success message
+                    submitButton.innerHTML = '<span class="body-sm pp-semibold f-white">Added!</span>';
+                    
+                    // Update cart count
+                    fetch('/cart.js')
+                        .then(r => r.json())
+                        .then(cart => {
+                            document.querySelectorAll('[data-cart-count], .cart-count, .cartCount').forEach(el => {
+                                el.textContent = cart.item_count || 0;
+                            });
+                        });
+                    
+                    setTimeout(function() {
+                        submitButton.disabled = false;
+                        submitButton.innerHTML = originalText;
+                    }, 1500);
+                    
+                    // Trigger multiple cart drawer opening methods
+                    setTimeout(function() {
+                        // Method 1: Try common cart drawer selectors
+                        const cartDrawerSelectors = [
+                            '[data-cart-drawer]',
+                            '.cart-drawer',
+                            '#cart-drawer',
+                            '.mini-cart',
+                            '#mini-cart',
+                            '.side-cart',
+                            '#side-cart',
+                            '[data-mini-cart]',
+                            '.halo-sidebar-wrapper',
+                            '[data-sidebar-cart]'
+                        ];
+                        
+                        let cartOpened = false;
+                        for (const selector of cartDrawerSelectors) {
+                            const drawer = document.querySelector(selector);
+                            if (drawer) {
+                                drawer.classList.add('active', 'open', 'is-open', 'show');
+                                drawer.style.display = 'block';
+                                cartOpened = true;
+                                break;
+                            }
+                        }
+                        
+                        // Method 2: Add body classes
+                        document.body.classList.add('cart-open', 'mini-cart-open', 'sidebar-open');
+                        
+                        // Method 3: Trigger custom events
+                        document.dispatchEvent(new Event('cart:refresh'));
+                        document.dispatchEvent(new CustomEvent('theme:cart:open'));
+                        window.dispatchEvent(new Event('cart:updated'));
+                        
+                        // Method 4: jQuery fallback
+                        if (typeof jQuery !== 'undefined') {
+                            jQuery('body').trigger('added.cart');
+                            jQuery(document).trigger('cart.requestComplete');
+                        }
+                        
+                        // Method 5: Halo theme specific
+                        if (typeof halo !== 'undefined' && halo.updateCart) {
+                            halo.updateCart();
+                        }
+                        if (typeof theme !== 'undefined' && theme.updateCart) {
+                            theme.updateCart();
+                        }
+                        
+                        // Method 6: Click cart icon to trigger
+                        const cartIcons = document.querySelectorAll('[data-cart-icon], .cart-icon, .header-cart, [data-header-cart]');
+                        if (!cartOpened && cartIcons.length > 0) {
+                            cartIcons[0].click();
+                        }
+                    }, 100);
+                })
+                .catch(error => {
+                    console.error('Error adding to cart:', error);
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalText;
+                    alert('Failed to add product to cart. Please try again.');
+                });
+            });
+        });
+        
+        // Also handle old ajax-add-to-cart buttons (if any)
+        const oldAjaxButtons = document.querySelectorAll('.campaign-flash-sale-section .ajax-add-to-cart');
+        oldAjaxButtons.forEach(function(button) {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const variantId = this.getAttribute('data-variant-id');
+                if (!variantId) return;
+                
+                // Disable button and show loading state
+                const originalText = this.innerHTML;
+                this.disabled = true;
+                this.innerHTML = '<span>Adding...</span>';
+                
+                // Add to cart via Ajax
+                fetch('/cart/add.js', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        id: variantId,
+                        quantity: 1
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Restore button state
+                    button.disabled = false;
+                    button.innerHTML = originalText;
+                    
+                    // Update cart count
+                    fetch('/cart.js')
+                        .then(r => r.json())
+                        .then(cart => {
+                            document.querySelectorAll('[data-cart-count], .cart-count, .cartCount').forEach(el => {
+                                el.textContent = cart.item_count || 0;
+                            });
+                        });
+                    
+                    // Open cart sidebar
+                    setTimeout(function() {
+                        const cartDrawerSelectors = [
+                            '[data-cart-drawer]',
+                            '.cart-drawer',
+                            '#cart-drawer',
+                            '.mini-cart',
+                            '#mini-cart',
+                            '.side-cart',
+                            '#side-cart',
+                            '[data-mini-cart]',
+                            '.halo-sidebar-wrapper',
+                            '[data-sidebar-cart]'
+                        ];
+                        
+                        let cartOpened = false;
+                        for (const selector of cartDrawerSelectors) {
+                            const drawer = document.querySelector(selector);
+                            if (drawer) {
+                                drawer.classList.add('active', 'open', 'is-open', 'show');
+                                drawer.style.display = 'block';
+                                cartOpened = true;
+                                break;
+                            }
+                        }
+                        
+                        // Add body classes
+                        document.body.classList.add('cart-open', 'mini-cart-open', 'sidebar-open');
+                        
+                        // Trigger custom events
+                        document.dispatchEvent(new Event('cart:refresh'));
+                        document.dispatchEvent(new CustomEvent('theme:cart:open'));
+                        window.dispatchEvent(new Event('cart:updated'));
+                        
+                        // Click cart icon if drawer not found
+                        if (!cartOpened) {
+                            const cartIcons = document.querySelectorAll('[data-cart-icon], .cart-icon, .header-cart, [data-header-cart]');
+                            if (cartIcons.length > 0) {
+                                cartIcons[0].click();
+                            }
+                        }
+                    }, 100);
+                })
+                .catch(error => {
+                    console.error('Error adding to cart:', error);
+                    button.disabled = false;
+                    button.innerHTML = originalText;
+                    alert('Failed to add product to cart. Please try again.');
+                });
+            });
+        });
+    });
+
+    // Wishlist functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const wishlistButtons = document.querySelectorAll('.btn-wishlist');
+        
+        wishlistButtons.forEach(function(button) {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const productId = this.getAttribute('data-product-id');
+                const icon = this.querySelector('i');
+                
+                // Toggle wishlist state
+                if (this.classList.contains('active')) {
+                    // Remove from wishlist
+                    this.classList.remove('active');
+                    icon.classList.remove('fa-solid');
+                    icon.classList.add('fa-regular');
+                    
+                    // Remove from localStorage
+                    let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+                    wishlist = wishlist.filter(id => id !== productId);
+                    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                } else {
+                    // Add to wishlist
+                    this.classList.add('active');
+                    icon.classList.remove('fa-regular');
+                    icon.classList.add('fa-solid');
+                    
+                    // Add to localStorage
+                    let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+                    if (!wishlist.includes(productId)) {
+                        wishlist.push(productId);
+                        localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                    }
+                }
+            });
+            
+            // Check if product is in wishlist on page load
+            const productId = button.getAttribute('data-product-id');
+            const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            if (wishlist.includes(productId)) {
+                button.classList.add('active');
+                const icon = button.querySelector('i');
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid');
+            }
+        });
+    });
+
+</script>
+{% schema %}
+    {
+        "name": "Campaign Flash Sale",
+        "limit": 1, 
+        "settings": [
+            {
+                "type": "checkbox",
+                "id": "enabled_section_child_scroll",
+                "label": "Enabled Section Child Scroll"
+            },
+            {
+                "type": "text",
+                "id": "section_scroll_nav",
+                "label": "Section Scroll Nav",
+                "info": "Need to Enabled first Section Scroll"
+            },
+            {
+                "type": "text",
+                "id": "nav_title",
+                "label": "Navigation Title"
+            },
+            {
+                "type": "image_picker",
+                "id": "background_image",
+                "label": "Background Image"
+            },
+            {
+                "type": "image_picker",
+                "id": "heading_element",
+                "label": "Heading Element"
+            },
+            {
+                "type": "text",
+                "id": "heading",
+                "label": "Heading",
+                "default": "Limited-Time Offer"
+            },
+            {
+                "type": "image_picker",
+                "id": "featured_banner",
+                "label": "Featured Banner"
+            },
+            {
+                "type": "product_list",
+                "id": "product-list",
+                "label": "Product List"
+            },
+            {
+                "type": "text",
+                "id": "countdown_date",
+                "label": "Countdown End Date",
+                "default": "2025-12-31T23:59:59",
+                "info": "Format: YYYY-MM-DDTHH:MM:SS (e.g., 2025-12-31T23:59:59)"
+            }
+        ],
+        "presets" :[{
+            "name" : "Campaign Flash Sale"
+        }]
+    }
+  {% endschema %} 

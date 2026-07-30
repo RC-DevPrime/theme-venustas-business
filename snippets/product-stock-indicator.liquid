@@ -1,0 +1,47 @@
+{%- liquid
+  assign stock_percent_raw = 0
+  assign stock_percent_metafield = product.metafields.custom.stock_left
+  if stock_percent_metafield != blank
+    if stock_percent_metafield.value != blank
+      assign stock_percent_raw = stock_percent_metafield.value
+    else
+      assign stock_percent_raw = stock_percent_metafield
+    endif
+  endif
+
+  assign stock_percent = stock_percent_raw | plus: 0
+  if stock_percent < 0
+    assign stock_percent = 0
+  endif
+  if stock_percent > 100
+    assign stock_percent = 100
+  endif
+
+  assign bar_fill_width = stock_percent
+  if bar_fill_width < 8
+    assign bar_fill_width = 8
+  endif
+-%}
+
+{% assign stock_percent_display = stock_percent | round %}
+{% capture stock_indicator_html %}
+<div
+  role="status"
+  aria-live="polite"
+  class="product-stock-indicator"
+  data-stock-left="{{ stock_percent }}"
+  style="--stock-indicator-fill: {{ bar_fill_width }}%;"
+>
+  <span class="product-stock-indicator__label">
+    Only {{ stock_percent_display }}% left
+  </span>
+  <span class="product-stock-indicator__bar" aria-hidden="true">
+    <span class="product-stock-indicator__fill"></span>
+  </span>
+</div>
+{% endcapture %}
+
+{% comment %} 核心判断：仅当库存百分比>0时才输出 {% endcomment %}
+{% if stock_percent_display > 0 %}
+  {{ stock_indicator_html }}
+{% endif %}

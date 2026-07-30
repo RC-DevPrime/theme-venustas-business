@@ -1,0 +1,268 @@
+<div id="heatwave_club" class="heatwave-club" 
+     style="{% if section.settings.background_image %}
+              background-image: url('{{ section.settings.background_image | img_url: '1920x600' }}');
+              background-size: cover;
+              background-position: center;
+            {% else %}
+              background: #000000; /* 背景图为空时默认全黑 */
+            {% endif %}">
+  <div class="club-overlay"></div>
+  <div class="container">
+    <div class="club-content">
+      <!-- 左侧图片区域 (60%) -->
+      <div class="club-visual">
+        {% if section.settings.visual_image %}
+          <img src="{{ section.settings.visual_image | img_url: '800x800' }}" 
+               alt="Club Visual" 
+               class="club-visual-image"
+               loading="lazy">
+        {% endif %}
+      </div>
+      
+      <!-- 右侧内容区域 (40%) -->
+      <div class="club-info">
+        {% if section.settings.show_icon %}
+          <img src='https://cdn.shopify.com/s/files/1/0457/1099/9709/files/50611_2x_b3e5af06-8547-4c2e-94f7-52350d955f21.png?v=1761078597' width="24" height="24">
+        {% endif %}
+        <h2 class="club-title">{{ section.settings.title }}</h2>
+        <p class="club-description">{{ section.settings.description }}</p>
+        <a href="/pages/heatwave-club" class="join-btn">{{ section.settings.button_text }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* 保持原有样式不变 */
+.heatwave-club {
+  position: relative;
+  padding: 100px 0;
+  color: white;
+  overflow: hidden;
+}
+
+.club-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(45, 45, 45, 0.6) 100%);
+  z-index: 1;
+}
+
+/* 60% 40% 布局 - 增加间距 */
+.club-content {
+  display: grid;
+  grid-template-columns: 60% 40%; /* 左侧60% 右侧40% */
+  gap: 80px; /* 大幅增加间距（从40px增至80px） */
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  max-width: 1500px; /* 适当增加最大宽度，避免间距过大导致内容过窄 */
+  margin: 0 auto;
+  padding: 0 40px; /* 增加左右内边距，进一步拉开边缘距离 */
+}
+
+/* 左侧图片样式 - 限制最大宽度，避免过宽 */
+.club-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 20px; /* 给图片右侧单独增加内边距 */
+}
+
+.club-visual-image {
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 右侧内容样式 - 增加左侧内边距 */
+.club-info {
+  text-align: left;
+  padding: 20px 0 20px 20px; /* 左侧增加内边距，拉开与图片的距离 */
+}
+
+.club-info img[width="24"] {
+  margin-bottom: 25px;
+  display: inline-block;
+}
+
+.club-title {
+  font-size: 3rem;
+  font-weight: 900;
+  margin: 0 0 25px 0;
+  line-height: 1.2;
+  background: linear-gradient(45deg, #ffffff, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.club-description {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin: 0 0 40px 0;
+  opacity: 0.9;
+}
+
+.join-btn {
+  display: inline-block;
+  padding: 18px 40px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.join-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(255, 107, 53, 0.6);
+  color: white;
+  text-decoration: none;
+}
+
+/* 响应式调整 - 按屏幕尺寸逐步减小间距 */
+@media (max-width: 1200px) {
+  .club-content {
+    gap: 60px; /* 中等屏幕适当减小间距 */
+    padding: 0 30px;
+  }
+}
+
+@media (max-width: 992px) {
+  .club-content {
+    grid-template-columns: 55% 45%;
+    gap: 50px; /* 平板设备进一步减小 */
+  }
+  
+  .club-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .club-content {
+    grid-template-columns: 1fr; /* 移动端堆叠显示 */
+    gap: 40px; /* 堆叠时保持适当间距 */
+    padding: 0 20px;
+  }
+  
+  .club-visual {
+    padding-right: 0; /* 移动端取消图片右侧内边距 */
+  }
+  
+  .club-info {
+    padding: 20px 0; /* 移动端取消内容左侧内边距 */
+    text-align: center;
+  }
+  
+  .club-visual-image {
+    max-height: 350px;
+  }
+  
+  .club-title {
+    font-size: 2.2rem;
+  }
+  
+  .club-description {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heatwave-club {
+    padding: 60px 0;
+  }
+  
+  .club-title {
+    font-size: 1.8rem;
+  }
+  
+  .join-btn {
+    padding: 15px 30px;
+    font-size: 1rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Heatwave Club",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Join The Venustas Heatwave Club"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Get exclusive access to new products, special discounts, and member-only benefits."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Join Now"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image",
+      "info": "Leave empty to use solid black background"
+    },
+    {
+      "type": "image_picker",
+      "id": "visual_image",
+      "label": "Left Side Visual Image",
+      "info": "This image will be displayed on the left side (60% width on desktop)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "crown",
+          "label": "Crown"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "flame",
+          "label": "Flame"
+        }
+      ],
+      "default": "crown"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Heatwave Club"
+    }
+  ]
+}
+{% endschema %}

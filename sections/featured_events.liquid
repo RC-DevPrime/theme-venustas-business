@@ -1,0 +1,590 @@
+{%- liquid
+  assign section_id = 'featured-events-' | append: section.id
+-%}
+
+<div class="featured-events" id="{{ section_id }}">
+  <div class="container">
+    <!-- Section Header with Icon (仅显示图标，无圆形背景) -->
+    <div class="section-header">
+      {% if section.settings.show_icon %}
+        <div>
+          {% if section.settings.custom_icon %}
+            <img src="{{ section.settings.custom_icon | img_url: '50x50' }}" alt="Section icon" width="24" height="24">
+          {% else %}
+            {% case section.settings.icon %}
+              {% when 'gift' %}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2L13.09 8.26L19 9L13.09 9.74L12 16L10.91 9.74L5 9L10.91 8.26L12 2Z" fill="currentColor"/>
+                </svg>
+              {% when 'star' %}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                </svg>
+              {% when 'heart' %}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z" fill="currentColor"/>
+                </svg>
+              {% when 'diamond' %}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 2L2 7L12 22L22 7L18 2H6ZM8.5 4H15.5L17.5 7H6.5L8.5 4Z" fill="currentColor"/>
+                </svg>
+              {% when 'crown' %}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM12 18C13.1 18 14 17.1 14 16C14 14.9 13.1 14 12 14C10.9 14 10 14.9 10 16C10 17.1 10.9 18 12 18Z" fill="currentColor"/>
+                </svg>
+              {% when 'flame' %}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C8.5 2 6 4.5 6 8C6 10.5 7.5 12.5 9 14C10.5 15.5 12 17 12 19C12 20.1 12.9 21 14 21C15.1 21 16 20.1 16 19C16 17 14.5 15.5 13 14C11.5 12.5 10 10.5 10 8C10 6.5 10.5 5 12 2Z" fill="currentColor"/>
+                </svg>
+            {% endcase %}
+          {% endif %}
+        </div>
+      {% endif %}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+
+    <!-- Events Carousel -->
+    <div class="events-carousel-wrapper">
+      <div class="events-carousel" data-carousel>
+        <div class="events-track">
+      {% for block in section.blocks %}
+            <div class="event-card" {{ block.shopify_attributes }} 
+                 style="{% if block.settings.background_image %}background-image: url('{{ block.settings.background_image | img_url: '600x300' }}'); background-size: cover; background-position: center;{% endif %}">
+              <!-- Icon Area with Half-Round Background -->
+              <div class="event-icon-area">
+                {% if block.settings.custom_icon %}
+                  <img src="{{ block.settings.custom_icon | img_url: '60x60' }}" alt="Event icon" width="32" height="32">
+                {% else %}
+                  {% case block.settings.icon %}
+                    {% when 'gift' %}
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L13.09 8.26L19 9L13.09 9.74L12 16L10.91 9.74L5 9L10.91 8.26L12 2Z" fill="currentColor"/>
+                      </svg>
+                    {% when 'shopping-bag' %}
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z" fill="currentColor"/>
+                      </svg>
+                    {% when 'crown' %}
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM12 18C13.1 18 14 17.1 14 16C14 14.9 13.1 14 12 14C10.9 14 10 14.9 10 16C10 17.1 10.9 18 12 18Z" fill="currentColor"/>
+                      </svg>
+                    {% when 'star' %}
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+                      </svg>
+                    {% when 'heart' %}
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z" fill="currentColor"/>
+                      </svg>
+                    {% when 'diamond' %}
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 2L2 7L12 22L22 7L18 2H6ZM8.5 4H15.5L17.5 7H6.5L8.5 4Z" fill="currentColor"/>
+                      </svg>
+                  {% endcase %}
+                {% endif %}
+                
+                {% if block.settings.show_new_tag %}
+                  <div class="new-tag">NEW</div>
+                {% endif %}
+              </div>
+              
+              <!-- Content Area -->
+              <div class="event-content">
+                <h3 class="event-title">{{ block.settings.title }}</h3>
+                <p class="event-description">{{ block.settings.description }}</p>
+                {% if block.settings.button_text != blank and block.settings.button_link != blank %}
+                  <a href="{{ block.settings.button_link }}" class="event-button" {% if block.settings.open_in_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                    {{ block.settings.button_text }}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      
+      <!-- Navigation Arrows -->
+      <button class="carousel-nav carousel-prev" aria-label="Previous events">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="carousel-nav carousel-next" aria-label="Next events">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.59 16.59L10 18L16 12L10 6L8.59 7.41L13.17 12L8.59 16.59Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Carousel Indicators -->
+    <div class="carousel-indicators">
+      {% assign total_slides = section.blocks.size %}
+      {% for i in (1..total_slides) %}
+        <button class="indicator {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+.featured-events {
+  padding: 80px 0;
+  background: #121212;
+  color: white;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 50px;
+  gap: 15px; /* 图标与标题的间距 */
+}
+
+/* 核心修改：移除圆形背景，只保留图标 */
+.section-icon {
+  /* 移除圆形背景相关样式 */
+  width: auto; /* 自适应图标宽度 */
+  height: auto; /* 自适应图标高度 */
+  /* 移除背景和圆角 */
+  background: none;
+  border-radius: 0;
+  /* 保持图标居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700; /* 图标颜色（可自定义，如金色） */
+}
+
+/* 调整图标大小 */
+.section-icon svg,
+.section-icon img {
+  width: 32px; /* 图标宽度 */
+  height: 32px; /* 图标高度 */
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+}
+
+/* 以下样式保持不变 */
+.events-carousel-wrapper {
+  position: relative;
+  margin-bottom: 0;
+}
+
+.events-carousel {
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.events-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 20px;
+}
+
+.event-card {
+  flex: 0 0 calc(33.333% - 13.333px);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  min-height: 120px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #d32f2f;
+}
+
+.event-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+.event-icon-area {
+  width: 35%;
+  height: 100%;
+  background: #f8f5e6;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.event-icon-area svg,
+.event-icon-area img {
+  fill: #d32f2f;
+}
+
+.new-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #f57c00;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  z-index: 3;
+}
+
+.event-content {
+  width: 65%;
+  padding: 0 20px;
+  z-index: 2;
+}
+
+.event-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.event-description {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.9);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.event-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.event-button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+
+.carousel-nav:hover {
+  background: rgba(0,0,0,0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+  left: -20px;
+}
+
+.carousel-next {
+  right: -20px;
+}
+
+.carousel-nav svg {
+  fill: white;
+}
+
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  background: #ff6b35;
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  .event-card {
+    flex: 0 0 100%;
+    min-height: 100px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const carousel = document.querySelector('[data-carousel]');
+  if (!carousel) return;
+  
+  const track = carousel.querySelector('.events-track');
+  const cards = carousel.querySelectorAll('.event-card');
+  const prevBtn = document.querySelector('.carousel-prev');
+  const nextBtn = document.querySelector('.carousel-next');
+  const indicators = document.querySelectorAll('.indicator');
+  
+  let currentSlide = 0;
+  const totalSlides = cards.length;
+  const cardsPerView = window.innerWidth <= 768 ? 1 : 3;
+  
+  function updateCarousel() {
+    const translateX = -(currentSlide * (100 / cardsPerView));
+    track.style.transform = `translateX(${translateX}%)`;
+    
+    indicators.forEach((indicator, index) => {
+      indicator.classList.toggle('active', index === currentSlide);
+    });
+  }
+  
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % Math.ceil(totalSlides / cardsPerView);
+    updateCarousel();
+  }
+  
+  function prevSlide() {
+    currentSlide = currentSlide === 0 ? Math.ceil(totalSlides / cardsPerView) - 1 : currentSlide - 1;
+    updateCarousel();
+  }
+  
+  if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+  if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+  
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+      currentSlide = index;
+      updateCarousel();
+    });
+  });
+  
+  if (totalSlides > cardsPerView) {
+    setInterval(nextSlide, 5000);
+  }
+  
+  window.addEventListener('resize', () => {
+    const newCardsPerView = window.innerWidth <= 768 ? 1 : 3;
+    if (newCardsPerView !== cardsPerView) {
+      currentSlide = 0;
+      updateCarousel();
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Featured Events",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Featured Events Overview"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Section Icon",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Default Section Icon",
+      "options": [
+        {
+          "value": "gift",
+          "label": "Gift Box"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "diamond",
+          "label": "Diamond"
+        },
+        {
+          "value": "crown",
+          "label": "Crown"
+        },
+        {
+          "value": "flame",
+          "label": "Flame"
+        }
+      ],
+      "default": "gift",
+      "info": "Choose a default icon or upload a custom one below"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon",
+      "label": "Upload Custom Section Icon",
+      "info": "Upload your own icon to replace the default one (recommended size: 50x50px)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "event",
+      "name": "Event Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Event Title",
+          "default": "Early Bird Specials - Up To"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Event Description",
+          "default": "50% Off & Free Shipping"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Default Event Icon",
+          "options": [
+            {
+              "value": "gift",
+              "label": "Gift Box"
+            },
+            {
+              "value": "shopping-bag",
+              "label": "Shopping Bag"
+            },
+            {
+              "value": "crown",
+              "label": "Crown"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            }
+          ],
+          "default": "gift",
+          "info": "Choose a default icon or upload a custom one below"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Upload Custom Event Icon",
+          "info": "Upload your own icon to replace the default one (recommended size: 60x60px)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_new_tag",
+          "label": "Show NEW Tag",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_in_new_tab",
+          "label": "Open Link in New Tab",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Event Background Image",
+          "info": "Upload a background image for this event card (recommended size: 600x300px)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Featured Events",
+      "blocks": [
+        {
+          "type": "event",
+          "settings": {
+            "title": "Early Bird Specials - Up To",
+            "description": "50% Off & Free Shipping",
+            "icon": "gift"
+          }
+        },
+        {
+          "type": "event",
+          "settings": {
+            "title": "Bundle Bonanza - Up To $150",
+            "description": "Off 3+ Items",
+            "icon": "shopping-bag",
+            "show_new_tag": true
+          }
+        },
+        {
+          "type": "event",
+          "settings": {
+            "title": "VIP Exclusive - Triple Points",
+            "description": "For First-Time Buyers",
+            "icon": "crown"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

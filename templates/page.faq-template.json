@@ -1,0 +1,145 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "rich_text_jLKdtd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_YxTm6h": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "FAQ",
+            "heading_size": 30,
+            "heading_size_mb": 30,
+            "heading_line_height": 1,
+            "heading_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "heading_YxTm6h"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "container": "container",
+        "padding_full_width": 0,
+        "enable_border_top": false,
+        "enable_border_bottom": false,
+        "color_border_bottom": "#e8e8e8",
+        "mg_top_desktop": 50,
+        "mg_top_tablet": 50,
+        "mg_top_mobile": 50,
+        "mg_bottom_desktop": 50,
+        "mg_bottom_tablet": 50,
+        "mg_bottom_mobile": 50,
+        "rich_text_bg": "#ffffff",
+        "rich_text_bg_gradient": "",
+        "enable_column": false
+      }
+    },
+    "collapsible_content_mdEARz": {
+      "type": "collapsible-content",
+      "blocks": {
+        "content_aimnVk": {
+          "type": "content",
+          "settings": {
+            "heading": "What is the minimum order quantity?",
+            "content": "<p>The minimum order quantity is 20 pieces. You can mix and match different styles and sizes within your order.</p>",
+            "page": ""
+          }
+        },
+        "content_bpgYjH": {
+          "type": "content",
+          "settings": {
+            "heading": "How can I get wholesale pricing or discount?",
+            "content": "<p>Please submit your order requirements, including styles and quantities, via the <a href=\"/pages/contact\" title=\"Contact\"><strong>[Contact Us]</strong></a> form. Our sales team will provide a wholesale quote based on your request.</p>",
+            "page": ""
+          }
+        },
+        "content_JWWLmk": {
+          "type": "content",
+          "settings": {
+            "heading": "How long will it take to process my order?",
+            "content": "<p>After submitting your order, a draft will be generated for review. We will provide the best quote based on your requirements and send the official order within two business days.</p>",
+            "page": ""
+          }
+        },
+        "content_DRReXm": {
+          "type": "content",
+          "settings": {
+            "heading": "What payment methods are available?",
+            "content": "<p>For orders up to USD 3,000, payment by credit card is accepted.<br/>For orders over USD 3,000, ACH or wire transfer is recommended to avoid the 3% credit card processing fee.<br/>For more details on ACH or wire transfer, please contact our sales team.</p>",
+            "page": ""
+          }
+        },
+        "content_Rdct4h": {
+          "type": "content",
+          "settings": {
+            "heading": "Do you offer customization services?",
+            "content": "<p>Absolutely! We provide professional logo embroidery and heat transfer printing to elevate your brand's presence. Discover our full range of bespoke options on our<a href=\"/pages/customization-services\" title=\"Customization Services\"><strong> [Customization Services page]</strong>.</a><br/></p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_aimnVk",
+        "content_bpgYjH",
+        "content_JWWLmk",
+        "content_DRReXm",
+        "content_Rdct4h"
+      ],
+      "custom_css": [
+        ".collapsible-grid .faqs-item .title {text-transform: none !important;}",
+        ".collapsible-grid .faqs-item:first-child .card-header {border-top: none !important;}",
+        ".collapsible-grid {max-width: 900px; margin-left: auto; margin-right: auto; margin-top: -230px;}"
+      ],
+      "name": "t:sections.collapsible_content.settings.collapsible_row",
+      "settings": {
+        "id_section": "",
+        "container": "1170",
+        "padding_full_width": 0,
+        "mg_top_desktop": 100,
+        "mg_top_tablet": 100,
+        "mg_top_mobile": 100,
+        "mg_bottom_desktop": 50,
+        "mg_bottom_tablet": 50,
+        "mg_bottom_mobile": 20,
+        "collapsible_bg": "#ffffff",
+        "collapsible_bg_gradient": "",
+        "collapsible_title": "",
+        "color_title": "#232323",
+        "fontsize_title": 16,
+        "fontsize_title_mb": 16,
+        "collapsible_des": "",
+        "color_des": "#3c3c3c",
+        "fontsize_des": 16,
+        "fontsize_des_mb": 12,
+        "max_width_des": 700,
+        "title_align": "center",
+        "enable_image_right": false,
+        "bg_content_color": "#ffffff",
+        "title_color": "#232323",
+        "content_color": "#232323",
+        "icon_color": "#232323",
+        "border_color": "#232323"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_jLKdtd",
+    "collapsible_content_mdEARz"
+  ]
+}

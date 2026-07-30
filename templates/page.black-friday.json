@@ -1,0 +1,969 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "black_friday_section_initialize_TzpVmq": {
+      "type": "black-friday-section-initialize",
+      "name": "Section Initialize",
+      "settings": {}
+    },
+    "black_friday_campaign_banner_countdown_em9DWM": {
+      "type": "black-friday-campaign-banner-countdown",
+      "name": "Campaign Banner Countdown",
+      "settings": {
+        "background_image": "shopify://shop_images/6_2x_7accd48f-c694-4381-8658-7867431f86ee.png",
+        "background_image_mobile": "shopify://shop_images/41022_2x_3c6d63f7-e2dd-4708-a230-2794eb205679.png",
+        "countdown_date": "2025-12-12T23:59:59"
+      }
+    },
+    "black_friday_campaign_featured_events_cDKXVG": {
+      "type": "black-friday-campaign-featured-events",
+      "blocks": {
+        "event_yjqUmt": {
+          "type": "event",
+          "settings": {
+            "icon": "shopify://shop_images/70647_2x_5ddb4804-7bd7-493e-a518-62b4b6c0f54a.png",
+            "heading": "<p><strong>Early Bird Specials</strong> - Up to 20% off & Free Shipping</p>"
+          }
+        },
+        "event_zDrVgR": {
+          "type": "event",
+          "settings": {
+            "icon": "shopify://shop_images/70647_2x_5ddb4804-7bd7-493e-a518-62b4b6c0f54a.png",
+            "heading": "<p>Weekly Deals - Save Up to 50% for a Limited Time!</p>"
+          }
+        },
+        "event_VGWjQH": {
+          "type": "event",
+          "settings": {
+            "icon": "shopify://shop_images/70647_2x_5ddb4804-7bd7-493e-a518-62b4b6c0f54a.png",
+            "heading": "<p><strong>For Little Ones </strong>– Warmth & Comfort</p>"
+          }
+        },
+        "event_pEbDpY": {
+          "type": "event",
+          "settings": {
+            "icon": "shopify://shop_images/70647_2x_5ddb4804-7bd7-493e-a518-62b4b6c0f54a.png",
+            "heading": "<p><strong>$89.99 for All </strong>– Limited Quantities Available</p>"
+          }
+        }
+      },
+      "block_order": [
+        "event_yjqUmt",
+        "event_zDrVgR",
+        "event_VGWjQH",
+        "event_pEbDpY"
+      ],
+      "name": "Campaign Featured Events",
+      "settings": {
+        "heading_element": "shopify://shop_images/50755_2x_eff114ab-6dc6-4f05-b09c-a5a64065d60d.png",
+        "heading": "Featured Events Overview"
+      }
+    },
+    "benefit_protection": {
+      "type": "benefit-protection",
+      "settings": {
+        "title": "Benefit Protection",
+        "show_icon": true,
+        "icon": "diamond"
+      }
+    },
+    "quick_navigation": {
+      "type": "friday-quick-navigation",
+      "blocks": {
+        "nav_button_XxA7UH": {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Limited-Time Offer",
+            "target_section": "flash_sale"
+          }
+        },
+        "nav_flash_sale": {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Promotion Event",
+            "target_section": "featured_events"
+          }
+        },
+        "nav_new_arrivals": {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Bettery Upgrade",
+            "target_section": "battery_upgrade"
+          }
+        },
+        "nav_gifts": {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Heatwave Club",
+            "target_section": "heatwave_club"
+          }
+        },
+        "nav_button_YdKBeM": {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Build Your Gift List",
+            "target_section": "warm_gifts"
+          }
+        },
+        "nav_faq": {
+          "type": "nav_button",
+          "settings": {
+            "button_text": "Join The Club",
+            "target_section": "heatwave_club"
+          }
+        }
+      },
+      "block_order": [
+        "nav_button_XxA7UH",
+        "nav_flash_sale",
+        "nav_new_arrivals",
+        "nav_gifts",
+        "nav_button_YdKBeM",
+        "nav_faq"
+      ],
+      "settings": {}
+    },
+    "black_friday_campaign_flash_sale_Jithen": {
+      "type": "black-friday-campaign-flash-sale",
+      "name": "Campaign Flash Sale",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "Flash Sale",
+        "nav_title": "Campaign Flash Sale",
+        "background_image": "shopify://shop_images/45710_2x_7aa02aed-863c-4ac9-9184-96c52941cb1f.png",
+        "heading_element": "shopify://shop_images/45657_2x_1.png",
+        "heading": "Limited-Time Offer",
+        "featured_banner": "shopify://shop_images/featured-banner-1.png",
+        "product-list": [
+          "womens-heated-fleece-vest-7-4v",
+          "mens-heated-fleece-vest-7-4v",
+          "mens-waterproof-heated-lightweight-fellex-jacket",
+          "womens-waterproof-heated-lightweight-fellex-jacket-12v"
+        ],
+        "countdown_date": "2025-12-31T23:59:59"
+      }
+    },
+    "black_friday_campaign_large_scale_promotion_nPx7NW": {
+      "type": "black-friday-campaign-large-scale-promotion",
+      "blocks": {
+        "gift_A6HCaN": {
+          "type": "gift",
+          "settings": {
+            "icon": "shopify://shop_images/1474_2x_74e91f4d-a755-493f-91a1-b124d3cf8833.png",
+            "heading": "$20 Gift card",
+            "description": "FREE for orders of $200+"
+          }
+        },
+        "gift_dXY3iL": {
+          "type": "gift",
+          "settings": {
+            "icon": "shopify://shop_images/40391_2x_539c1c79-a705-4cc4-b5a8-8ce899e535b4.png",
+            "heading": "$15 Shopping card",
+            "description": "$15 Shopping card"
+          }
+        },
+        "gift_Up6MeW": {
+          "type": "gift",
+          "settings": {
+            "icon": "shopify://shop_images/50542_2x_9bdf71c6-dbab-4de2-9b6f-f3eb5d249d71.png",
+            "heading": "$15 Shopping card",
+            "description": "$15 Shopping card"
+          }
+        }
+      },
+      "block_order": [
+        "gift_A6HCaN",
+        "gift_dXY3iL",
+        "gift_Up6MeW"
+      ],
+      "name": "Campaign Large Promo",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "Promotion Event",
+        "nav_title": "Promotion Event",
+        "background_image_element_1": "shopify://shop_images/40902_2x_7a8ded0a-b530-4993-b7e4-8dc7c483a5ea.png",
+        "background_image_element_2": "shopify://shop_images/f79a6562d044eef33f7a5d718a77394bfa22a0586e98-614wSb_2x_40f0b228-0518-4c92-994b-a976c01ec2ac.png",
+        "heading_element": "shopify://shop_images/45732_2x_7ff8c83c-39ab-4b6d-a22b-913b4d122577.png",
+        "heading": "Promotion Event",
+        "product_list": [
+          "womens-heated-vest-7-4v",
+          "mens-classic-heated-vest-7-4v",
+          "womens-heated-jacket-7-4v",
+          "mens-heated-jacket-7-4v",
+          "heated-jacket-7-4v-for-unisex",
+          "zipper-up-heated-hoodie-for-unisex-7-4v"
+        ]
+      }
+    },
+    "add_ons_detail_4UUVVB": {
+      "type": "add-ons-detail",
+      "blocks": {
+        "product_RLy9pn": {
+          "type": "product",
+          "settings": {
+            "featured_image": "shopify://shop_images/early-bird-offer-M2118T_W.jpg",
+            "product": "1-year-extended-warranty-plan"
+          }
+        },
+        "product_4dQVGj": {
+          "type": "product",
+          "settings": {
+            "featured_image": "shopify://shop_images/early-bird-offer-M2118T_W.jpg",
+            "product": "1-year-extended-warranty-plan"
+          }
+        }
+      },
+      "block_order": [
+        "product_RLy9pn",
+        "product_4dQVGj"
+      ],
+      "name": "Add-Ons Detail",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "",
+        "nav_title": "",
+        "heading_element": "shopify://shop_images/45704_2x_79fd30ab-5e86-430a-87da-7919045570e0.png",
+        "heading": "Add-Ons & Accessories"
+      }
+    },
+    "black_friday_campaign_column_product_list_9NRVak": {
+      "type": "black-friday-campaign-column-product-list",
+      "blocks": {
+        "product_kWFFnM": {
+          "type": "product",
+          "settings": {
+            "featured_image": "shopify://shop_images/40375_2x_7c3c98ec-6bf1-4696-9b67-fbeade5ff4f1.png",
+            "product": "open-box-womens-recycled-heated-lightweight-down-jacket-7-4v-ew32"
+          }
+        },
+        "product_Rq6tMH": {
+          "type": "product",
+          "settings": {
+            "featured_image": "shopify://shop_images/40375_2x_7c3c98ec-6bf1-4696-9b67-fbeade5ff4f1.png",
+            "product": "open-box-womens-recycled-heated-lightweight-down-jacket-7-4v-ew32"
+          }
+        }
+      },
+      "block_order": [
+        "product_kWFFnM",
+        "product_Rq6tMH"
+      ],
+      "name": "Campaign Column Prod List",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "New Arrivals",
+        "nav_title": "New Arrivals",
+        "heading_element": "shopify://shop_images/45695_2x_3aa542c4-91a2-4d89-aac2-540f50080553.png",
+        "heading": "New Arrivals"
+      }
+    },
+    "black_friday_campaign_tab_product_list_fEbhe3": {
+      "type": "black-friday-campaign-tab-product-list",
+      "blocks": {
+        "tab_yWqUfb": {
+          "type": "tab",
+          "settings": {
+            "tab": "all",
+            "collection": "7-4v-heated-apparel"
+          }
+        },
+        "tab_geJNwG": {
+          "type": "tab",
+          "settings": {
+            "tab": "Best Seller",
+            "collection": "best-seller"
+          }
+        },
+        "tab_E79A8q": {
+          "type": "tab",
+          "settings": {
+            "tab": "7.4V Headed",
+            "collection": "7-4v-heated-apparel"
+          }
+        },
+        "tab_ebpUyk": {
+          "type": "tab",
+          "settings": {
+            "tab": "",
+            "collection": ""
+          }
+        },
+        "tab_4rbUad": {
+          "type": "tab",
+          "settings": {
+            "tab": "all",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_yWqUfb",
+        "tab_geJNwG",
+        "tab_E79A8q",
+        "tab_ebpUyk",
+        "tab_4rbUad"
+      ],
+      "name": "Campaign Tab Product List",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "Add-Ons & Accessories",
+        "nav_title": "Add-Ons & Accessories",
+        "heading_element": "shopify://shop_images/70401_2x_4340d9f6-2dd2-4062-91db-94ab3a881f35.png",
+        "heading": "Add-Ons & Accessories"
+      }
+    },
+    "warm_gifts": {
+      "type": "warm-gifts",
+      "settings": {
+        "background_image": "shopify://shop_images/40972_2x_b7e2c1a9-1284-48b7-9c10-cfef7b0780b6.png",
+        "title": "Warm Gifts, Thoughtfully Chosen",
+        "description": "<p>Discover heated apparel that speaks to their style and needs.<br/>Whether it’s for a loved one, a friend, or yourself—wrap them in warmth that feels personal, practical, and full of care.</p>",
+        "button_1_text": "Shop Heated",
+        "button_1_url": "",
+        "button_2_text": "Find Perfect Heated",
+        "button_2_url": ""
+      }
+    },
+    "image_banner_CpD7XU": {
+      "type": "image-banner",
+      "blocks": {
+        "large_img_DPKimH": {
+          "type": "largeImg",
+          "settings": {
+            "image": "shopify://shop_images/40868_2x_a76c27ca-8fc5-4e27-bf25-c0b20b9c7bd9.png",
+            "mobile_image": "shopify://shop_images/40868_2x_a76c27ca-8fc5-4e27-bf25-c0b20b9c7bd9.png",
+            "enable_max_width_image": false,
+            "custom_width_image": 1110,
+            "enable_scroll_down": false,
+            "enable_custom_image": false,
+            "image_behavior": "none",
+            "sub_title": "",
+            "border_sub_title": false,
+            "font_size_sub_title": 14,
+            "font_size_sub_title_mb": 14,
+            "margin_bottom_sub_title": 14,
+            "sub_heading_font": "font_1",
+            "font_weight_sub_title": "700",
+            "sub_title_position": "sub_title_above",
+            "color_sub_title": "#ffffff",
+            "color_sub_title_mb": "#ffffff",
+            "heading": "Experience ultimate warmth and save big!",
+            "letter_spacing_heading": "",
+            "enable_style_italic": false,
+            "font_size_heading": 40,
+            "font_size_heading_mb": 24,
+            "margin_bottom_heading": 20,
+            "font_weight_heading": "600",
+            "color_heading": "#ffffff",
+            "color_heading_mb": "#ffffff",
+            "border_title": "none",
+            "border_color_title": "#f8f8f8",
+            "border_color_title_mobile": "#ffffff",
+            "text": "Choose any two premium heated vests from our Men’s and Women’s collections and enjoy 120 off. Limited to one day only！",
+            "font_size_des": 12,
+            "font_size_des_mb": 12,
+            "line_height_des": 26,
+            "margin_bottom_des": 35,
+            "color_des": "#ffffff",
+            "color_des_mb": "#ffffff",
+            "countdown": "",
+            "hide_countdown_fc": "countdown",
+            "countdown_style": "round",
+            "countdown_position": "countdown_below_desc",
+            "font_size_countdown_number": 30,
+            "font_size_countdown_text": 14,
+            "color_countdown": "#232323",
+            "color_countdown_mb": "#ffffff",
+            "countdown_margin_bottom": 35,
+            "content_width": 475,
+            "align": "center",
+            "align_items": "center",
+            "position": "left",
+            "custom_horizontal": "",
+            "custom_vertical": "",
+            "btn_text": "Buy Now",
+            "link": "",
+            "btn_icon": "",
+            "button_1_width": 235,
+            "enable_button_custom_border": false,
+            "button_color": "#ffffff",
+            "button_border": "#ed4433",
+            "button_background": "#ed6c33",
+            "button_background_gradient": "",
+            "button_color_hover": "#ffffff",
+            "button_border_hover": "#232323",
+            "button_background_hover": "#232323",
+            "button_background_gradient_hover": "",
+            "btn_text_2": "",
+            "link_2": "",
+            "btn_icon_2": "",
+            "button_color_2": "#ffffff",
+            "button_border_2": "#232323",
+            "button_background_2": "#232323",
+            "button_background_2_gradient": "",
+            "button_color_hover_2": "#ffffff",
+            "button_border_hover_2": "#232323",
+            "button_background_hover_2": "#232323",
+            "button_background_gradient_hover_2": "",
+            "video_link": "",
+            "adaptive_height_video": "56",
+            "icon_style": "style_1",
+            "color_icon": "#ffffff",
+            "bg_color_icon": "#000000",
+            "enable_custom_video_icon_position": false,
+            "video_icon_horizontal_position": "",
+            "video_icon_vertical_position": "",
+            "video_icon_horizontal_position_mb": "",
+            "video_icon_vertical_position_mb": ""
+          }
+        }
+      },
+      "block_order": [
+        "large_img_DPKimH"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "id_section": "",
+        "container": "fullwidth",
+        "padding_full_width": 0,
+        "mg_top_desktop": 50,
+        "mg_top_tablet": 50,
+        "mg_top_mobile": 50,
+        "mg_bottom_desktop": 50,
+        "mg_bottom_tablet": 50,
+        "mg_bottom_mobile": 50,
+        "image_banner_title": "",
+        "enable_border_title": false,
+        "color_title": "#202020",
+        "fontsize_title": 24,
+        "fontsize_title_mb": 20,
+        "margin_bottom_title": 25,
+        "image_banner_des": "",
+        "color_des": "#202020",
+        "fontsize_des": 16,
+        "title_align": "center",
+        "style_bg": "none",
+        "bg_color": "",
+        "bg_color_gradient": "",
+        "display_type": "slide",
+        "list_gap": 0,
+        "enable_arrows": false,
+        "arrows_position": "",
+        "enable_dots": false,
+        "enable_autoplay": false
+      }
+    },
+    "black_friday_campaign_sale_steps_qGXbCB": {
+      "type": "black-friday-campaign-sale-steps",
+      "blocks": {
+        "step_ETAptM": {
+          "type": "step",
+          "settings": {
+            "icon": "shopify://shop_images/50564_2x_d9f001a0-253a-40da-9f7e-2268f3913519.png",
+            "heading": "Submit your old battery model via form."
+          }
+        },
+        "step_yjMnqN": {
+          "type": "step",
+          "settings": {
+            "icon": "shopify://shop_images/50564_2x_d9f001a0-253a-40da-9f7e-2268f3913519.png",
+            "heading": "Submit your old battery model via form."
+          }
+        },
+        "step_jLqenR": {
+          "type": "step",
+          "settings": {
+            "icon": "shopify://shop_images/50564_2x_d9f001a0-253a-40da-9f7e-2268f3913519.png",
+            "heading": "Submit your old battery model via form."
+          }
+        }
+      },
+      "block_order": [
+        "step_ETAptM",
+        "step_yjMnqN",
+        "step_jLqenR"
+      ],
+      "name": "Campaign Sale Steps",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "",
+        "nav_title": "Upgrade To A New Battery",
+        "heading": "Upgrade To A New Battery",
+        "product_list": [
+          "venustas-7-4v-battery-pack-heated-gloves2000mah",
+          "battery-54wh-charger-set-7-5k",
+          "7-4v-12v-battery-pack-7200mah",
+          "battery-74wh-charger-set-10k",
+          "7-4v-12v-battery-pack-10000mah"
+        ],
+        "heading_element_image": "shopify://shop_images/50574_2x_8cb38ed0-0952-4b4d-84a5-4cb713efdfe7.png",
+        "form_heading": "Submit for Exclusive Discount"
+      }
+    },
+    "black_friday_campaign_event_subscribe_QxDEGm": {
+      "type": "black-friday-campaign-event-subscribe",
+      "name": "Campaign Event Subscribe",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "",
+        "nav_title": "",
+        "background_image": "shopify://shop_images/40888_2x_6b196a88-79a6-4580-b8b0-d4e2a736787f.png",
+        "sub_heading": "Be The First To Feel The Heat Of",
+        "heading": "Black Friday Sale",
+        "col_1_text": "27.",
+        "col_2_text": "11.",
+        "col_3_text": "18:00",
+        "description": "Enter your email to receive your exclusive Black Friday discount code. Be the first to unlock our biggest savings of the year and enjoy early access to limited-time offers before anyone else."
+      }
+    },
+    "heatwave_club": {
+      "type": "heatwave-club",
+      "settings": {
+        "title": "Join The Venustas Heatwave Club",
+        "description": "Become a member today and unlock exclusive access to discounts, news, and special events.\nEarn more Heatwave Points with every purchase and activity—redeem them for rewards and enjoy the warmth of being part of the Venustas family.",
+        "button_text": "Join Now",
+        "visual_image": "shopify://shop_images/40885_2x_5167a2fd-413d-4421-8d7b-e871fe48d5d8.png",
+        "show_icon": true,
+        "icon": "flame"
+      }
+    },
+    "black_friday_campaign_gift_list_slider_LNjQfk": {
+      "type": "black-friday-campaign-gift-list-slider",
+      "blocks": {
+        "gift_bPPLfM": {
+          "type": "gift",
+          "settings": {
+            "heading": "这是头部",
+            "description": "这是描述"
+          }
+        },
+        "gift_eU8Veq": {
+          "type": "gift",
+          "settings": {
+            "heading": "这是头部",
+            "description": "这是描述"
+          }
+        },
+        "gift_7XmAQM": {
+          "type": "gift",
+          "settings": {
+            "heading": "这是头部",
+            "description": "这是描述"
+          }
+        },
+        "gift_pT7GJE": {
+          "type": "gift",
+          "settings": {
+            "heading": "",
+            "description": ""
+          }
+        },
+        "gift_bjkcnd": {
+          "type": "gift",
+          "settings": {
+            "heading": "",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "gift_bPPLfM",
+        "gift_eU8Veq",
+        "gift_7XmAQM",
+        "gift_pT7GJE",
+        "gift_bjkcnd"
+      ],
+      "name": "Campaign Gift List Slider",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "",
+        "nav_title": "",
+        "heading": "Build Your Warmth Gift List Now",
+        "description": "Don’t rush to pick gifts. Get  & save on cozy surprises",
+        "image": "shopify://shop_images/40875_2x_1.png",
+        "image_mobile": "shopify://shop_images/40875_2x_1.png"
+      }
+    },
+    "faq_section": {
+      "type": "faq-section",
+      "settings": {
+        "title": "Frequently Asked Questions",
+        "show_load_more": true,
+        "load_more_text": "Load More"
+      }
+    },
+    "custom_service_block_FQ79eA": {
+      "type": "custom-service-block",
+      "blocks": {
+        "text_ypgM8d": {
+          "type": "Text",
+          "settings": {
+            "bg_color_block": "#f8f8f8",
+            "border_block": "#f8f8f8",
+            "icon_type": "image",
+            "image": "shopify://shop_images/1527652_day_happy_hot_sun_sunny_icon_97eb2329-dfc6-4ef1-bc53-3d7854ca9e47.png",
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 384 512\"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d=\"M97.1 362.6c-8.7-8.7-4.2-6.2-25.1-11.9-9.5-2.6-17.9-7.5-25.4-13.3L1.2 448.7c-4.4 10.8 3.8 22.5 15.4 22l52.7-2L105.6 507c8 8.4 22 5.8 26.4-5l52.1-127.6c-10.8 6-22.9 9.6-35.3 9.6-19.5 0-37.8-7.6-51.6-21.4zM382.8 448.7l-45.4-111.2c-7.6 5.9-15.9 10.8-25.4 13.3-21.1 5.6-16.5 3.2-25.1 11.9-13.8 13.8-32.1 21.4-51.6 21.4-12.4 0-24.5-3.6-35.3-9.6L252 502c4.4 10.8 18.4 13.4 26.4 5l36.3-38.3 52.7 2c11.6 .4 19.8-11.3 15.4-22zM263 340c15.3-15.6 17-14.2 38.8-20.1 13.9-3.8 24.8-14.8 28.5-29 7.5-28.4 5.5-25 26-45.8 10.2-10.4 14.1-25.4 10.4-39.6-7.5-28.4-7.5-24.4 0-52.8 3.7-14.1-.3-29.2-10.4-39.6-20.4-20.8-18.5-17.4-26-45.8-3.7-14.1-14.6-25.2-28.5-29-27.9-7.6-24.5-5.6-45-26.4-10.2-10.4-25-14.4-38.9-10.6-27.9 7.6-24 7.6-51.9 0-13.9-3.8-28.7 .3-38.9 10.6-20.4 20.8-17.1 18.8-44.9 26.4-13.9 3.8-24.8 14.8-28.5 29-7.5 28.4-5.5 25-26 45.8-10.2 10.4-14.2 25.4-10.4 39.6 7.5 28.4 7.5 24.4 0 52.8-3.7 14.1 .3 29.2 10.4 39.6 20.4 20.8 18.5 17.4 26 45.8 3.7 14.1 14.6 25.2 28.5 29C104.6 326 106.3 325 121 340c13.2 13.5 33.8 15.9 49.7 5.8a39.7 39.7 0 0 1 42.5 0c15.9 10.1 36.5 7.7 49.7-5.8zM97.7 176c0-53 42.2-96 94.3-96s94.3 43 94.3 96-42.2 96-94.3 96-94.3-43-94.3-96z\"></path></svg>",
+            "width_icon": 60,
+            "height_icon": 60,
+            "mg_bottom_icon": 30,
+            "color_icon": "#ed6c33",
+            "text": "Heating Up To 20 Hours",
+            "type_tab_font": "font_1",
+            "fontsize_title_block": 18,
+            "fontsize_title_block_mb": 18,
+            "title_block_font_weight": "700",
+            "mg_bottom_title": 15,
+            "mg_bottom_title_mb": 0,
+            "color_block": "#232323",
+            "description": "",
+            "fontsize_des_block": 12,
+            "fontsize_des_block_mb": 14,
+            "lineheight_des_block": 22,
+            "mg_bottom_des": 0,
+            "color_des_block": "#3c3c3c",
+            "button": "",
+            "link": "",
+            "button_style": "style1",
+            "fontsize_button": 14,
+            "button_width": 235,
+            "fontweight_button": "500",
+            "enable_underline_button": false,
+            "color_button": "#ba7a2d",
+            "button_border": "",
+            "button_background": "",
+            "button_background_gradient": "",
+            "button_color_hover": "#ba7a2d",
+            "button_border_hover": "",
+            "button_background_hover": "",
+            "button_background_gradient_hover": ""
+          }
+        },
+        "text_wNcfrr": {
+          "type": "Text",
+          "settings": {
+            "bg_color_block": "#f8f8f8",
+            "border_block": "#f8f8f8",
+            "icon_type": "image",
+            "image": "shopify://shop_images/truck-fast.png",
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 512 512\"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d=\"M323.8 34.8c-38.2-10.9-78.1 11.2-89 49.4l-5.7 20c-3.7 13-10.4 25-19.5 35l-51.3 56.4c-8.9 9.8-8.2 25 1.6 33.9s25 8.2 33.9-1.6l51.3-56.4c14.1-15.5 24.4-34 30.1-54.1l5.7-20c3.6-12.7 16.9-20.1 29.7-16.5s20.1 16.9 16.5 29.7l-5.7 20c-5.7 19.9-14.7 38.7-26.6 55.5c-5.2 7.3-5.8 16.9-1.7 24.9s12.3 13 21.3 13L448 224c8.8 0 16 7.2 16 16c0 6.8-4.3 12.7-10.4 15c-7.4 2.8-13 9-14.9 16.7s.1 15.8 5.3 21.7c2.5 2.8 4 6.5 4 10.6c0 7.8-5.6 14.3-13 15.7c-8.2 1.6-15.1 7.3-18 15.2s-1.6 16.7 3.6 23.3c2.1 2.7 3.4 6.1 3.4 9.9c0 6.7-4.2 12.6-10.2 14.9c-11.5 4.5-17.7 16.9-14.4 28.8c.4 1.3 .6 2.8 .6 4.3c0 8.8-7.2 16-16 16H286.5c-12.6 0-25-3.7-35.5-10.7l-61.7-41.1c-11-7.4-25.9-4.4-33.3 6.7s-4.4 25.9 6.7 33.3l61.7 41.1c18.4 12.3 40 18.8 62.1 18.8H384c34.7 0 62.9-27.6 64-62c14.6-11.7 24-29.7 24-50c0-4.5-.5-8.8-1.3-13c15.4-11.7 25.3-30.2 25.3-51c0-6.5-1-12.8-2.8-18.7C504.8 273.7 512 257.7 512 240c0-35.3-28.6-64-64-64l-92.3 0c4.7-10.4 8.7-21.2 11.8-32.2l5.7-20c10.9-38.2-11.2-78.1-49.4-89zM32 192c-17.7 0-32 14.3-32 32V448c0 17.7 14.3 32 32 32H96c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32H32z\"></path></svg>",
+            "width_icon": 60,
+            "height_icon": 60,
+            "mg_bottom_icon": 30,
+            "color_icon": "#ed6c33",
+            "text": "Free Shipping",
+            "type_tab_font": "font_1",
+            "fontsize_title_block": 18,
+            "fontsize_title_block_mb": 18,
+            "title_block_font_weight": "700",
+            "mg_bottom_title": 15,
+            "mg_bottom_title_mb": 0,
+            "color_block": "#232323",
+            "description": "",
+            "fontsize_des_block": 13,
+            "fontsize_des_block_mb": 14,
+            "lineheight_des_block": 22,
+            "mg_bottom_des": 0,
+            "color_des_block": "#3c3c3c",
+            "button": "",
+            "link": "",
+            "button_style": "style1",
+            "fontsize_button": 14,
+            "button_width": 235,
+            "fontweight_button": "500",
+            "enable_underline_button": false,
+            "color_button": "#ba7a2d",
+            "button_border": "",
+            "button_background": "",
+            "button_background_gradient": "",
+            "button_color_hover": "#ba7a2d",
+            "button_border_hover": "",
+            "button_background_hover": "",
+            "button_background_gradient_hover": ""
+          }
+        },
+        "text_KUCAHt": {
+          "type": "Text",
+          "settings": {
+            "bg_color_block": "#f8f8f8",
+            "border_block": "#f8f8f8",
+            "icon_type": "image",
+            "image": "shopify://shop_images/back-square.png",
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 640 512\"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d=\"M192 256c61.9 0 112-50.1 112-112S253.9 32 192 32 80 82.1 80 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C51.6 288 0 339.6 0 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zM480 256c53 0 96-43 96-96s-43-96-96-96-96 43-96 96 43 96 96 96zm48 32h-3.8c-13.9 4.8-28.6 8-44.2 8s-30.3-3.2-44.2-8H432c-20.4 0-39.2 5.9-55.7 15.4 24.4 26.3 39.7 61.2 39.7 99.8v38.4c0 2.2-.5 4.3-.6 6.4H592c26.5 0 48-21.5 48-48 0-61.9-50.1-112-112-112z\"></path></svg>",
+            "width_icon": 60,
+            "height_icon": 60,
+            "mg_bottom_icon": 30,
+            "color_icon": "#000000",
+            "text": "30-Day Return",
+            "type_tab_font": "font_1",
+            "fontsize_title_block": 18,
+            "fontsize_title_block_mb": 18,
+            "title_block_font_weight": "700",
+            "mg_bottom_title": 15,
+            "mg_bottom_title_mb": 0,
+            "color_block": "#000000",
+            "description": "",
+            "fontsize_des_block": 12,
+            "fontsize_des_block_mb": 14,
+            "lineheight_des_block": 22,
+            "mg_bottom_des": 0,
+            "color_des_block": "#3c3c3c",
+            "button": "",
+            "link": "",
+            "button_style": "style1",
+            "fontsize_button": 14,
+            "button_width": 235,
+            "fontweight_button": "500",
+            "enable_underline_button": false,
+            "color_button": "#ba7a2d",
+            "button_border": "",
+            "button_background": "",
+            "button_background_gradient": "",
+            "button_color_hover": "#ba7a2d",
+            "button_border_hover": "",
+            "button_background_hover": "",
+            "button_background_gradient_hover": ""
+          }
+        },
+        "text_V7YmAY": {
+          "type": "Text",
+          "settings": {
+            "bg_color_block": "#f8f8f8",
+            "border_block": "#f8f8f8",
+            "icon_type": "image",
+            "image": "shopify://shop_images/3638439_emoji_emoticon_happy_laugh_smile_icon_6ced739a-b6f5-4ac4-94bc-a72ca068fdca.png",
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 512 512\"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d=\"M466.5 83.7l-192-80a48.2 48.2 0 0 0 -36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3zM256.1 446.3l-.1-381 175.9 73.3c-3.3 151.4-82.1 261.1-175.8 307.7z\"></path></svg>",
+            "width_icon": 60,
+            "height_icon": 60,
+            "mg_bottom_icon": 30,
+            "color_icon": "#ed6c33",
+            "text": "1,000,000 + Happy Users",
+            "type_tab_font": "font_1",
+            "fontsize_title_block": 18,
+            "fontsize_title_block_mb": 18,
+            "title_block_font_weight": "700",
+            "mg_bottom_title": 15,
+            "mg_bottom_title_mb": 0,
+            "color_block": "#232323",
+            "description": ".",
+            "fontsize_des_block": 16,
+            "fontsize_des_block_mb": 14,
+            "lineheight_des_block": 22,
+            "mg_bottom_des": 0,
+            "color_des_block": "#3c3c3c",
+            "button": "",
+            "link": "",
+            "button_style": "style1",
+            "fontsize_button": 14,
+            "button_width": 235,
+            "fontweight_button": "500",
+            "enable_underline_button": false,
+            "color_button": "#ba7a2d",
+            "button_border": "",
+            "button_background": "",
+            "button_background_gradient": "",
+            "button_color_hover": "#ba7a2d",
+            "button_border_hover": "",
+            "button_background_hover": "",
+            "button_background_gradient_hover": ""
+          }
+        },
+        "text_P7FghC": {
+          "type": "Text",
+          "settings": {
+            "bg_color_block": "#f8f8f8",
+            "border_block": "#f8f8f8",
+            "icon_type": "image",
+            "image": "shopify://shop_images/38746.png",
+            "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 640 512\"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d=\"M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z\"></path></svg>",
+            "width_icon": 60,
+            "height_icon": 60,
+            "mg_bottom_icon": 30,
+            "color_icon": "#ed6c33",
+            "text": "Ensured Warranty",
+            "type_tab_font": "font_1",
+            "fontsize_title_block": 18,
+            "fontsize_title_block_mb": 18,
+            "title_block_font_weight": "700",
+            "mg_bottom_title": 15,
+            "mg_bottom_title_mb": 0,
+            "color_block": "#232323",
+            "description": "",
+            "fontsize_des_block": 16,
+            "fontsize_des_block_mb": 14,
+            "lineheight_des_block": 22,
+            "mg_bottom_des": 0,
+            "color_des_block": "#3c3c3c",
+            "button": "",
+            "link": "",
+            "button_style": "style1",
+            "fontsize_button": 14,
+            "button_width": 235,
+            "fontweight_button": "500",
+            "enable_underline_button": false,
+            "color_button": "#ba7a2d",
+            "button_border": "",
+            "button_background": "",
+            "button_background_gradient": "",
+            "button_color_hover": "#ba7a2d",
+            "button_border_hover": "",
+            "button_background_hover": "",
+            "button_background_gradient_hover": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_ypgM8d",
+        "text_wNcfrr",
+        "text_KUCAHt",
+        "text_V7YmAY",
+        "text_P7FghC"
+      ],
+      "name": "t:sections.custom_service_block.name",
+      "settings": {
+        "id_section": "",
+        "container": "container",
+        "padding_full_width": 0,
+        "display_border_top": false,
+        "display_border_bottom": false,
+        "border_color": "#d0d0d0",
+        "service_block_swipe_on_mobile": "slider",
+        "color_icon_slider": "#212121",
+        "service_block_style": "style_1",
+        "mg_top_desktop": 50,
+        "mg_top_tablet": 50,
+        "mg_top_mobile": 50,
+        "mg_bottom_desktop": 50,
+        "mg_bottom_tablet": 50,
+        "mg_bottom_mobile": 50,
+        "policies_bg": "#ffffff",
+        "policies_bg_gradient": "",
+        "service_block_title": "Why’s us?",
+        "enable_border_title": false,
+        "color_title": "#000000",
+        "fontsize_title": 17,
+        "fontsize_title_mb": 15,
+        "mg_bottom_title_service_block": 12,
+        "mg_bottom_title_service_block_mb": 12,
+        "service_block_des": "",
+        "service_block_des_pos": "top",
+        "color_des": "#000000",
+        "fontsize_des": 16,
+        "mg_top_service_block_des": 50,
+        "mg_bottom_service_block_des": 50,
+        "view_all": "",
+        "view_all_align": "center",
+        "font_weight_view_all": "400",
+        "mg_top_view": 0,
+        "mg_bottom_view": 30,
+        "enable_border_view_all": true,
+        "link_view_all": "",
+        "color_view_all": "#3c3c3c",
+        "icon_view_all": "",
+        "color_view_all_icon": "#eb492f",
+        "title_align": "center",
+        "item_width": "full_width",
+        "border_item": "none",
+        "enable_item_distance": true,
+        "enable_hover_box_shadow": false,
+        "enable_hover_effects_top": false,
+        "item_padding_top": 13,
+        "item_padding_bottom": 13,
+        "item_padding_left_right": 40,
+        "item_radius": 4,
+        "grid_gap": 30,
+        "enable_block_bottom": false,
+        "bg_block_bottom": "#000000",
+        "btn_text_block_bottom": "Shop Now",
+        "button_link_block_bottom": "",
+        "button_1_width_block_bottom": 235,
+        "button_color_block_bottom": "#ffffff",
+        "button_border_block_bottom": "#232323",
+        "button_background_block_bottom": "#232323",
+        "button_background_gradient_block_bottom": "",
+        "button_color_hover_block_bottom": "#ffffff",
+        "button_border_hover_block_bottom": "#232323",
+        "button_background_hover_block_bottom": "#232323",
+        "button_background_gradient_hover_block_bottom": "",
+        "btn_2_text_block_bottom": "Shop Now",
+        "button_link_2_block_bottom": "",
+        "button_2_width_block_bottom": 235,
+        "button_2_color_block_bottom": "#ffffff",
+        "button_2_border_block_bottom": "#232323",
+        "button_2_background_block_bottom": "#232323",
+        "button_2_background_gradient_block_bottom": "",
+        "button_2_color_hover_block_bottom": "#ffffff",
+        "button_2_border_hover_block_bottom": "#232323",
+        "button_2_background_hover_block_bottom": "#232323",
+        "button_2_background_gradient_hover_block_bottom": ""
+      }
+    },
+    "black_friday_campaign_faqs_kFBTD4": {
+      "type": "black-friday-campaign-faqs",
+      "blocks": {
+        "faq_6fVRxc": {
+          "type": "FAQ",
+          "settings": {
+            "heading": "ceshi",
+            "body": "<p>ceshi</p>"
+          }
+        },
+        "faq_9iXqPi": {
+          "type": "FAQ",
+          "settings": {
+            "heading": "ceshi",
+            "body": "<p>ceshi</p>"
+          }
+        },
+        "faq_n9gpfJ": {
+          "type": "FAQ",
+          "settings": {
+            "heading": "ceshi",
+            "body": "<p>ceshi</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_6fVRxc",
+        "faq_9iXqPi",
+        "faq_n9gpfJ"
+      ],
+      "disabled": true,
+      "name": "Campaign FAQs Section",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "",
+        "nav_title": "",
+        "heading": "Frequently asked questions"
+      }
+    }
+  },
+  "order": [
+    "black_friday_section_initialize_TzpVmq",
+    "black_friday_campaign_banner_countdown_em9DWM",
+    "black_friday_campaign_featured_events_cDKXVG",
+    "benefit_protection",
+    "quick_navigation",
+    "black_friday_campaign_flash_sale_Jithen",
+    "black_friday_campaign_large_scale_promotion_nPx7NW",
+    "add_ons_detail_4UUVVB",
+    "black_friday_campaign_column_product_list_9NRVak",
+    "black_friday_campaign_tab_product_list_fEbhe3",
+    "warm_gifts",
+    "image_banner_CpD7XU",
+    "black_friday_campaign_sale_steps_qGXbCB",
+    "black_friday_campaign_event_subscribe_QxDEGm",
+    "heatwave_club",
+    "black_friday_campaign_gift_list_slider_LNjQfk",
+    "faq_section",
+    "custom_service_block_FQ79eA",
+    "black_friday_campaign_faqs_kFBTD4"
+  ]
+}

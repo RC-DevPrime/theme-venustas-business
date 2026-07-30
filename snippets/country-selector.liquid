@@ -1,0 +1,260 @@
+<div id="country-selector">
+  <!-- HTML结构 -->
+  <button id="openModalBtn">
+    <img src="https://flagcdn.com/w40/us.png" width="24" alt="US Flag">
+    <span>&nbsp;United States</span>
+  </button>
+
+  <div id="countryModal" class="modal">
+    <div class="modal-content">
+      <span class="close1">&times;</span>
+      <h2>WELCOME!<br>CHOOSE YOUR COUNTRY.</h2>
+
+      <div class="custom-select" id="countrySelector">
+        <div class="selected" id="selectedOption">
+          <img src="https://flagcdn.com/w40/us.png" width="24" alt="US Flag">
+          <span>{{ settings.default_country }}</span>
+          <span style="margin-left:auto;">▼</span>
+        </div>
+        <div class="options" id="countryOptions">
+          <div class="option" data-url="https://business.venustas.com">
+            <img src="https://flagcdn.com/w40/us.png" width="24" alt="US Flag">
+            United States
+          </div>
+          <div class="option" data-url="https://business.venustas.com">
+            <img src="https://flagcdn.com/w40/ca.png" width="24" alt="Canada Flag">
+            Canada
+          </div>
+        </div>
+      </div>
+
+      <button class="continue-btn" onclick="goToCountry();">CONTINUE</button>
+    </div>
+  </div>
+
+  <!-- CSS样式 -->
+  <style>
+    #country-selector {
+      margin: 0px;
+      padding: 0px;
+    }
+
+    #openModalBtn {
+      font-size: 16px;
+      background-color: #ffffff;
+      color: rgb(37, 37, 37);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      width: max-content;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 20% auto;
+      padding: 10px 40px 30px 40px;
+      width: 400px;
+      text-align: center;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .modal-content h2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #2b2b2b;
+    }
+
+    .close1 {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      background-color: #2b2b2b;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      cursor: pointer;
+      z-index:999;
+    }
+
+    .custom-select {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      text-align: left;
+    }
+
+    .selected {
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .selected img {
+      margin-right: 10px;
+    }
+
+    .options {
+      display: none;
+      position: absolute;
+      width: 100%;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    .option {
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .option:hover {
+      background-color: #f2f2f2;
+    }
+
+    .option img {
+      margin-right: 10px;
+    }
+
+    .continue-btn {
+      background-color: #FF5C00;
+      color: white;
+      font-weight: bold;
+      padding: 12px 0;
+      width: 100%;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    @media (max-width: 1073px) {
+  .modal-content {
+    width: 90%;
+    margin: 40% auto;
+    padding: 20px;
+  }
+
+  .modal-content h2 {
+    font-size: 16px;
+  }
+
+  .selected {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .option {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .continue-btn {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+
+  .close1 {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  #openModalBtn {
+    font-size: 14px;
+    width: 80%;
+    padding: 10px 15px;
+  }
+  .modal-content {
+    padding: 5px 40px 40px 40px;
+  }      
+}
+
+  </style>
+
+  <!-- JavaScript -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("countryModal");
+    const openBtn = document.getElementById("openModalBtn");
+    const closeBtn = document.querySelector(".close1");
+    const selected = document.getElementById("selectedOption");
+    const options = document.getElementById("countryOptions");
+    let selectedURL = "https://business.venustas.com/"; // Default
+
+    openBtn.onclick = () => {
+      modal.style.display = "block";
+    };
+
+    closeBtn.onclick = () => {
+      modal.style.display = "none";
+    };
+
+    window.onclick = (e) => {
+      if (e.target == modal) {
+        modal.style.display = "none";
+      }
+    };
+
+    selected.onclick = () => {
+      options.style.display = options.style.display === "block" ? "none" : "block";
+    };
+
+    const optionList = document.querySelectorAll(".option");
+    optionList.forEach(opt => {
+      opt.addEventListener("click", function () {
+        selected.innerHTML = `
+          <img src="${this.querySelector("img").src}" width="24"> 
+          <span>${this.textContent.trim()}</span>
+          <span style="margin-left:auto;">▼</span>`;
+        window.selectedURL = this.getAttribute("data-url");
+        options.style.display = "none";
+      });
+    });
+  });
+     window.goToCountry = function () {
+  const selectedText = document.getElementById("selectedOption")?.textContent?.trim() || '';
+  const isCanada = selectedText.includes('Canada');
+  const currency = isCanada ? 'CAD' : 'USD';
+  
+  // 保存货币选择
+  localStorage.setItem('displayCurrency', currency);
+  
+  // 关闭弹窗
+  document.getElementById("countryModal").style.display = "none";
+  
+  // 触发价格更新
+  window.dispatchEvent(new CustomEvent('currencyChanged', { detail: { currency } }));
+};
+</script>
+</div>

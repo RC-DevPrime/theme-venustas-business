@@ -1,0 +1,1345 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+
+{% style %}
+    .campaign-sale-steps-section{
+        background-color:#000;
+    }
+    .campaign-sale-steps-section .section-heading{
+    }
+    .campaign-sale-steps-section .heading-element{
+        height:40px;
+        width:fit-content;
+        object-fit:contain;
+    }
+
+    /* Gift list responsive row: keep each card's image and text side-by-side */
+    .campaign-sale-steps-section .gift-list-row{
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+    }
+    .campaign-sale-steps-section .gift-item{
+        display: grid;
+        grid-template-columns: 96px 1fr; /* image | text */
+        gap: 12px;
+        align-items: center;
+    }
+    .campaign-sale-steps-section .gift-item .gift-image{
+        width: 96px;
+        height: 96px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .campaign-sale-steps-section .gift-item .gift-image img{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+    .campaign-sale-steps-section .gift-item .gift-text{ min-width: 0; }
+    .campaign-sale-steps-section .gift-item .gift-title{
+        margin: 0 0 6px 0;
+        color: #fff;
+        font-weight: 600;
+        font-size: clamp(14px, 3.6vw, 16px);
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .campaign-sale-steps-section .gift-item .gift-tags{ color:#bbb; font-size: clamp(11px, 3.0vw, 12px); }
+
+    /* Very small screens - tighten image column but keep side-by-side */
+    @media (max-width: 390px){
+        .campaign-sale-steps-section .gift-item{ grid-template-columns: 80px 1fr; gap: 10px; }
+        .campaign-sale-steps-section .gift-item .gift-image{ width:80px; height:80px; }
+    }
+
+    /* Mobile 430px spec tuning */
+    @media (max-width: 430px){
+        .campaign-sale-steps-section .gift-list-row{ gap: 14px; }
+        .campaign-sale-steps-section .gift-item{ grid-template-columns: 88px 1fr; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FFF; }
+        .campaign-sale-steps-section .gift-item .gift-image{ width:88px; height:88px; }
+        .campaign-sale-steps-section .gift-item .gift-title{ font-size: clamp(18px, 5.6vw, 22px); }
+        .campaign-sale-steps-section .gift-item .gift-sub{ font-size: clamp(14px, 4.8vw, 18px); color: #B1ABA5; margin: 2px 0 0; }
+    }
+
+    .campaign-sale-steps-section .form-exclusive-discount-container{
+        background: #262626;
+        border-radius:16px;
+        padding:40px;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+    .campaign-sale-steps-section .sale-and-form-container{
+        position: relative;
+        overflow: visible;
+    }
+    .campaign-sale-steps-section .sale-product-item{
+        position: relative;
+        z-index: 1;
+    }
+    .campaign-sale-steps-section .sale-product-item .product-featured-image{
+        height:350px;
+        width:100%;
+        background-color:#FFF;
+        border-radius: 16px 16px 16px 16px;
+        overflow:hidden;
+        position: relative;
+        z-index: 1;
+    }
+    .campaign-sale-steps-section .sale-product-item .product-details{
+        position: relative;
+        z-index: 1;
+    }
+    .campaign-sale-steps-section .sale-product-item .product-details .product-description{
+        overflow-wrap: break-word;
+    }
+    .campaign-sale-steps-section .btn-add-to-cart-steps{
+        background: #C7370F;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        width: 100%;
+    }
+    .campaign-sale-steps-section .btn-add-to-cart-steps:hover{
+        background: #a52e0c;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(199, 55, 15, 0.4);
+    }
+    .campaign-sale-steps-section .btn-add-to-cart-steps i{
+        font-size: 16px;
+    }
+    .campaign-sale-steps-section .btn-add-to-cart-steps.disabled{
+        background: #666;
+        cursor: not-allowed;
+    }
+    .campaign-sale-steps-section .sale-product-item .product-featured-image img{
+        width:100%;
+        height:100%;
+        object-fit:contain;
+    }
+    /* Swiper基础样式 - 防止CDN加载失败 */
+    .campaign-sale-steps-section .sale-product-slider{
+        position: relative;
+        overflow: visible; /* 改为visible让按钮可以显示在外面 */
+        z-index: 1;
+    }
+    .campaign-sale-steps-section .sale-product-slider-container{
+        overflow: visible;
+        position: relative;
+        z-index: 1;
+    }
+    .campaign-sale-steps-section .sale-product-slider .swiper-wrapper{
+        position: relative;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        display: flex;
+        transition-property: transform;
+        box-sizing: content-box;
+        overflow: hidden; /* 只让swiper-wrapper隐藏溢出 */
+    }
+    .campaign-sale-steps-section .sale-product-slider .swiper-slide{
+        flex-shrink: 0;
+        width: calc(50% - 8px);
+        height: 100%;
+        position: relative;
+        transition-property: transform;
+        box-sizing: border-box;
+        margin-right: 16px;
+    }
+    .campaign-sale-steps-section .sale-product-slider .swiper-slide:last-child{
+        margin-right: 0;
+    }
+    .campaign-sale-steps-section .sale-product-slider .float-nav{
+        position: absolute;
+        /* center over product image area (350px high) */
+        top: 175px;
+        transform: translateY(-50%);
+        /* slight outside offset; safe for PC containers */
+        left: -22px;
+        right: -22px;
+        width: calc(100% + 44px);
+        z-index: 100 !important;
+        pointer-events: none;
+        direction: ltr;
+    }
+    .campaign-sale-steps-section .sale-product-slider .float-nav button{
+        height:40px;
+        width:40px;
+        background: #414141;
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        pointer-events: auto !important;
+        position: absolute;
+        top: 0;
+        z-index: 101 !important;
+    }
+    .campaign-sale-steps-section .sale-product-slider .owl-prev{
+        left: 0; /* anchored to extended float-nav edge */
+    }
+    .campaign-sale-steps-section .sale-product-slider .owl-next{
+        right: 0;
+    }
+    .campaign-sale-steps-section .sale-product-slider .float-nav button:hover{
+        background: #C7370F;
+    }
+    .campaign-sale-steps-section .sale-product-slider .float-nav button:hover i{
+        color:#FFF;
+    }
+    .campaign-sale-steps-section .sale-product-slider .float-nav button i{
+        font-size:16px;
+    }
+    .campaign-sale-steps-section .sale-product-slider .float-nav button:disabled{
+        opacity: 0.3;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+    /* When loop is enabled, never gray/disable arrows (mobile or desktop) */
+    .campaign-sale-steps-section .sale-product-slider.loop-enabled .float-nav button{
+        opacity: 1 !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        z-index: 101 !important;
+    }
+    .campaign-sale-steps-section .sale-product-slider.loop-enabled .float-nav button:disabled{
+        opacity: 1 !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        z-index: 101 !important;
+    }
+
+    .campaign-sale-steps-section .sale-and-form-container .row{
+        --bs-gutter-x: 80px;
+    }
+    .campaign-sale-steps-section  .form-heading{
+        display:flex;
+        gap:10px;
+        align-items:center;
+        justify-content:center;
+    }
+    .campaign-sale-steps-section  .form-heading .heading-element-image{
+        height:20px;
+        width:fit-content;
+        object-fit:contain;
+    }
+    .steps-container{
+        display:flex;
+        align-items: center;
+    }
+    .steps-container .arrow{
+        height:60px;
+        width:60px;
+    }
+    .steps-container .arrow img{
+        width:100%;
+        height:100%;
+        object-fit:contain;
+        position: relative;
+        top: 20%;
+    }
+    .steps-item{
+        flex:1;
+        position:relative;
+    }
+    .f-white{
+        color:white;
+    }
+    .steps-content{
+        background: #222222;
+        border-radius: 20px 20px 20px 20px;
+        border: 1px solid #FFFFFF;
+        padding:20px 30px;
+        position:relative;
+        z-index:1;
+        margin-top: 10%;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    .steps-content img{
+        height:40px;
+        width:fit-content;
+        object-fit:contain;
+    }
+    .steps-item .step-count{
+        color: transparent; /* Makes the text fill transparent */
+        -webkit-text-stroke: 1px #909090 ; /* Sets stroke width and color */
+        position:absolute;
+        top:0;
+        left:0;
+        display:flex;
+    }
+    .campaign-sale-steps-section .sale-product-slider .swiper-pagination{
+        position: relative;
+        margin-top: 30px;
+        text-align: center;
+    }
+    .campaign-sale-steps-section .sale-product-slider .swiper-pagination-bullet{
+        width: 12px;
+        height: 12px;
+        background: #818181;
+        opacity: 1;
+        display: inline-block;
+        border-radius: 50%;
+        margin: 0 5px;
+        cursor: pointer;
+    }
+    .campaign-sale-steps-section .sale-product-slider .swiper-pagination-bullet-active{
+        background: #C7370F;
+    }
+    
+    .campaign-sale-steps-section .section-heading{
+        margin-left:-30px;
+    }
+    .campaign-sale-steps-section .section-heading {
+        position:relative;
+    }
+    .campaign-sale-steps-section .section-heading:before{
+        content:"";
+        display:inline-block;
+        height:35px;
+        width:35px;
+        top:5px;
+        position:relative;
+        background-image:url({{ section.settings.heading_element_image | img_url: 'master' }});
+        background-size:contain;
+        background-repeat:no-repeat;
+    }
+    .campaign-sale-steps-section .klaviyo-form form{
+        padding:0px;
+        font-family: 'Open Sans' !important;
+    }
+    .campaign-sale-steps-section .klaviyo-form form input{
+        font-size:16px !important;
+        border-radius: 8px 8px 8px 8px !important;
+        background: #3C3C3C !important;
+        border: 1px solid #565656 !important;
+        font-family: 'Open Sans' !important;
+        color:#FFF !important;
+    }
+    .campaign-sale-steps-section .klaviyo-form form label{
+        color:#FFF !important;
+        font-family: 'Open Sans' !important;
+        font-size: 16px !important;
+        font-weight: 500 !important;
+    }
+    .campaign-sale-steps-section .klaviyo-form form button{
+        padding:0px 35px !important;
+        background: #C7370F !important;
+        border-radius: 10px 10px 10px 10px !important;
+        font-family: 'Open Sans' !important;
+        line-height:normal !important;
+        font-size: 18px !important;
+        height: 44px !important;
+    }
+     @media only screen and (min-width: 768px) {    .body-lg {        font-size: 16px;        line-height: 1.6em;    }}
+
+    /* FOR MOBILE PHONE */
+    @media only screen and (max-width: 768px) {
+        .campaign-sale-steps-section .section-heading{
+            margin-left:-25px;
+        }
+        .campaign-sale-steps-section .section-heading:before{
+            height:30px;
+            width:30px;
+        }
+        .steps-container {
+            flex-direction: column;
+        }
+        .campaign-sale-steps-section .form-exclusive-discount-container{
+            padding:30px 15px;
+        }
+        .campaign-sale-steps-section .sale-product-item .product-featured-image{
+            height: 200px;
+        }
+        .campaign-sale-steps-section .sale-product-slider-container{
+            padding-bottom:30px;
+            overflow: visible !important;
+        }
+        .campaign-sale-steps-section .sale-product-slider{
+            overflow: visible !important;
+        }
+        .campaign-sale-steps-section .sale-product-slider .swiper-wrapper{
+            overflow: hidden !important;
+        }
+        .campaign-sale-steps-section .sale-product-slider .swiper-pagination-bullet{
+            width: 10px !important;
+            height: 10px !important;
+            background: #818181 !important;
+            opacity: 1 !important;
+        }
+        .campaign-sale-steps-section .sale-product-slider .swiper-pagination{
+            margin-top: 20px !important;
+        }
+        .steps-content{
+            border-radius:10px;
+            padding:30px 20px;
+        }
+        .steps-container .arrow{
+            height:45px;
+            width:45px;
+        }
+        .campaign-sale-steps-section .sale-product-slider .float-nav{
+            top: 100px; /* half of 200px mobile image height */
+            left: -16px;
+            right: -16px;
+            width: calc(100% + 32px);
+        }
+        .campaign-sale-steps-section .sale-product-slider .owl-prev{ left: 0; }
+        .campaign-sale-steps-section .sale-product-slider .owl-next{ right: 0; }
+        .campaign-sale-steps-section .btn-add-to-cart-steps{
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+    }
+
+    /* ipad Air */
+    @media only screen 
+    and (min-device-width : 768px) 
+    and (max-device-width : 1024px){
+        .campaign-sale-steps-section .sale-product-slider .float-nav{ left: -40px; right: -40px; width: calc(100% + 80px); }
+        .campaign-sale-steps-section .sale-product-slider .owl-prev{ left: 0; }
+        .campaign-sale-steps-section .sale-product-slider .owl-next{ right: 0; }
+    }
+{% endstyle %}
+<div id="battery_upgrade" class="container section-content 
+    {% if section.settings.nav_title != blank %} section-scroll
+    {% else %}
+      {% if section.settings.enabled_section_child_scroll %} section-scroll
+       {% endif -%}
+    {% endif %}" 
+
+    {% if section.settings.nav_title != blank %}
+        data-scroll="{{ section.settings.nav_title | handleize }}"
+    {% endif %} 
+    {% if section.settings.enabled_section_child_scroll %}
+        data-child-scroll="{{ section.settings.section_scroll_nav | handleize }}"
+    {% endif %}> 
+    <div class="pb-lg-5 pb-md-5 pb-sm-4">
+        <h2 class="pp-semibold f-white title-sm text-center">
+            {{ section.settings.heading }}
+        </h2>
+    </div>
+
+    <div class="steps-container pb-lg-5 pb-md-5 pb-sm-4">
+        {% for block in section.blocks %}
+            <div class="steps-item">
+                <div class="step-count">
+                    <span class="pp-bold title-md">STEP {{ forloop.index }}</span>
+                </div>
+                <div class="steps-content">
+                    <img src="{{ block.settings.icon | img_url: 'master' }}" 
+                         width="100" 
+                         height="100" 
+                         alt="Step {{ forloop.index }}"
+                         loading="lazy">
+                    <div class="block-heading pp-regular body-lg f-white">
+                        {{ block.settings.heading }}
+                    </div>
+                </div>
+            </div>
+
+            {% unless forloop.last %}
+                <div class="arrow">
+                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/22_2x_ff33050d-75bd-4950-8433-d95c99c94757.png?v=1761107332" 
+                         class="d-lg-block d-md-block d-sm-none" 
+                         width="60" 
+                         height="60" 
+                         alt="Arrow"
+                         loading="lazy">
+                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/40982_2x_cc364b50-0eb1-43b6-b33b-67db268aceaa.png?v=1761128342" 
+                         class="d-lg-none d-md-none d-sm-block" 
+                         width="45" 
+                         height="45" 
+                         alt="Arrow"
+                         loading="lazy">
+                </div>
+            {% endunless %}
+        {% endfor %}
+
+    </div>
+
+    <div class="sale-and-form-container pt-lg-4 pt-md-4 pt-sm-3">
+        <div class="row">
+            <div class="col-lg-7 col-md-7 col-sm-12">
+                <div class="position-relative">
+                    <div class="sale-product-slider-container col-lg-11 col-md-11 col-sm-12 mx-auto px-lg-3 px-md-3 px-sm-2">
+                        <div class="sale-product-slider swiper">
+                            <div class="swiper-wrapper">
+                                {% for product in section.settings.product_list %}
+                                    <div class="swiper-slide">
+                                        <div class="sale-product-item">
+                                            <div class="product-featured-image">
+                                                <img src="{{ product.featured_image | img_url: 'master' }}" width="800" height="350" alt="{{ product.title | escape }}"> 
+                                            </div>
+                                            <div class="product-details">
+                                                <h4 class="product-title pp-semibold  f-white pb-lg-3 pb-md-3 pb-sm-2 pt-lg-3 pt-md-3 pt-sm-2">
+                                                    <span class="body-xl d-lg-block d-md-block d-sm-none">
+                                                        {{ product.title }}
+                                                    </span>
+                                                    <span class="body-lg d-lg-none d-md-none d-sm-block l-h-normal">
+                                                        {{ product.title }}
+                                                    </span>
+                                                </h4>
+                                                <div class="product-description pp-regular body f-white-gray pb-lg-3 pb-md-3 pb-sm-2">
+                                                    {{ product.description | strip_html | truncate: 100, '...' }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <div class="float-nav d-lg-block d-md-block d-sm-block">
+                                <button type="button" role="presentation" class="owl-prev">
+                                    <i class="fa-solid fa-chevron-left f-main"></i>
+                                </button>
+                                <button type="button" role="presentation" class="owl-next">
+                                    <i class="fa-solid fa-chevron-right f-main"></i>
+                                </button>
+                            </div>
+                            <div class="swiper-pagination d-lg-none d-md-none d-sm-block"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 col-md-5 col-sm-12">
+                <div class="form-exclusive-discount-container">
+                        
+                        <div class="pb-lg-5 pb-md-5 pb-sm-4">
+                            <h2 class="section-heading pp-semibold pretitle f-white text-center">
+                                {{ section.settings.form_heading }}
+                            </h2>
+                        </div>
+                        <div class="klaviyo-form-TYWPNH klaviyo-form"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js" defer></script>
+
+<script>
+// Initialize Swiper for sale steps product slider (独立作用域，避免与其他轮播冲突)
+(function() {
+    var saleStepsSwiper = null;
+    
+    function initSaleStepsSwiper() {
+        // 等待Swiper库和DOM都准备好
+        if (typeof Swiper === 'undefined') {
+            setTimeout(initSaleStepsSwiper, 100);
+            return;
+        }
+        
+        const saleProductSlider = document.querySelector('.campaign-sale-steps-section .sale-product-slider');
+        if (!saleProductSlider) {
+            setTimeout(initSaleStepsSwiper, 100);
+            return;
+        }
+
+        // 如果已经初始化过，先销毁
+        if (saleStepsSwiper && saleStepsSwiper.destroy) {
+            saleStepsSwiper.destroy(true, true);
+            saleStepsSwiper = null;
+        }
+
+        const prevButton = document.querySelector('.campaign-sale-steps-section .sale-product-slider .owl-prev');
+        const nextButton = document.querySelector('.campaign-sale-steps-section .sale-product-slider .owl-next');
+        
+        const slidesCount = saleProductSlider.querySelectorAll('.swiper-wrapper .swiper-slide').length;
+        const enableLoop = slidesCount >= 2; // loop when 2 or more products
+        
+        console.log('[Sale Steps] Initializing Swiper...');
+        console.log('[Sale Steps] Total slides:', slidesCount);
+        console.log('[Sale Steps] Loop enabled:', enableLoop);
+        console.log('[Sale Steps] Prev button found:', !!prevButton);
+        console.log('[Sale Steps] Next button found:', !!nextButton);
+
+        try {
+            saleStepsSwiper = new Swiper('.campaign-sale-steps-section .sale-product-slider', {
+                slidesPerView: 2,
+                spaceBetween: 16,
+                loop: enableLoop,
+                loopedSlides: enableLoop ? Math.max(slidesCount, 2) : 0,
+                speed: 600,
+                grabCursor: true,
+                allowTouchMove: true,
+                watchOverflow: true,
+                watchSlidesProgress: true,
+                breakpoints: {
+                    0: { slidesPerView: 2, spaceBetween: 12 },
+                    480: { slidesPerView: 2, spaceBetween: 14 },
+                    768: { slidesPerView: 2, spaceBetween: 16 },
+                    1024: { slidesPerView: 2, spaceBetween: 18 }
+                },
+                navigation: {
+                    nextEl: '.campaign-sale-steps-section .sale-product-slider .owl-next',
+                    prevEl: '.campaign-sale-steps-section .sale-product-slider .owl-prev',
+                },
+                pagination: {
+                    el: '.campaign-sale-steps-section .swiper-pagination',
+                    clickable: true,
+                },
+                on: {
+                    init: function() {
+                        console.log('[Sale Steps] Swiper initialized successfully');
+                        console.log('[Sale Steps] Navigation enabled:', this.params.navigation);
+                        console.log('[Sale Steps] Navigation nextEl:', this.navigation?.nextEl);
+                        console.log('[Sale Steps] Navigation prevEl:', this.navigation?.prevEl);
+                        // mark loop-enabled for CSS overrides
+                        if (this.params.loop) {
+                            saleProductSlider.classList.add('loop-enabled');
+                        } else {
+                            saleProductSlider.classList.remove('loop-enabled');
+                        }
+                        updateNavigationButtons(this);
+                    },
+                    slideChange: function() {
+                        updateNavigationButtons(this);
+                    },
+                    resize: function() {
+                        updateNavigationButtons(this);
+                    }
+                }
+            });
+
+            // 测试按钮点击事件
+            if (prevButton) {
+                prevButton.addEventListener('click', function(e) {
+                    console.log('[Sale Steps] Prev button clicked!', e);
+                });
+            }
+            if (nextButton) {
+                nextButton.addEventListener('click', function(e) {
+                    console.log('[Sale Steps] Next button clicked!', e);
+                });
+            }
+
+            // Click featured image at extreme positions to jump across to the other end's first item
+            const featuredImages = saleProductSlider.querySelectorAll('.product-featured-image');
+            featuredImages.forEach(function(img) {
+                img.addEventListener('click', function() {
+                    if (!saleStepsSwiper) return;
+                    const isLoop = saleStepsSwiper.params.loop === true;
+                    const total = isLoop ? (saleStepsSwiper.slides.length - saleStepsSwiper.loopedSlides * 2) : saleStepsSwiper.slides.length;
+                    const lastIndex = Math.max(total - 1, 0);
+                    const index = saleStepsSwiper.realIndex;
+                    if (total <= 1) return;
+                    if (index === 0) {
+                        // at the left-most, jump to last
+                        if (isLoop) saleStepsSwiper.slideToLoop(lastIndex);
+                        else saleStepsSwiper.slideTo(lastIndex, 600);
+                    } else if (index === lastIndex) {
+                        // at the right-most, jump to first
+                        if (isLoop) saleStepsSwiper.slideToLoop(0);
+                        else saleStepsSwiper.slideTo(0, 600);
+                    }
+                });
+            });
+
+            function updateNavigationButtons(swiperInstance) {
+                const isLoop = swiperInstance.params.loop === true;
+                
+                if (isLoop) {
+                    // 循环模式：按钮始终可用
+                    if (prevButton) {
+                        prevButton.disabled = false;
+                        prevButton.style.opacity = '1';
+                        prevButton.style.cursor = 'pointer';
+                    }
+                    if (nextButton) {
+                        nextButton.disabled = false;
+                        nextButton.style.opacity = '1';
+                        nextButton.style.cursor = 'pointer';
+                    }
+                } else {
+                    // 非循环模式：根据位置禁用按钮
+                    if (prevButton) {
+                        prevButton.disabled = swiperInstance.isBeginning;
+                        prevButton.style.opacity = swiperInstance.isBeginning ? '0.3' : '1';
+                        prevButton.style.cursor = swiperInstance.isBeginning ? 'not-allowed' : 'pointer';
+                    }
+                    if (nextButton) {
+                        nextButton.disabled = swiperInstance.isEnd;
+                        nextButton.style.opacity = swiperInstance.isEnd ? '0.3' : '1';
+                        nextButton.style.cursor = swiperInstance.isEnd ? 'not-allowed' : 'pointer';
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('[Sale Steps] Swiper initialization error:', error);
+        }
+    }
+    
+    // 页面加载完成后初始化
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSaleStepsSwiper);
+    } else {
+        initSaleStepsSwiper();
+    }
+    
+    // 确保在Swiper脚本加载后也能初始化（针对defer脚本）
+    window.addEventListener('load', function() {
+        setTimeout(initSaleStepsSwiper, 100);
+    });
+})();
+
+// ============================================
+// 产品详情弹窗系统 for Sale Steps Section
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // ========== 1. 创建弹窗结构 ==========
+    if (!document.querySelector('#product-detail-modal-steps')) {
+        const modal = document.createElement('div');
+        modal.id = 'product-detail-modal-steps';
+        modal.className = 'product-modal-steps';
+        modal.innerHTML = `
+            <div class="product-modal-overlay-steps"></div>
+            <div class="product-modal-container-steps">
+                <button class="product-modal-close-steps" aria-label="Close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="product-modal-content-steps"></div>
+            </div>`;
+        document.body.appendChild(modal);
+        
+        // ========== 2. 添加CSS样式 ==========
+        const style = document.createElement('style');
+        style.textContent = `
+            /* 弹窗基础样式 - 默认隐藏 */
+            .product-modal-steps {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                display: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                will-change: opacity;
+            }
+            
+            /* 显示状态 */
+            .product-modal-steps.show {
+                display: block;
+            }
+            
+            .product-modal-steps.active {
+                opacity: 1;
+            }
+            
+            /* 关闭动画完成后移除will-change */
+            .product-modal-steps:not(.show) {
+                will-change: auto;
+            }
+            
+            /* 遮罩层 - 防止点击背景 */
+            .product-modal-overlay-steps {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+                backdrop-filter: blur(2px);
+            }
+            
+            /* 弹窗容器 */
+            .product-modal-container-steps {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.9);
+                max-width: 960px;
+                width: 95vw;
+                max-height: 90vh;
+                background: #fff;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                will-change: transform;
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
+                transform-style: preserve-3d;
+            }
+            
+            .product-modal-steps.active .product-modal-container-steps {
+                transform: translate(-50%, -50%) scale(1) translateZ(0);
+            }
+            
+            /* 关闭动画完成后移除will-change */
+            .product-modal-steps:not(.show) .product-modal-container-steps {
+                will-change: auto;
+            }
+            
+            /* 关闭按钮 */
+            .product-modal-close-steps {
+                position: absolute;
+                top: 16px;
+                right: 16px;
+                z-index: 10;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.95);
+                border: none;
+                border-radius: 50%;
+                cursor: pointer;
+                color: #333;
+                transition: all 0.2s ease;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+            
+            .product-modal-close-steps:hover {
+                background: #fff;
+                color: #C7370F;
+                transform: rotate(90deg);
+            }
+            
+            .product-modal-close-steps:active {
+                transform: rotate(90deg) scale(0.9);
+            }
+            
+            /* 内容区域 */
+            .product-modal-content-steps {
+                width: 100%;
+                height: 100%;
+                max-height: 90vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            /* 滚动条样式 */
+            .product-modal-content-steps::-webkit-scrollbar {
+                width: 8px;
+            }
+            
+            .product-modal-content-steps::-webkit-scrollbar-track {
+                background: #f1f1f1;
+            }
+            
+            .product-modal-content-steps::-webkit-scrollbar-thumb {
+                background: #888;
+                border-radius: 4px;
+            }
+            
+            .product-modal-content-steps::-webkit-scrollbar-thumb:hover {
+                background: #555;
+            }
+            
+            /* 防止body滚动 - 优化滚动条闪烁 */
+            body.modal-open-steps {
+                overflow: hidden;
+                padding-right: var(--scrollbar-width, 0);
+            }
+            
+            /* 防止页面宽度跳动 */
+            body.modal-open-steps .campaign-sale-steps-section {
+                padding-right: var(--scrollbar-width, 0);
+            }
+            
+            /* 移动端样式 */
+            @media (max-width: 768px) {
+                .product-modal-container-steps {
+                    top: auto;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    transform: translateY(100%) translateZ(0);
+                    max-width: 100%;
+                    width: 100%;
+                    max-height: 95vh;
+                    border-radius: 16px 16px 0 0;
+                    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+                
+                .product-modal-steps.active .product-modal-container-steps {
+                    transform: translateY(0) translateZ(0);
+                }
+                
+                .product-modal-close-steps {
+                    top: 12px;
+                    right: 12px;
+                    width: 36px;
+                    height: 36px;
+                }
+                
+                /* 移动端优化：防止滚动条闪烁 */
+                body.modal-open-steps {
+                    position: fixed;
+                    width: 100%;
+                    padding-right: 0 !important;
+                }
+            }
+            
+            /* 加载动画 */
+            .product-modal-loading-steps {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 400px;
+                font-size: 16px;
+                color: #666;
+            }
+            
+            .product-modal-loading-steps::after {
+                content: '';
+                width: 40px;
+                height: 40px;
+                margin-left: 10px;
+                border: 4px solid #f3f3f3;
+                border-top: 4px solid #C7370F;
+                border-radius: 50%;
+                animation: spin-steps 1s linear infinite;
+            }
+            
+            @keyframes spin-steps {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // ========== 3. 定义打开弹窗函数 ==========
+        window.openProductModalSteps = function(productHandle) {
+            if (!productHandle) {
+                console.error('❌ Product handle is required');
+                return;
+            }
+            
+            const modal = document.querySelector('#product-detail-modal-steps');
+            const content = modal.querySelector('.product-modal-content-steps');
+            
+            // 保存当前滚动位置（防止关闭时跳动）
+            const scrollY = window.scrollY || window.pageYOffset;
+            modal.dataset.scrollY = scrollY;
+            
+            // 计算滚动条宽度（防止页面跳动）
+            const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+            if (scrollbarWidth > 0) {
+                document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth + 'px');
+            }
+            
+            // 移动端：使用fixed定位前保存滚动位置
+            if (window.innerWidth <= 768) {
+                document.body.style.top = \`-\${scrollY}px\`;
+            }
+            
+            // 显示加载状态
+            content.innerHTML = '<div class="product-modal-loading-steps">Loading product details...</div>';
+            
+            // 显示弹窗（先显示，再添加active类以触发动画）
+            modal.classList.add('show');
+            requestAnimationFrame(() => {
+                document.body.classList.add('modal-open-steps');
+                requestAnimationFrame(() => {
+                    modal.classList.add('active');
+                });
+            });
+            
+            // 尝试多个URL加载产品详情
+            const tryUrls = [
+                \`/products/\${productHandle}?view=main-product-left-thumbs\`,
+                \`/products/\${productHandle}?section_id=main-product-left-thumbs\`,
+                \`/?section_id=main-product-left-thumbs&product_handle=\${encodeURIComponent(productHandle)}\`
+            ];
+            
+            (async () => {
+                let loaded = false;
+                
+                for (const url of tryUrls) {
+                    try {
+                        const response = await fetch(url, { credentials: 'same-origin' });
+                        const html = await response.text();
+                        
+                        if (response.ok && html && html.length > 100) {
+                            console.log('✅ Product details loaded successfully');
+                            
+                            // 先插入HTML
+                            content.innerHTML = html;
+                            loaded = true;
+                            
+                            // ========== 立即移除不需要的script标签（防止初始化错误） ==========
+                            try {
+                                const scriptsToRemove = content.querySelectorAll('script');
+                                let removedCount = 0;
+                                
+                                scriptsToRemove.forEach(script => {
+                                    const scriptContent = script.textContent || '';
+                                    const scriptSrc = script.src || '';
+                                    
+                                    // 移除可能导致错误的脚本
+                                    if (scriptContent.includes('slick') || 
+                                        scriptContent.includes('AnnouncementBar') ||
+                                        scriptContent.includes('masonry') ||
+                                        scriptContent.includes('instagram') ||
+                                        scriptContent.includes('newsletter') ||
+                                        scriptContent.includes('customElements.define') ||
+                                        scriptSrc.includes('announcement') ||
+                                        scriptSrc.includes('instagram') ||
+                                        scriptSrc.includes('newsletter')) {
+                                        script.remove();
+                                        removedCount++;
+                                    }
+                                });
+                                
+                                if (removedCount > 0) {
+                                    console.log('Removed', removedCount, 'problematic scripts');
+                                }
+                            } catch (error) {
+                                console.warn('Error removing scripts:', error);
+                            }
+                            
+                            // ========== 捕获弹窗内的错误（防止影响主页面） ==========
+                            window.addEventListener('error', function(e) {
+                                if (e.target && content.contains(e.target)) {
+                                    // 错误来自弹窗内容，阻止传播
+                                    e.stopPropagation();
+                                    console.warn('Error in modal content (suppressed):', e.message);
+                                    return false;
+                                }
+                            }, true);
+                            
+                            // ========== 隐藏不需要的部分 ==========
+                            setTimeout(() => {
+                                let hiddenCount = 0;
+                                
+                                try {
+                                    // 隐藏头部导航
+                                    const headerSelectors = [
+                                    'header',
+                                    '.header',
+                                    '.site-header',
+                                    '.page-header',
+                                    'sticky-header',
+                                    '.sticky-header',
+                                    '.announcement-bar',
+                                    '.header-wrapper',
+                                    '.shopify-section-header',
+                                    '[data-section-type="header"]',
+                                    '.header-section'
+                                ];
+                                
+                                    headerSelectors.forEach(selector => {
+                                        const headers = content.querySelectorAll(selector);
+                                        headers.forEach(header => {
+                                            header.style.display = 'none';
+                                            hiddenCount++;
+                                        });
+                                    });
+                                } catch (error) {
+                                    console.warn('Error hiding headers:', error);
+                                }
+                                
+                                // 隐藏 Related Products / You May Also Like
+                                try {
+                                    const relatedSelectors = [
+                                    '.related-products',
+                                    '.product-recommendations',
+                                    '[data-section-type="related-products"]',
+                                    '.you-may-also-like',
+                                    '.also-bought',
+                                    '.recently-viewed',
+                                    '.similar-products',
+                                    '.recommended-products',
+                                    '#shopify-section-product-recommendations',
+                                    '.shopify-product-recommendations'
+                                ];
+                                
+                                    relatedSelectors.forEach(selector => {
+                                        const sections = content.querySelectorAll(selector);
+                                        sections.forEach(section => {
+                                            section.style.display = 'none';
+                                            hiddenCount++;
+                                        });
+                                    });
+                                } catch (error) {
+                                    console.warn('Error hiding related products:', error);
+                                }
+                                
+                                // 隐藏页脚
+                                try {
+                                    const footerSelectors = [
+                                    'footer',
+                                    '.footer',
+                                    '.site-footer',
+                                    '.page-footer',
+                                    '[data-section-type="footer"]'
+                                ];
+                                
+                                    footerSelectors.forEach(selector => {
+                                        const footers = content.querySelectorAll(selector);
+                                        footers.forEach(footer => {
+                                            footer.style.display = 'none';
+                                            hiddenCount++;
+                                        });
+                                    });
+                                } catch (error) {
+                                    console.warn('Error hiding footers:', error);
+                                }
+                                
+                                // 隐藏其他不需要的section
+                                try {
+                                    const otherSelectors = [
+                                    '.breadcrumb',
+                                    '.breadcrumbs',
+                                    '.navigation',
+                                    '.nav-bar',
+                                    '.sticky-add-to-cart',
+                                    '.productView-stickyCart',
+                                    '[data-sticky-add-to-cart]',
+                                    '.newsletter',
+                                    '.newsletter-section',
+                                    '.instagram-feed',
+                                    '.social-links',
+                                    '.back-to-top'
+                                ];
+                                
+                                    otherSelectors.forEach(selector => {
+                                        const elements = content.querySelectorAll(selector);
+                                        elements.forEach(element => {
+                                            element.style.display = 'none';
+                                            hiddenCount++;
+                                        });
+                                    });
+                                } catch (error) {
+                                    console.warn('Error hiding other elements:', error);
+                                }
+                                
+                                console.log('🧹 Cleaned modal: hidden', hiddenCount, 'elements');
+                                
+                                // 监听弹窗内的Add to Cart按钮
+                                try {
+                                    const addButtons = content.querySelectorAll('[data-btn-addToCart], .btn-add-to-cart, button[name="add"]');
+                                    addButtons.forEach(btn => {
+                                        btn.addEventListener('click', function() {
+                                            // 添加成功后1秒关闭弹窗
+                                            setTimeout(() => {
+                                                window.closeProductModalSteps();
+                                            }, 1000);
+                                        });
+                                    });
+                                    console.log('🛒 Bound', addButtons.length, 'Add to Cart buttons');
+                                } catch (error) {
+                                    console.warn('Error binding Add to Cart buttons:', error);
+                                }
+                                
+                                console.log('✅ Modal ready - cleaned', hiddenCount, 'elements');
+                            }, 500);
+                            
+                            break;
+                        }
+                    } catch (error) {
+                        console.error('Error loading URL:', url, error);
+                    }
+                }
+                
+                // 如果所有URL都失败，显示错误
+                if (!loaded) {
+                    console.error('Failed to load product details from all URLs');
+                    content.innerHTML = \`
+                        <div style="padding:40px;text-align:center;">
+                            <h3 style="margin-bottom:20px;">Unable to load product details</h3>
+                            <p style="margin-bottom:20px;color:#666;">Please try again or visit the product page directly.</p>
+                            <a href="/products/\${productHandle}" 
+                               style="display:inline-block;padding:12px 24px;background:#C7370F;color:#fff;text-decoration:none;border-radius:6px;">
+                                View Product Page
+                            </a>
+                        </div>
+                    \`;
+                }
+            })();
+        };
+        
+        // ========== 4. 定义关闭弹窗函数 ==========
+        window.closeProductModalSteps = function() {
+            const modal = document.querySelector('#product-detail-modal-steps');
+            if (!modal || !modal.classList.contains('active')) return;
+            
+            // 获取保存的滚动位置
+            const scrollY = parseInt(modal.dataset.scrollY || '0', 10);
+            
+            // Step 1: 移除active类触发淡出动画
+            modal.classList.remove('active');
+            
+            // Step 2: 等待淡出动画完成后，再移除body类（防止滚动条闪烁）
+            setTimeout(() => {
+                // 移除body的modal-open类
+                document.body.classList.remove('modal-open-steps');
+                
+                // 移动端：恢复滚动位置
+                if (window.innerWidth <= 768) {
+                    document.body.style.removeProperty('top');
+                    // 恢复到之前的滚动位置（无动画，避免闪烁）
+                    if (scrollY > 0) {
+                        window.scrollTo(0, scrollY);
+                    }
+                }
+                
+                // 重置滚动条宽度变量
+                document.documentElement.style.removeProperty('--scrollbar-width');
+                
+                // Step 3: 再等待一帧后完全隐藏弹窗
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        modal.classList.remove('show');
+                        
+                        // Step 4: 清空内容（最后执行，避免DOM变化引起闪烁）
+                        setTimeout(() => {
+                            modal.querySelector('.product-modal-content-steps').innerHTML = '';
+                            // 清除保存的滚动位置
+                            delete modal.dataset.scrollY;
+                        }, 50);
+                    });
+                });
+            }, 300);
+        };
+        
+        // ========== 5. 绑定关闭事件 ==========
+        // 点击遮罩层关闭
+        modal.querySelector('.product-modal-overlay-steps').addEventListener('click', function() {
+            window.closeProductModalSteps();
+        });
+        
+        // 点击关闭按钮关闭
+        modal.querySelector('.product-modal-close-steps').addEventListener('click', function() {
+            window.closeProductModalSteps();
+        });
+        
+        // 触摸事件（移动端优化）
+        modal.querySelector('.product-modal-overlay-steps').addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            window.closeProductModalSteps();
+        }, { passive: false });
+        
+        modal.querySelector('.product-modal-close-steps').addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            window.closeProductModalSteps();
+        }, { passive: false });
+        
+        // ESC键关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                window.closeProductModalSteps(); 
+            }
+        });
+    }
+    
+    // ========== 6. 绑定"Add to Cart"按钮点击事件 ==========
+    const addToCartButtons = document.querySelectorAll('.js-open-quick-view-steps');
+    addToCartButtons.forEach(function(button) {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const productHandle = this.getAttribute('data-product-handle');
+            if (productHandle && typeof window.openProductModalSteps === 'function') {
+                window.openProductModalSteps(productHandle);
+            } else {
+                console.error('Product handle not found or modal function not available');
+            }
+        });
+    });
+});
+</script>
+
+{% schema %}
+    {
+        "class": "campaign-sale-steps-section overflow-hidden",
+        "name": "Campaign Sale Steps",
+        "limit": 1, 
+        "settings": [
+            {
+                "type": "checkbox",
+                "id": "enabled_section_child_scroll",
+                "label": "Enabled Section Child Scroll"
+            },
+            {
+                "type": "text",
+                "id": "section_scroll_nav",
+                "label": "Section Scroll Nav",
+                "info": "Need to Enabled first Section Scroll"
+            },
+            {
+                "type": "text",
+                "id": "nav_title",
+                "label": "Navigation Title"
+            },
+            {
+                "type": "text",
+                "id": "heading",
+                "label": "Heading",
+                "default": "Upgrade To A New Battery "
+            },
+            {
+                "type": "product_list",
+                "id": "product_list",
+                "label": "Product List"
+            },
+            {
+                "type": "header",
+                "content": "Form Section"
+            },
+            {
+                "type": "image_picker",
+                "id": "heading_element_image",
+                "label": "Heading - Element Image"
+            },
+            {
+                "type": "text",
+                "id": "form_heading",
+                "label": "Heading",
+                "default": "Submit for Exclusive Discount"
+            }
+        ],
+        "max_blocks": 3,
+
+        "blocks": [
+            {
+                "type": "step",
+                "name": "Step",
+                "settings": [
+                    {
+                        "type": "image_picker",
+                        "id": "icon",
+                        "label": "Icon"
+                    },
+                    {
+                        "type": "text",
+                        "id": "heading",
+                        "label": "Heading"
+                    }
+                ]
+            }
+        ],
+        "presets" :[{
+            "name" : "Campaign Sale Steps"
+        }]
+    }
+  {% endschema %} 

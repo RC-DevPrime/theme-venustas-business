@@ -1,0 +1,270 @@
+{% doc %}
+  @prompt
+    Add a minimum order quantity check in the cart page. When the total cart item quantity is less than 20 units, display a warning message in orange text saying "Please ensure the order meets the minimum of 20 units before checkout." and disable the checkout button (make it visually grayed out and non-clickable). When the total quantity reaches 20 or more, hide the warning message and re-enable the checkout button. This should work dynamically without page reload as quantities change.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-min-order-check-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .ai-min-order-warning-{{ ai_gen_id }} {
+    padding: 15px 20px;
+    background-color: {{ block.settings.warning_bg_color }};
+    border-left: 4px solid {{ block.settings.warning_border_color }};
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: none;
+  }
+
+  .ai-min-order-warning-{{ ai_gen_id }}.active {
+    display: block;
+  }
+
+  .ai-min-order-warning-text-{{ ai_gen_id }} {
+    color: {{ block.settings.warning_text_color }};
+    font-size: {{ block.settings.warning_font_size }}px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ai-min-order-icon-{{ ai_gen_id }} {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  .ai-min-order-icon-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    fill: {{ block.settings.warning_text_color }};
+  }
+
+  .ai-checkout-button-wrapper-{{ ai_gen_id }} {
+    position: relative;
+  }
+
+  .ai-checkout-button-wrapper-{{ ai_gen_id }}.disabled .shopify-payment-button__button,
+  .ai-checkout-button-wrapper-{{ ai_gen_id }}.disabled button[name="checkout"],
+  .ai-checkout-button-wrapper-{{ ai_gen_id }}.disabled .cart__checkout-button,
+  .ai-checkout-button-wrapper-{{ ai_gen_id }}.disabled [name="checkout"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    background-color: {{ block.settings.disabled_button_color }} !important;
+  }
+{% endstyle %}
+
+<minimum-order-check-{{ ai_gen_id }}
+  class="ai-min-order-check-{{ ai_gen_id }}"
+  data-minimum-quantity="{{ block.settings.minimum_quantity }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-min-order-warning-{{ ai_gen_id }}" role="alert" aria-live="polite">
+    <p class="ai-min-order-warning-text-{{ ai_gen_id }}">
+      <span class="ai-min-order-icon-{{ ai_gen_id }}">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+      </span>
+      <span>{{ block.settings.warning_message }}</span>
+    </p>
+  </div>
+
+  <div class="ai-checkout-button-wrapper-{{ ai_gen_id }}">
+    <div class="ai-checkout-button-slot-{{ ai_gen_id }}"></div>
+  </div>
+</minimum-order-check-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class MinimumOrderCheck{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.minimumQuantity = parseInt(this.dataset.minimumQuantity) || 20;
+        this.warningElement = this.querySelector('.ai-min-order-warning-{{ ai_gen_id }}');
+        this.buttonWrapper = this.querySelector('.ai-checkout-button-wrapper-{{ ai_gen_id }}');
+        this.buttonSlot = this.querySelector('.ai-checkout-button-slot-{{ ai_gen_id }}');
+      }
+
+      connectedCallback() {
+        this.moveCheckoutButton();
+        this.checkQuantity();
+        this.observeCartChanges();
+      }
+
+      moveCheckoutButton() {
+        const checkoutButtons = document.querySelectorAll('[name="checkout"], .cart__checkout-button, .shopify-payment-button');
+        
+        checkoutButtons.forEach((button) => {
+          const parent = button.closest('.cart__footer, .cart-footer, [class*="checkout"]');
+          if (parent && !parent.closest('.ai-checkout-button-wrapper-{{ ai_gen_id }}')) {
+            this.buttonSlot.appendChild(parent);
+          }
+        });
+      }
+
+      checkQuantity() {
+        const totalQuantity = this.getTotalCartQuantity();
+        const meetsMinimum = totalQuantity >= this.minimumQuantity;
+
+        if (meetsMinimum) {
+          this.warningElement.classList.remove('active');
+          this.buttonWrapper.classList.remove('disabled');
+          this.enableCheckoutButtons();
+        } else {
+          this.warningElement.classList.add('active');
+          this.buttonWrapper.classList.add('disabled');
+          this.disableCheckoutButtons();
+        }
+      }
+
+      getTotalCartQuantity() {
+        let total = 0;
+        const quantityInputs = document.querySelectorAll('input[name="updates[]"], .cart-item__quantity input, [data-quantity-input]');
+        
+        quantityInputs.forEach((input) => {
+          const value = parseInt(input.value) || 0;
+          total += value;
+        });
+
+        return total;
+      }
+
+      enableCheckoutButtons() {
+        const buttons = this.buttonWrapper.querySelectorAll('[name="checkout"], .cart__checkout-button, .shopify-payment-button__button');
+        buttons.forEach((button) => {
+          button.removeAttribute('disabled');
+          button.style.pointerEvents = '';
+        });
+      }
+
+      disableCheckoutButtons() {
+        const buttons = this.buttonWrapper.querySelectorAll('[name="checkout"], .cart__checkout-button, .shopify-payment-button__button');
+        buttons.forEach((button) => {
+          button.setAttribute('disabled', 'disabled');
+          button.style.pointerEvents = 'none';
+        });
+      }
+
+      observeCartChanges() {
+        document.addEventListener('change', (event) => {
+          if (event.target.matches('input[name="updates[]"], .cart-item__quantity input, [data-quantity-input]')) {
+            setTimeout(() => {
+              this.checkQuantity();
+            }, 100);
+          }
+        });
+
+        const cartForm = document.querySelector('form[action="/cart"]');
+        if (cartForm) {
+          const observer = new MutationObserver(() => {
+            this.checkQuantity();
+          });
+
+          observer.observe(cartForm, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['value']
+          });
+        }
+
+        document.addEventListener('cart:updated', () => {
+          this.checkQuantity();
+        });
+
+        if (window.Shopify && window.Shopify.theme) {
+          document.addEventListener('shopify:section:load', () => {
+            setTimeout(() => {
+              this.moveCheckoutButton();
+              this.checkQuantity();
+            }, 100);
+          });
+        }
+      }
+    }
+
+    customElements.define('minimum-order-check-{{ ai_gen_id }}', MinimumOrderCheck{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Minimum order quantity",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Minimum order settings"
+    },
+    {
+      "type": "range",
+      "id": "minimum_quantity",
+      "label": "Minimum quantity",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "warning_message",
+      "label": "Warning message",
+      "default": "Please ensure the order meets the minimum of 20 units before checkout."
+    },
+    {
+      "type": "header",
+      "content": "Warning style"
+    },
+    {
+      "type": "color",
+      "id": "warning_bg_color",
+      "label": "Background color",
+      "default": "#FFF3CD"
+    },
+    {
+      "type": "color",
+      "id": "warning_border_color",
+      "label": "Border color",
+      "default": "#FF8C00"
+    },
+    {
+      "type": "color",
+      "id": "warning_text_color",
+      "label": "Text color",
+      "default": "#FF8C00"
+    },
+    {
+      "type": "range",
+      "id": "warning_font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Disabled button style"
+    },
+    {
+      "type": "color",
+      "id": "disabled_button_color",
+      "label": "Disabled button color",
+      "default": "#CCCCCC"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Minimum order quantity"
+    }
+  ]
+}
+{% endschema %}

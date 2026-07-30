@@ -1,0 +1,597 @@
+/**
+ * Black Friday Activity Page - Global Responsive Styles
+ * 黑五活动页面 - 全局响应式样式
+ * 
+ * Breakpoints:
+ * - Desktop: >= 1025px
+ * - Tablet: 769px - 1024px
+ * - Mobile: <= 768px
+ * - Small Mobile: <= 480px
+ */
+
+/* ========================================
+   全局容器响应式
+   ======================================== */
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 10px;
+  }
+}
+
+/* ========================================
+   通用字体响应式
+   ======================================== */
+
+h1, .h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+h2, .h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h3, .h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h4, .h4 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+body, p {
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  line-height: 1.6;
+}
+
+/* ========================================
+   网格布局响应式
+   ======================================== */
+
+/* 4列网格 (桌面) → 3列 (平板) → 2列 (移动) → 1列 (小屏) */
+.grid-4-3-2-1 {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 1025px) {
+  .grid-4-3-2-1 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .grid-4-3-2-1 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-4-3-2-1 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-4-3-2-1 {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+/* 3列网格 (桌面) → 2列 (平板) → 1列 (移动) */
+.grid-3-2-1 {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 1025px) {
+  .grid-3-2-1 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .grid-3-2-1 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-3-2-1 {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+/* 2列网格 (桌面/平板) → 1列 (移动) */
+.grid-2-1 {
+  display: grid;
+  gap: 30px;
+}
+
+@media (min-width: 769px) {
+  .grid-2-1 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-2-1 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* ========================================
+   图片响应式
+   ======================================== */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 响应式图片容器 */
+.responsive-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.responsive-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 保持宽高比的图片容器 */
+.aspect-ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+@supports not (aspect-ratio: 1 / 1) {
+  /* Fallback for browsers that don't support aspect-ratio */
+  .aspect-ratio-16-9::before {
+    content: '';
+    display: block;
+    padding-top: 56.25%; /* 9/16 = 0.5625 */
+  }
+  
+  .aspect-ratio-4-3::before {
+    content: '';
+    display: block;
+    padding-top: 75%; /* 3/4 = 0.75 */
+  }
+  
+  .aspect-ratio-1-1::before {
+    content: '';
+    display: block;
+    padding-top: 100%;
+  }
+}
+
+/* ========================================
+   按钮响应式
+   ======================================== */
+
+.btn {
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .btn {
+    padding: 10px 24px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    width: 100%; /* 小屏幕按钮全宽 */
+  }
+}
+
+/* ========================================
+   表单输入响应式
+   ======================================== */
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ========================================
+   间距响应式
+   ======================================== */
+
+/* Section 间距 */
+.section {
+  padding: 80px 0;
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 40px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 30px 0;
+  }
+}
+
+/* ========================================
+   隐藏/显示工具类
+   ======================================== */
+
+/* 只在桌面显示 */
+@media (max-width: 1024px) {
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+/* 只在平板显示 */
+.tablet-only {
+  display: none !important;
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .tablet-only {
+    display: block !important;
+  }
+}
+
+/* 只在移动端显示 */
+.mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .mobile-only {
+    display: block !important;
+  }
+  
+  .desktop-only,
+  .tablet-only {
+    display: none !important;
+  }
+}
+
+/* ========================================
+   文本对齐响应式
+   ======================================== */
+
+.text-center-mobile {
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .text-center-mobile {
+    text-align: center;
+  }
+}
+
+/* ========================================
+   Flexbox 响应式
+   ======================================== */
+
+.flex-wrap-mobile {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 768px) {
+  .flex-wrap-mobile {
+    flex-wrap: wrap;
+  }
+}
+
+.flex-column-mobile {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .flex-column-mobile {
+    flex-direction: column;
+  }
+}
+
+/* ========================================
+   卡片响应式
+   ======================================== */
+
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 15px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 12px;
+  }
+}
+
+/* ========================================
+   视频响应式
+   ======================================== */
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================
+   轮播/滑块响应式
+   ======================================== */
+
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.carousel-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.carousel-track::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.carousel-track::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+@media (max-width: 768px) {
+  .carousel-track {
+    gap: 12px;
+    scroll-snap-type: x mandatory;
+  }
+  
+  .carousel-track::-webkit-scrollbar {
+    height: 4px;
+  }
+}
+
+/* ========================================
+   导航响应式
+   ======================================== */
+
+.nav-horizontal {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .nav-horizontal {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+}
+
+/* ========================================
+   表格响应式
+   ======================================== */
+
+@media (max-width: 768px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* 堆叠表格布局 */
+  .responsive-table thead {
+    display: none;
+  }
+  
+  .responsive-table tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+  }
+  
+  .responsive-table td {
+    display: block;
+    text-align: right;
+    padding: 10px 5px;
+    border: none;
+  }
+  
+  .responsive-table td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+  }
+}
+
+/* ========================================
+   性能优化
+   ======================================== */
+
+/* 减少移动端动画 */
+@media (max-width: 768px) {
+  * {
+    animation-duration: 0.3s !important;
+    transition-duration: 0.3s !important;
+  }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  a,
+  .clickable {
+    min-height: 44px; /* iOS推荐的最小触摸目标 */
+    min-width: 44px;
+  }
+}
+
+/* ========================================
+   打印样式
+   ======================================== */
+
+@media print {
+  .no-print,
+  .friday-quick-nav,
+  .newsletter-popup,
+  .cart-drawer {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+  
+  a {
+    text-decoration: underline;
+  }
+}
+
+/* ========================================
+   无障碍优化
+   ======================================== */
+
+/* 键盘焦点可见性 */
+*:focus-visible {
+  outline: 2px solid #ff6b35;
+  outline-offset: 2px;
+}
+
+/* 屏幕阅读器专用文本 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* 跳过导航链接 */
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #ff6b35;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 10000;
+}
+
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* ========================================
+   深色模式支持 (可选)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  /* 如果需要支持深色模式，可以在这里添加样式 */
+  /* 目前黑五页面主题色为黑色，可能不需要深色模式 */
+}
+

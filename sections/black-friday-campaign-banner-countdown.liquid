@@ -1,0 +1,993 @@
+{% style %}
+.campaign-banner-countdown-main-section{
+  position:relative;
+  z-index: 999999;
+}
+.campaign-banner-countdown-section {
+    position:relative !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background:#000 !important;
+    overflow: visible !important;
+}
+/* 重置所有可能被全局影响的样式 */
+.campaign-banner-countdown-section *,
+.campaign-banner-countdown-section *::before,
+.campaign-banner-countdown-section *::after {
+    box-sizing: border-box !important;
+}
+.campaign-banner-countdown-section .bg-image{
+    width:100% !important;
+    height:auto !important;
+    display:block !important;
+    position: relative !important;
+}
+.campaign-banner-countdown-section .bg-image img{
+    width:100% !important;
+    height:auto !important;
+    display:block !important;
+}
+/* 确保响应式图片显示正确 */
+@media only screen and (min-width: 769px) {
+    .campaign-banner-countdown-section .bg-image.d-sm-block {
+        display: none !important;
+    }
+    .campaign-banner-countdown-section .bg-image.d-lg-block,
+    .campaign-banner-countdown-section .bg-image.d-md-block {
+        display: block !important;
+    }
+}
+@media only screen and (max-width: 768px) {
+    .campaign-banner-countdown-section .bg-image.d-lg-block,
+    .campaign-banner-countdown-section .bg-image.d-md-block,
+    .campaign-banner-countdown-section .bg-image.d-lg-none,
+    .campaign-banner-countdown-section .bg-image.d-md-none {
+        display: none !important;
+    }
+    .campaign-banner-countdown-section .bg-image.d-sm-block {
+        display: block !important;
+    }
+}
+.campaign-banner-countdown-section .banner-content{
+    position:absolute !important;
+    top:0 !important;
+    left:0 !important;
+    width:100% !important;
+    height:100% !important;
+    z-index: 2 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    padding-left: 150px !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+/* 确保桌面端左边距生效 */
+@media only screen and (min-width: 769px) {
+    .campaign-banner-countdown-section .banner-content{
+        padding-left: 150px !important;
+    }
+    .campaign-banner-countdown-section .banner-content .container{
+        padding-left: 0 !important;
+        margin-left: 0 !important;
+    }
+}
+.campaign-banner-countdown-section .container,
+.campaign-banner-countdown-section .section-content,
+.campaign-banner-countdown-section .h-100 {
+    position: static !important;
+    transform: none !important;
+}
+.campaign-banner-countdown-section .banner-content .container{
+    width: 100% !important;
+    max-width: 1200px !important;
+    padding-left: 0 !important;
+    padding-right: 5% !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    float: none !important;
+    clear: both !important;
+}
+.campaign-banner-countdown-section .banner-content .section-content{
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.campaign-banner-countdown-section .banner-content .h-100{
+    height: auto !important;
+}
+.campaign-banner-countdown-section .heading-container{
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    margin-bottom: 20px !important;
+    gap: 0px !important;
+}
+.campaign-banner-countdown-section .outline-heading{
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+}
+.campaign-banner-countdown-section .fill-heading{
+    margin-top: -10px !important;
+}
+.campaign-banner-countdown-section .countdown{
+    justify-content: flex-start !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+}
+.campaign-banner-countdown-section .form-subscription-container{
+    justify-content: flex-start !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+@media only screen and (max-width: 768px) {
+    .campaign-banner-countdown-section .banner-content{
+        justify-content: center !important;
+        padding: 0 !important;
+        padding-left: 0 !important;
+    }
+    .campaign-banner-countdown-section .banner-content .container{
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        margin: 0 !important;
+    }
+    .campaign-banner-countdown-section .banner-content .section-content{
+        align-items: center !important;
+        width: 100% !important;
+    }
+    .campaign-banner-countdown-section .heading-container{
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+    }
+    .campaign-banner-countdown-section .countdown{
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+    }
+    .campaign-banner-countdown-section .form-subscription-container{
+        justify-content: center !important;
+        width: 100% !important;
+    }
+    .campaign-banner-countdown-section .outline-heading{
+        transform: rotate(357deg) translateY(10%) translateX(0%);
+    }
+    .campaign-banner-countdown-section .fill-heading{
+        margin-top: -5px !important;
+    }
+}
+/* Countdown container */
+.campaign-banner-countdown-section .countdown {
+    display: flex;
+    gap: 2rem;
+    text-align: center;
+    align-items: center;
+}
+
+/* Time box */
+.campaign-banner-countdown-section .time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #F9F6EF;
+    padding: 15px 7px 7px;
+    width: 85px;
+    border-radius: 4px 4px 4px 4px;
+    position:relative;
+}
+.campaign-banner-countdown-section .time-box:after{
+  content:":";    
+  position: absolute;
+  right: -20%;
+  top: 30%;
+  color: #FFF;
+  font-weight:500;
+
+}
+.campaign-banner-countdown-section .time-box:last-child:after{
+  display:none;
+}
+
+/* Number layout */
+.campaign-banner-countdown-section .number {
+  --size: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  font-size: var(--size);
+  font-weight: 700;
+  line-height: 1;
+  height: 1em;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Digit wrapper */
+.campaign-banner-countdown-section .digit {
+  position: relative;
+  width: 1ch;
+  height: 1em;
+  overflow: hidden;
+}
+
+/* Each moving digit */
+.campaign-banner-countdown-section .digit span {
+    position: absolute;
+    color: #C7370F;
+    left: 0;
+    right: 0;
+    text-align: center;
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    font-weight: 700 !important;
+}
+
+/* old number goes up */
+.campaign-banner-countdown-section .digit span.to-up {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+/* new number starts below and rises */
+.campaign-banner-countdown-section .digit span.below {
+  transform: translateY(100%);
+  opacity: 0;
+}
+.campaign-banner-countdown-section .digit span.below.rise {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Label */
+.campaign-banner-countdown-section .label {
+  font-size: 16px;
+  margin-top: 10px;
+  line-height:normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-banner-countdown-section .digit span {
+    transition: none;
+  }
+}
+
+.campaign-banner-countdown-section .fill-heading{
+    background: #C7370F;
+    padding:6px 30px;
+    width:fit-content;
+    border-radius:10px;
+    position:relative;
+}
+.campaign-banner-countdown-section .fill-heading .element-img{
+    position: absolute;
+    width: 60px;
+    right: -11%;
+    bottom: -40%;
+}
+.campaign-banner-countdown-section .fill-heading span{
+    font-size:94px;
+    line-height: 105px;
+}
+.campaign-banner-countdown-section .outline-heading{
+    width:fit-content;
+    transform: rotate(357deg) translateY(20%) translateX(2%);
+    position: relative;
+    z-index: 1;
+}
+.campaign-banner-countdown-section .outline-heading span{
+    font-size:100px;
+    color: #000000;
+    -webkit-text-stroke: 2px #ffffff;
+    -webkit-text-fill-color: #000000;
+}
+.campaign-banner-countdown-section .form-subscription-container{
+    display:flex;
+    gap:8px;
+    width:50%;
+    margin-top:30px;
+}
+.campaign-banner-countdown-section .form-subscription-container input{
+    flex:1;
+    background: #343434;
+    border:none;
+    border-radius: 12px 12px 12px 12px;
+    padding:10px 15px;
+    color: #fff;
+}
+.campaign-banner-countdown-section .form-subscription-container input::placeholder{
+    color: #999;
+}
+.campaign-banner-countdown-section .form-subscription-container button{
+    border:none;
+    padding:10px 35px;
+    background: #C7370F;
+    border-radius: 12px 12px 12px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.campaign-banner-countdown-section .form-subscription-container button:hover{
+    background: #a52e0c;
+    transform: translateY(-2px);
+}
+.campaign-banner-countdown-section .form-subscription-container button:disabled{
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Klaviyo Form Styles */
+.campaign-banner-countdown-section .klaviyo-form-SfhBA4 form{
+    display: flex !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+.campaign-banner-countdown-section .klaviyo-form-SfhBA4 input[type="email"]{
+    flex: 1 !important;
+    background: #343434 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 10px 15px !important;
+    color: #fff !important;
+    font-size: 16px !important;
+}
+.campaign-banner-countdown-section .klaviyo-form-SfhBA4 input[type="email"]::placeholder{
+    color: #999 !important;
+}
+.campaign-banner-countdown-section .klaviyo-form-SfhBA4 button[type="submit"],
+.campaign-banner-countdown-section .klaviyo-form-SfhBA4 button.klaviyo-submit-button{
+    border: none !important;
+    padding: 10px 35px !important;
+    background: #C7370F !important;
+    border-radius: 12px !important;
+    cursor: pointer !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    transition: all 0.3s ease !important;
+    white-space: nowrap !important;
+}
+.campaign-banner-countdown-section .klaviyo-form-SfhBA4 button[type="submit"]:hover,
+.campaign-banner-countdown-section .klaviyo-form-SfhBA4 button.klaviyo-submit-button:hover{
+    background: #a52e0c !important;
+}
+
+
+/* FOR MOBILE PHONE */
+@media only screen and (max-width: 768px) {
+  .campaign-banner-countdown-section .time-box{
+    width:60px;
+    padding: 10px 5px 5px;
+  }
+  .campaign-banner-countdown-section .time-box:after{
+    right: -25%;
+    top: 25%;
+    font-size: 20px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    justify-content:center;
+    gap: 1.2rem;
+  }
+  .campaign-banner-countdown-section .form-subscription-container{
+    width:100%;
+    flex-direction: row;
+    margin-top: 20px;
+  }
+  .campaign-banner-countdown-section .form-subscription-container input{
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+  .campaign-banner-countdown-section .form-subscription-container button{
+    padding: 12px 20px;
+    white-space: nowrap;
+  }
+  .campaign-banner-countdown-section .form-subscription-container button span{
+    font-size: 14px;
+  }
+  /* Klaviyo Form Mobile Styles */
+  .campaign-banner-countdown-section .klaviyo-form-SfhBA4 form{
+    display: flex !important;
+    gap: 8px !important;
+    flex-direction: row !important;
+  }
+  .campaign-banner-countdown-section .klaviyo-form-SfhBA4 input[type="email"]{
+    padding: 12px 15px !important;
+    font-size: 14px !important;
+  }
+  .campaign-banner-countdown-section .klaviyo-form-SfhBA4 button[type="submit"],
+  .campaign-banner-countdown-section .klaviyo-form-SfhBA4 button.klaviyo-submit-button{
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+  }
+  .campaign-banner-countdown-section .fill-heading{
+    padding: 4px 20px;
+    border-radius: 8px;
+  }
+  .campaign-banner-countdown-section .fill-heading .element-img{
+    width: 40px;
+    right: -8%;
+    bottom: -30%;
+  }
+  .campaign-banner-countdown-section .outline-heading{
+    transform: rotate(357deg) translateY(10%) translateX(0%);
+  }
+}
+
+/* ipad Air */
+@media only screen 
+  and (min-device-width : 768px) 
+  and (max-device-width : 1024px){
+}
+/* MOBILES ----------------------------------------------------------------------------------- */
+
+@media only screen and (min-width: 0px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:40px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:50px;
+      line-height: 60px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 20px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:10px;
+  }
+}
+@media only screen and (min-width: 375px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:42px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:55px;
+      line-height: 65px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 22px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.2rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:10px;
+  }
+}
+@media only screen and (min-width: 390px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:45px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:58px;
+      line-height: 68px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 23px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.3rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:11px;
+  }
+}
+@media only screen and (min-width: 414px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:48px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:62px;
+      line-height: 72px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 24px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.4rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:11px;
+  }
+}
+@media only screen and (min-width: 428px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:52px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:65px;
+      line-height: 75px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 25px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.4rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:11px;
+  }
+}
+@media only screen and (min-width: 480px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:55px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:68px;
+      line-height: 78px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 26px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.5rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:12px;
+  }
+}
+
+/* TABLETS ----------------------------------------------------------------------------------- */
+
+@media only screen and (min-width: 768px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:70px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:75px;
+      line-height: 85px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 28px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.6rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:14px;
+  }
+  .campaign-banner-countdown-section .time-box{
+    width: 75px;
+  }
+}
+
+
+/* LAPTOPS --------------------------------------------------------------------------------- */
+
+@media only screen and (min-width: 1280px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:85px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:80px;
+      line-height: 90px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 30px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.8rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:15px;
+  }
+  .campaign-banner-countdown-section .time-box{
+    width: 80px;
+  }
+}
+@media only screen and (min-width: 1366px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:88px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:82px;
+      line-height: 92px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 31px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.8rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:15px;
+  }
+  .campaign-banner-countdown-section .time-box{
+    width: 82px;
+  }
+}
+@media only screen and (min-width: 1440px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:92px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:86px;
+      line-height: 96px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 32px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:1.9rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:16px;
+  }
+  .campaign-banner-countdown-section .time-box{
+    width: 83px;
+  }
+}
+@media only screen and (min-width: 1536px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:95px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:88px;
+      line-height: 98px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 32px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:2rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:16px;
+  }
+  .campaign-banner-countdown-section .time-box{
+    width: 84px;
+  }
+}
+@media only screen and (min-width: 1600px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:98px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:90px;
+      line-height: 100px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 33px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:2rem;
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:16px;
+  }
+  .campaign-banner-countdown-section .time-box{
+    width: 85px;
+  }
+}
+
+/* COMPUTERS --------------------------------------------------------------------------------- */
+@media only screen and (min-width: 1920px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:100px;
+      color: #000000;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: #000000;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:94px;
+      line-height: 105px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 34px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:2rem
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:16px;
+  }
+}
+@media (max-width: 767px) {
+    .d-sm-none {
+        display: none !important;
+    }
+}
+
+
+@media only screen and (min-width: 2560px) {
+  .campaign-banner-countdown-section .outline-heading span{
+      font-size:100px;
+      color: transparent;
+      -webkit-text-stroke: 2px #ffffff;
+      -webkit-text-fill-color: transparent;
+  }
+  .campaign-banner-countdown-section .fill-heading span{
+      font-size:94px;
+      line-height: 105px;
+  }
+  .campaign-banner-countdown-section .number {
+    --size: 34px;
+  }
+  .campaign-banner-countdown-section .countdown{
+    gap:2rem
+  }
+  .campaign-banner-countdown-section .label{
+    font-size:16px;
+  }
+}
+
+{% endstyle %}
+<div class="campaign-banner-countdown-section" data-target-date="{{ section.settings.countdown_date | default: '2025-12-31T23:59:59' }}">
+  <picture class="bg-image d-lg-block d-md-block d-sm-none">
+    <source srcset="{{ section.settings.background_image | img_url: '2000x', format: 'webp' }}" type="image/webp">
+    <img src="{{ section.settings.background_image | img_url: '2000x' }}" 
+         width="2000" 
+         height="1200" 
+         alt="Black Friday Banner" 
+         loading="eager"
+         fetchpriority="high">
+  </picture>
+  <picture class="bg-image d-lg-none d-md-none d-sm-block">
+    <source media="(max-width: 480px)" srcset="{{ section.settings.background_image_mobile | img_url: '600x', format: 'webp' }}" type="image/webp">
+    <source srcset="{{ section.settings.background_image_mobile | img_url: '800x', format: 'webp' }}" type="image/webp">
+    <img src="{{ section.settings.background_image_mobile | img_url: '800x' }}" 
+         width="800" 
+         height="1000" 
+         alt="Black Friday Banner Mobile" 
+         loading="eager"
+         fetchpriority="high">
+  </picture>
+  <div class="banner-content">
+      <div class="container section-content h-100">
+          <div class="heading-container pb-lg-4 pb-md-4 pb-sm-3 d-lg-block d-md-block d-sm-flex flex-column align-items-center" style="display: flex; align-items: center;">
+              <div class="outline-heading">
+                  <span class="pp-extrabold f-white l-h-normal">
+                      BLACK
+                  </span>
+              </div>
+              <div class="fill-heading">
+                  <span class="pp-extrabold f-white">
+                      FRIDAY
+                  </span>
+                  <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/2488_2x_0ff68c6f-5b3f-4e92-bb78-66d5bf5eab8f.png?v=1760912412" class="element-img" width="60" height="60" alt="Sale tag">
+              </div>
+          </div>
+          <p class="pp-semibold body-lg f-white pb-lg-3 pb-md-3 pb-sm-2 text-lg-left text-md-left text-sm-center">
+              Limited-Time Offer:
+          </p>
+          <div class="countdown">
+              <div class="time-box">
+              <div class="number" id="days">
+                  <span class="digit tens"><span>0</span></span>
+                  <span class="digit ones"><span>0</span></span>
+              </div>
+              <div class="label">Days</div>
+              </div>
+
+              <div class="time-box">
+              <div class="number" id="hours">
+                  <span class="digit tens"><span>0</span></span>
+                  <span class="digit ones"><span>0</span></span>
+              </div>
+              <div class="label">Hours</div>
+              </div>
+
+              <div class="time-box">
+              <div class="number" id="minutes">
+                  <span class="digit tens"><span>0</span></span>
+                  <span class="digit ones"><span>0</span></span>
+              </div>
+              <div class="label">Minutes</div>
+              </div>
+
+              <div class="time-box">
+              <div class="number" id="seconds">
+                  <span class="digit tens"><span>0</span></span>
+                  <span class="digit ones"><span>0</span></span>
+              </div>
+              <div class="label">Seconds</div>
+              </div>
+          </div>
+          <div class="form-subscription-container"> 
+              <div class="klaviyo-form-SfhBA4"></div>
+          </div>
+
+      </div>
+  </div>
+</div>
+
+<script>
+    // fallback for older browsers
+window.requestAnimationFrame = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
+
+function setupDigits(section) {
+  section.querySelectorAll('.digit').forEach(digit => {
+    const value = digit.textContent.trim() || '0';
+    digit.textContent = '';
+    const span = document.createElement('span');
+    span.textContent = value;
+    digit.appendChild(span);
+    digit.dataset.value = value;
+  });
+}
+
+function animateDigit(digitEl, newVal) {
+  const oldVal = digitEl.dataset.value;
+  if (oldVal === String(newVal)) return;
+  digitEl.dataset.value = newVal;
+
+  const oldSpan = document.createElement('span');
+  oldSpan.textContent = oldVal ?? '';
+
+  const newSpan = document.createElement('span');
+  newSpan.textContent = newVal;
+  newSpan.classList.add('below');
+
+  digitEl.innerHTML = '';
+  digitEl.appendChild(oldSpan);
+  digitEl.appendChild(newSpan);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      oldSpan.classList.add('to-up');
+      newSpan.classList.add('rise');
+    });
+  });
+
+  setTimeout(() => {
+    digitEl.innerHTML = '';
+    const final = document.createElement('span');
+    final.textContent = newVal;
+    digitEl.appendChild(final);
+  }, 550);
+}
+
+function setupCountdown(section) {
+  setupDigits(section);
+
+  const targetDateStr = section.dataset.targetDate;
+  if (!targetDateStr) return;
+
+  const targetDate = new Date(targetDateStr).getTime();
+  
+  // 优化：缓存DOM查询
+  const countdownContainer = section.querySelector('.countdown');
+  if (!countdownContainer) return;
+  
+  const elements = {
+    days: { tens: null, ones: null },
+    hours: { tens: null, ones: null },
+    minutes: { tens: null, ones: null },
+    seconds: { tens: null, ones: null }
+  };
+  
+  // 一次性查询所有元素
+  Object.keys(elements).forEach(id => {
+    const el = section.querySelector(`#${id}`);
+    if (el) {
+      elements[id].tens = el.querySelector('.tens');
+      elements[id].ones = el.querySelector('.ones');
+    }
+  });
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+      countdownContainer.innerHTML = '<div class="label">Countdown finished!</div>';
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    const timeMap = [
+      { id: 'days', value: days },
+      { id: 'hours', value: hours },
+      { id: 'minutes', value: minutes },
+      { id: 'seconds', value: seconds },
+    ];
+
+    timeMap.forEach(({ id, value }) => {
+      const tensEl = elements[id].tens;
+      const onesEl = elements[id].ones;
+      if (!tensEl || !onesEl) return;
+
+      const tens = Math.floor(value / 10);
+      const ones = value % 10;
+
+      if (tensEl.dataset.value !== String(tens)) animateDigit(tensEl, tens);
+      if (onesEl.dataset.value !== String(ones)) animateDigit(onesEl, ones);
+    });
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
+
+// 立即初始化倒计时
+document.querySelectorAll('.campaign-banner-countdown-section').forEach(section => {
+  setupCountdown(section);
+});
+
+</script>
+
+{% schema %}
+    {
+        "class": "campaign-banner-countdown-main-section",
+        "name": "Campaign Banner Countdown",
+        "limit": 1, 
+        "settings": [
+            {
+                "type": "image_picker",
+                "id": "background_image",
+                "label": "Background Image"
+            },
+            {
+                "type": "image_picker",
+                "id": "background_image_mobile",
+                "label": "Background Image - Mobile"
+            },
+            {
+                "type": "text",
+                "id": "countdown_date",
+                "label": "Countdown End Date",
+                "default": "2025-12-31T23:59:59",
+                "info": "Format: YYYY-MM-DDTHH:MM:SS (e.g., 2025-12-31T23:59:59)"
+            }
+        ],
+        "presets" :[{
+            "name" : "Campaign Banner Countdown"
+        }]
+    }
+  {% endschema %} 

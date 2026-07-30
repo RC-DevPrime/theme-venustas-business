@@ -1,0 +1,296 @@
+<div class="featured-events">
+  <div class="container">
+    <div class="section-header">
+      {% if section.settings.show_icon %}
+        <div class="section-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor"/>
+          </svg>
+        </div>
+      {% endif %}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+    
+    <div class="events-grid">
+      <div class="event-card event-card-1">
+        <div class="event-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 7H4C2.9 7 2 7.9 2 9V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V9C22 7.9 21.1 7 20 7ZM20 19H4V9H20V19Z" fill="currentColor"/>
+            <path d="M16 11H8V13H16V11Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 class="event-title">Black Friday Sale</h3>
+        <p class="event-description">Massive discounts on all heated apparel. Don't miss out on our biggest sale of the year!</p>
+        <a href="/collections/sale" class="event-button">Shop Now</a>
+      </div>
+      
+      <div class="event-card event-card-2">
+        <div class="event-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12S7.59 4 12 4 20 7.59 20 12 16.41 20 12 20Z" fill="currentColor"/>
+            <path d="M12.5 7H11V13L16.25 16.15L17 14.92L12.5 12.25V7Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 class="event-title">Limited Time Offer</h3>
+        <p class="event-description">Exclusive deals available for a short period. Act fast before they're gone!</p>
+        <a href="/collections/limited-time" class="event-button">Shop Now</a>
+      </div>
+      
+      <div class="event-card event-card-3">
+        <div class="event-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L13.09 8.26L19 9L13.09 9.74L12 16L10.91 9.74L5 9L10.91 8.26L12 2Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 class="event-title">VIP Exclusive</h3>
+        <p class="event-description">Special benefits and early access for our VIP members. Join the club today!</p>
+        <a href="/pages/vip" class="event-button">Learn More</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.featured-events {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(45deg, #ff6b35, #ffd700);
+  border-radius: 50%;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.event-card {
+  background: white;
+  border-radius: 15px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+}
+
+.event-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.event-card-1::before {
+  background: linear-gradient(45deg, #dc3545, #ff6b35);
+}
+
+.event-card-2::before {
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+}
+
+.event-card-3::before {
+  background: linear-gradient(45deg, #ffd700, #ffed4e);
+}
+
+.event-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+}
+
+.event-card-1 .event-icon {
+  background: linear-gradient(45deg, #dc3545, #ff6b35);
+}
+
+.event-card-2 .event-icon {
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+}
+
+.event-card-3 .event-icon {
+  background: linear-gradient(45deg, #ffd700, #ffed4e);
+}
+
+.event-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 15px 0;
+}
+
+.event-description {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+.event-button {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.event-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+  color: white;
+  text-decoration: none;
+}
+
+.event-card-1 .event-button {
+  background: linear-gradient(45deg, #dc3545, #ff6b35);
+}
+
+.event-card-1 .event-button:hover {
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+}
+
+.event-card-3 .event-button {
+  background: linear-gradient(45deg, #ffd700, #ffed4e);
+  color: #333;
+}
+
+.event-card-3 .event-button:hover {
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .featured-events {
+    padding: 60px 0;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .events-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .event-card {
+    padding: 30px 20px;
+  }
+  
+  .event-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+  }
+  
+  .event-title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .featured-events {
+    padding: 40px 0;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .event-card {
+    padding: 25px 15px;
+  }
+  
+  .event-button {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Featured Events",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Featured Events Overview"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "flame",
+          "label": "Flame"
+        }
+      ],
+      "default": "star"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Events"
+    }
+  ]
+}
+{% endschema %}

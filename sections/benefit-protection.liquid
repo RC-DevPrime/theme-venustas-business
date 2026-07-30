@@ -1,0 +1,243 @@
+  <div id="benefit_protection" class="benefit-protection">
+    <div class="benefit-container">
+      <div class="section-header">
+        {% if section.settings.show_icon %}
+          <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/50629_2x_61bdc917-6d7a-4dc3-a590-b6fdacba1d15.png?v=1760981882" width="24" height="24">
+        {% endif %}
+        <h2 class="section-title">{{ section.settings.title }}</h2>
+      </div>
+      
+      <div class="benefits-grid">
+        <!-- 替换为img标签，并添加统一的class -->
+        <div class="benefit-card">
+          <img class="card-icon" src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/45648_2x_ee12e830-5654-47b6-b533-c240d2586400.png?v=1761049282" alt="30-Day Limited Warranty">
+          <h3 class="benefit-title">30-Day Limited Warranty</h3>
+          <p class="benefit-description">Heating Elements Are Backed By The Best Warranty In The Industry</p>
+        </div>
+        
+        <div class="benefit-card">
+          <img class="card-icon" src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/2500_2x_995c22d0-a53c-40c1-a049-c51907549f93.png?v=1761049282" alt="1 Year Limited Warranty">
+          <h3 class="benefit-title">1 Year Limited Warranty</h3>
+          <p class="benefit-description">Industry-Leading Warranty Coverage for Batteries</p>
+        </div>
+        
+        <div class="benefit-card">
+          <img class="card-icon" src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/45650_2x_ce137065-61b6-4f04-87df-6afa0020a18a.png?v=1761049282" alt="Free Shipping">
+          <h3 class="benefit-title">Free Shipping in the U.S. & CA</h3>
+          <p class="benefit-description">Fast & Reliable Shipping for Everyday Needs</p>
+        </div>
+        
+        <div class="benefit-card">
+          <img class="card-icon" src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/45647_2x_7a96cfc4-a8eb-424f-9c75-97793e69961f.png?v=1761049282" alt="Free Return Shipping">
+          <h3 class="benefit-title">Free Return Shipping in the U.S</h3>
+          <p class="benefit-description">Hassle - Free Returns for Customer Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+  .benefit-protection {
+    padding: 80px 0;
+    background: white;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .benefit-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .benefit-card {
+    border-radius: 8px;
+    border: 1px solid #FFEBD8;
+    text-align: center;
+    padding: 30px 20px;
+    background: #000000;
+    color: white;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    box-sizing: border-box;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-5px);
+    background: #1a1a1a;
+    border-color: #ff6b35;
+    box-shadow: 0 15px 35px rgba(255, 107, 53, 0.2);
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 25px;
+    object-fit: contain;
+    display: block;
+    transition: all 0.3s ease;
+  }
+
+  .benefit-card:hover .card-icon {
+    transform: scale(1.1);
+  }
+
+  .benefit-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: white;
+    margin: 0 0 15px 0;
+    line-height: 1.3;
+  }
+
+  .benefit-description {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+/* Tablet - 2 columns */
+@media (max-width: 1200px) {
+  .benefit-protection {
+    padding: 60px 0;
+  }
+  
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+/* Mobile - 2 columns */
+@media (max-width: 900px) {
+  .benefit-protection {
+    padding: 40px 0;
+  }
+  
+  .benefit-container {
+    padding: 0 15px;
+  }
+  
+  .section-header {
+    margin-bottom: 40px;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 15px;
+  }
+  
+  .benefit-card {
+    padding: 25px 15px;
+    min-height: 200px;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .benefit-title {
+    font-size: 1.1rem;
+  }
+  
+  .benefit-description {
+    font-size: 0.85rem;
+  }
+}
+
+  @media (max-width: 480px) {
+    .benefit-protection {
+      padding: 30px 0;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+    }
+    
+    .benefit-card {
+      padding: 25px 15px;
+    }
+  }
+  </style>
+
+  {% schema %}
+  {
+    "name": "Benefit Protection",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Benefit Protection"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_icon",
+        "label": "Show Icon",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "icon",
+        "label": "Icon",
+        "options": [
+          {
+            "value": "diamond",
+            "label": "Diamond"
+          },
+          {
+            "value": "star",
+            "label": "Star"
+          },
+          {
+            "value": "shield",
+            "label": "Shield"
+          }
+        ],
+        "default": "diamond"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Benefit Protection"
+      }
+    ]
+  }
+  {% endschema %}

@@ -1,0 +1,663 @@
+{% comment %}
+  New Arrivals Detail Section
+  横向展示2个产品，内容与 add-ons-detail 一致
+{% endcomment %}
+
+<div id="new_arrivals_detail" class="new-arrivals-detail-section">
+  <div class="new-arrivals-detail-container">
+    
+    <!-- Section Header -->
+    {% if section.settings.show_header %}
+    <div class="new-arrivals-detail-header">
+      <div class="new-arrivals-detail-header-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <h2 class="new-arrivals-detail-title">{{ section.settings.section_title }}</h2>
+      {% if section.settings.show_view_more %}
+      <a href="{{ section.settings.view_more_link }}" class="new-arrivals-view-more">
+        View More Products >>
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Product Cards - 横向2个 -->
+    <div class="new-arrivals-products-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'product_detail' %}
+          {% assign product = block.settings.product %}
+          {% if product %}
+            <div class="new-arrivals-product-card" {{ block.shopify_attributes }}>
+              
+              <!-- Product Image -->
+              <div class="new-arrivals-product-image-section">
+                {% if product.featured_image %}
+                  <img src="{{ product.featured_image | image_url: width: 600 }}" 
+                       alt="{{ product.title }}"
+                       class="new-arrivals-product-main-image"
+                       width="600"
+                       height="800"
+                       loading="lazy">
+                {% else %}
+                  <div class="new-arrivals-image-placeholder">
+                    <span>No Image</span>
+                  </div>
+                {% endif %}
+              </div>
+
+              <!-- Product Details -->
+              <div class="new-arrivals-product-details-section">
+                
+                <!-- Wishlist Icon -->
+                <button class="new-arrivals-wishlist-btn" aria-label="Add to wishlist">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </button>
+
+                <!-- Reviews -->
+                <div class="new-arrivals-product-reviews">
+                  <div class="new-arrivals-stars">
+                    {% for i in (1..5) %}
+                      <span class="new-arrivals-star">★</span>
+                    {% endfor %}
+                    <span class="new-arrivals-rating-number">{{ block.settings.rating | default: '4.9' }}</span>
+                  </div>
+                  <span class="new-arrivals-review-count">({{ block.settings.review_count | default: '84' }} Reviews)</span>
+                </div>
+
+                <!-- Category/Brand -->
+                <div class="new-arrivals-product-category">
+                  {{ block.settings.category | default: product.vendor }}
+                </div>
+
+                <!-- Product Title -->
+                <h3 class="new-arrivals-product-title">{{ product.title }}</h3>
+
+                <!-- Pricing -->
+                <div class="new-arrivals-product-pricing">
+                  <span class="new-arrivals-current-price">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="new-arrivals-original-price">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+
+                <!-- Payment Plan -->
+                {% if block.settings.show_payment_plan %}
+                <div class="new-arrivals-payment-plan">
+                  Pay In 4 Interest-Free Installments Of <strong>${{ product.price | divided_by: 400.0 | round: 2 }}</strong> With 
+                  <span class="new-arrivals-shop-pay">shop Pay</span>
+                </div>
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="new-arrivals-action-buttons">
+                  <a href="{{ product.url }}" class="new-arrivals-btn new-arrivals-btn-buy-now">
+                    Buy Now
+                  </a>
+                  <button class="new-arrivals-btn new-arrivals-btn-add-cart" 
+                          data-product-id="{{ product.id }}"
+                          data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7Z" fill="currentColor"/>
+                    </svg>
+                    <span>Add</span>
+                  </button>
+                  <a href="{{ product.url }}" class="new-arrivals-btn new-arrivals-btn-learn-more">
+                    Learn More
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* New Arrivals Detail Section Styles */
+.new-arrivals-detail-section {
+  background: #2d2d2d;
+  color: white;
+  padding: 30px 0;
+  min-height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.new-arrivals-detail-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  width: 100%;
+}
+
+/* Section Header */
+.new-arrivals-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.new-arrivals-detail-header-icon {
+  color: #ff6b35;
+}
+
+.new-arrivals-detail-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.new-arrivals-view-more {
+  position: absolute;
+  right: 0;
+  color: #ff6b35;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.new-arrivals-view-more:hover {
+  color: #e55a2b;
+  transform: translateX(5px);
+}
+
+/* Product Grid - 横向2个 */
+.new-arrivals-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  height: calc(100vh - 100px);
+}
+
+/* Product Card */
+.new-arrivals-product-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+/* Product Image Section */
+.new-arrivals-product-image-section {
+  position: relative;
+  width: 100%;
+  height: 484px;
+  overflow: hidden;
+  background: #f8f8f8;
+  border-radius: 12px 12px 0 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.new-arrivals-product-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.new-arrivals-image-placeholder {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 1.2rem;
+}
+
+/* Product Details Section */
+.new-arrivals-product-details-section {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  background: white;
+  min-height: 0;
+}
+
+/* Wishlist Button */
+.new-arrivals-wishlist-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.new-arrivals-wishlist-btn:hover {
+  color: #ff6b35;
+  transform: scale(1.1);
+}
+
+/* Reviews */
+.new-arrivals-product-reviews {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.new-arrivals-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.new-arrivals-star {
+  color: #ff6b35;
+  font-size: 1rem;
+}
+
+.new-arrivals-rating-number {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #333;
+  margin-left: 3px;
+}
+
+.new-arrivals-review-count {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Category */
+.new-arrivals-product-category {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ff6b35;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+/* Product Title */
+.new-arrivals-product-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-bottom: 8px;
+}
+
+/* Pricing */
+.new-arrivals-product-pricing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.new-arrivals-current-price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.new-arrivals-original-price {
+  font-size: 1rem;
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* Payment Plan */
+.new-arrivals-payment-plan {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.new-arrivals-shop-pay {
+  display: inline-block;
+  background: #5a31f4;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+/* Action Buttons */
+.new-arrivals-action-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.new-arrivals-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.new-arrivals-btn-buy-now,
+.new-arrivals-btn-add-cart {
+  background: #ff6b35;
+  color: white;
+  border-color: #ff6b35;
+}
+
+.new-arrivals-btn-buy-now:hover,
+.new-arrivals-btn-add-cart:hover {
+  background: #e55a2b;
+  border-color: #e55a2b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.new-arrivals-btn-learn-more {
+  background: white;
+  color: #ff6b35;
+  border-color: #ff6b35;
+}
+
+.new-arrivals-btn-learn-more:hover {
+  background: #fff5f2;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .new-arrivals-products-grid {
+    gap: 25px;
+  }
+
+  .new-arrivals-product-title {
+    font-size: 1rem;
+  }
+
+  .new-arrivals-current-price {
+    font-size: 1.3rem;
+  }
+
+  .new-arrivals-btn {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .new-arrivals-detail-section {
+    padding: 40px 0;
+    min-height: auto;
+  }
+
+  .new-arrivals-detail-container {
+    padding: 0 20px;
+  }
+
+  .new-arrivals-detail-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .new-arrivals-view-more {
+    position: static;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .new-arrivals-products-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    height: auto;
+  }
+
+  .new-arrivals-product-image-section {
+    height: 400px;
+  }
+
+  .new-arrivals-action-buttons {
+    flex-direction: column;
+  }
+
+  .new-arrivals-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .new-arrivals-detail-title {
+    font-size: 1.5rem;
+  }
+
+  .new-arrivals-product-details-section {
+    padding: 20px;
+  }
+
+  .new-arrivals-product-title {
+    font-size: 0.95rem;
+    min-height: auto;
+  }
+
+  .new-arrivals-current-price {
+    font-size: 1.2rem;
+  }
+
+  .new-arrivals-product-image-section {
+    height: 350px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Add to Cart functionality
+  const addToCartButtons = document.querySelectorAll('.new-arrivals-btn-add-cart');
+  
+  addToCartButtons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const variantId = this.dataset.variantId;
+      const productId = this.dataset.productId;
+      
+      if (!variantId) {
+        alert('Please select a product variant');
+        return;
+      }
+
+      // Show loading state
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span>Adding...</span>';
+      this.disabled = true;
+
+      // Add to cart
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          id: variantId,
+          quantity: 1
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        // Success
+        this.innerHTML = '<span>Added!</span>';
+        
+        // Update cart count if function exists
+        if (typeof window.updateCartCount === 'function') {
+          window.updateCartCount();
+        }
+
+        // Reset button after 2 seconds
+        setTimeout(() => {
+          this.innerHTML = originalText;
+          this.disabled = false;
+        }, 2000);
+
+        // Trigger cart drawer open if available
+        if (typeof window.openCartDrawer === 'function') {
+          window.openCartDrawer();
+        }
+      })
+      .catch(error => {
+        console.error('Error adding to cart:', error);
+        alert('Failed to add product to cart');
+        this.innerHTML = originalText;
+        this.disabled = false;
+      });
+    });
+  });
+
+  // Wishlist functionality
+  const wishlistButtons = document.querySelectorAll('.new-arrivals-wishlist-btn');
+  
+  wishlistButtons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // Toggle filled state
+      const svg = this.querySelector('svg path');
+      const isFilled = svg.getAttribute('fill') !== 'none';
+      
+      if (isFilled) {
+        svg.setAttribute('fill', 'none');
+        this.style.color = '#999';
+      } else {
+        svg.setAttribute('fill', 'currentColor');
+        this.style.color = '#ff6b35';
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "New Arrivals Detail",
+  "tag": "section",
+  "class": "section-new-arrivals-detail",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show Section Header",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_more",
+      "label": "Show 'View More' Link",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "view_more_link",
+      "label": "'View More' Link URL",
+      "default": "/collections/all"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_detail",
+      "name": "Product Detail",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category/Brand Text",
+          "default": "INSTANT HEAT | INFINITE",
+          "info": "Override product vendor with custom text"
+        },
+        {
+          "type": "text",
+          "id": "rating",
+          "label": "Rating",
+          "default": "4.9"
+        },
+        {
+          "type": "text",
+          "id": "review_count",
+          "label": "Review Count",
+          "default": "84"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_payment_plan",
+          "label": "Show Payment Plan",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Arrivals Detail",
+      "category": "产品展示",
+      "blocks": [
+        {
+          "type": "product_detail"
+        },
+        {
+          "type": "product_detail"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

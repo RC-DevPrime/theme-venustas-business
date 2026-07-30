@@ -1,0 +1,113 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "black_friday_section_initialize_gYDdPi": {
+      "type": "black-friday-section-initialize",
+      "name": "Section Initialize",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "black_friday_campaign_banner_countdown_DXBAJ3": {
+      "type": "black-friday-campaign-banner-countdown",
+      "name": "Campaign Banner Countdown",
+      "settings": {
+        "background_image": "shopify://shop_images/6_2x_7accd48f-c694-4381-8658-7867431f86ee.png",
+        "background_image_mobile": "shopify://shop_images/6_2x_7accd48f-c694-4381-8658-7867431f86ee.png"
+      }
+    },
+    "benefit_protection_GCMk64": {
+      "type": "benefit-protection",
+      "name": "Benefit Protection",
+      "settings": {
+        "title": "Benefit Protection",
+        "show_icon": true,
+        "icon": "diamond"
+      }
+    },
+    "black_friday_campaign_flash_sale_L73RkX": {
+      "type": "black-friday-campaign-flash-sale",
+      "name": "Campaign Flash Sale",
+      "settings": {
+        "enabled_section_child_scroll": false,
+        "section_scroll_nav": "",
+        "nav_title": "",
+        "heading": "Limited-Time Offer",
+        "product-list": [
+          "mens-3-in-1-heated-jacket-7-4v"
+        ]
+      }
+    },
+    "warm_gifts_p8Vcf6": {
+      "type": "warm-gifts",
+      "name": "Warm Gifts 促销横幅",
+      "settings": {
+        "title": "Warm Gifts, Thoughtfully Chosen",
+        "description": "<p>Discover Heated Apparel That Speaks To Their Style And Needs.<br/>Whether It’s For A Loved One, A Friend, Or Yourself—Wrap Them In Warmth That Feels Personal, Practical, And Full Of Care.</p>",
+        "button_1_text": "Shop Heated",
+        "button_1_url": "",
+        "button_2_text": "Find Perfect Heated",
+        "button_2_url": ""
+      }
+    },
+    "black_friday_campaign_gift_list_slider_R3jmpr": {
+      "type": "black-friday-campaign-gift-list-slider",
+      "blocks": {
+        "gift_jKag3W": {
+          "type": "gift",
+          "settings": {
+            "heading": "title",
+            "description": "123"
+          }
+        },
+        "gift_iMd97J": {
+          "type": "gift",
+          "settings": {
+            "heading": "title",
+            "description": "123"
+          }
+        },
+        "gift_kUk7Vm": {
+          "type": "gift",
+          "settings": {
+            "heading": "title",
+            "description": "123"
+          }
+        }
+      },
+      "block_order": [
+        "gift_jKag3W",
+        "gift_iMd97J",
+        "gift_kUk7Vm"
+      ],
+      "name": "Campaign Gift List Slider",
+      "settings": {
+        "enabled_section_child_scroll": true,
+        "section_scroll_nav": "",
+        "nav_title": "",
+        "heading": "Build Your Warmth Gift List Now",
+        "description": "Don’t rush to pick gifts. Get  & save on cozy surprises",
+        "image": "shopify://shop_images/40875_2x_1.png"
+      }
+    }
+  },
+  "order": [
+    "black_friday_section_initialize_gYDdPi",
+    "main",
+    "black_friday_campaign_banner_countdown_DXBAJ3",
+    "benefit_protection_GCMk64",
+    "black_friday_campaign_flash_sale_L73RkX",
+    "warm_gifts_p8Vcf6",
+    "black_friday_campaign_gift_list_slider_R3jmpr"
+  ]
+}

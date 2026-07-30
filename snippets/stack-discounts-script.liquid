@@ -1,0 +1,27 @@
+{% comment %} <script>window.SHOPIFY_STORE_DOMAIN = "venustahome.myshopify.com";</script>
+<script type="text/javascript" src="https://stack-discounts.merchantyard.com/js/integrations/script.js?v=185"></script> {% endcomment %}
+<script>
+window.SHOPIFY_STORE_DOMAIN = "venustahome.myshopify.com";
+
+// 性能优化：异步加载Stack Discounts脚本，避免阻塞页面
+(function() {
+  // 延迟加载折扣脚本
+  function loadStackDiscounts() {
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = 'https://stack-discounts.merchantyard.com/js/integrations/script.js?v=185';
+    script.async = true;  // 异步加载
+    script.defer = true;  // 延迟执行
+    document.head.appendChild(script);
+  }
+  
+  // 策略1：DOMContentLoaded后加载
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(loadStackDiscounts, 500);  // 延迟500ms加载
+    });
+  } else {
+    setTimeout(loadStackDiscounts, 500);
+  }
+})();
+</script>

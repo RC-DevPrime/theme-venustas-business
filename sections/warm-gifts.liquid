@@ -1,0 +1,359 @@
+{% comment %}
+  模块名称：Warm Gifts 促销横幅
+  功能：支持自定义标题、内容、按钮文本/URL、背景图，适配移动端
+  图片比例：1920x476 (4:1)
+{% endcomment %}
+
+{%- liquid
+  assign background_image = section.settings.background_image
+  assign background_image_mobile = section.settings.background_image_mobile
+-%}
+
+<div class="warm-gifts-banner">
+  {%- comment -%} 背景图片容器 {%- endcomment -%}
+  <div class="warm-gifts-banner__bg">
+    {%- if background_image != blank -%}
+      <picture>
+        {%- comment -%} 移动端图片 {%- endcomment -%}
+        {%- if background_image_mobile != blank -%}
+          <source media="(max-width: 768px)" 
+                  srcset="{{ background_image_mobile | img_url: '800x' }} 800w,
+                          {{ background_image_mobile | img_url: '1200x' }} 1200w"
+                  sizes="100vw">
+        {%- else -%}
+          <source media="(max-width: 768px)" 
+                  srcset="{{ background_image | img_url: '800x' }} 800w,
+                          {{ background_image | img_url: '1200x' }} 1200w"
+                  sizes="100vw">
+        {%- endif -%}
+        
+        {%- comment -%} 桌面端图片 {%- endcomment -%}
+        <source media="(min-width: 769px)" 
+                srcset="{{ background_image | img_url: '1200x' }} 1200w,
+                        {{ background_image | img_url: '1600x' }} 1600w,
+                        {{ background_image | img_url: '1920x' }} 1920w,
+                        {{ background_image | img_url: '2400x' }} 2400w"
+                sizes="100vw">
+        
+        {%- comment -%} 默认图片 {%- endcomment -%}
+        <img src="{{ background_image | img_url: '1920x' }}" 
+             alt="{{ section.settings.title | escape }}"
+             loading="lazy"
+             width="1920"
+             height="476"
+             class="warm-gifts-banner__img">
+      </picture>
+    {%- else -%}
+      {%- comment -%} 占位图 {%- endcomment -%}
+      <div class="warm-gifts-banner__placeholder">1920 x 476px</div>
+    {%- endif -%}
+  </div>
+  
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+    {%- if section.settings.title != blank -%}
+      <h2 class="banner-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.description != blank -%}
+      <div class="banner-desc">{{ section.settings.description }}</div>
+    {%- endif -%}
+    {%- if section.settings.button_1_text != blank or section.settings.button_2_text != blank -%}
+      <div class="banner-buttons">
+        {%- if section.settings.button_1_text != blank -%}
+          <a href="{{ section.settings.button_1_url }}" class="btn btn-primary">{{ section.settings.button_1_text }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_2_text != blank -%}
+          <a href="{{ section.settings.button_2_url }}" class="btn btn-secondary">{{ section.settings.button_2_text }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Warm Gifts 促销横幅",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "背景图（桌面端）",
+      "info": "推荐尺寸：1920 x 476px（4:1比例）"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "背景图（移动端）",
+      "info": "推荐尺寸：800 x 600px 或保持相似比例"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "Warm Gifts, Thoughtfully Chosen"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "描述内容",
+      "default": "<p>Discover Heated Apparel That Speaks To Their Style And Needs.<br>Whether It’s For A Loved One, A Friend, Or Yourself—Wrap Them In Warmth That Feels Personal, Practical, And Full Of Care.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_1_text",
+      "label": "按钮1文本",
+      "default": "Shop Heated"
+    },
+    {
+      "type": "url",
+      "id": "button_1_url",
+      "label": "按钮1链接"
+    },
+    {
+      "type": "text",
+      "id": "button_2_text",
+      "label": "按钮2文本",
+      "default": "Find Perfect Heated"
+    },
+    {
+      "type": "url",
+      "id": "button_2_url",
+      "label": "按钮2链接"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Warm Gifts 促销横幅",
+      "category": "促销"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+/* 主容器 - 使用相对定位 */
+.warm-gifts-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* 背景图片容器 - 保持 1920:476 比例（约 4.03:1）*/
+.warm-gifts-banner__bg {
+  position: relative;
+  width: 100%;
+  padding-top: 24.79%; /* 476/1920 = 0.2479 = 24.79% */
+  overflow: hidden;
+}
+
+/* 图片样式 - 绝对定位填满容器 */
+.warm-gifts-banner__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 占位图 */
+.warm-gifts-banner__placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #999;
+}
+
+/* 遮罩层 */
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* 内容容器 - 绝对定位居中 */
+.banner-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  max-width: 900px;
+  width: 90%;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* 标题样式 */
+.banner-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* 描述样式 */
+.banner-desc {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+.banner-desc p {
+  margin: 0;
+}
+
+/* 按钮容器 - 始终保持一行 */
+.banner-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+/* 按钮基础样式 */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  white-space: nowrap;
+  min-width: 180px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* 主按钮 */
+.btn-primary {
+  background-color: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #ed6c33;
+  color: #fff;
+  border-color: #ed6c33;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(237, 108, 51, 0.4);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background-color: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #ed6c33;
+  color: #fff;
+  border-color: #ed6c33;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(237, 108, 51, 0.4);
+}
+
+/* 平板端适配 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .warm-gifts-banner__bg {
+    padding-top: 26%; /* 稍微调整移动设备的比例 */
+  }
+  
+  .banner-content {
+    max-width: 700px;
+  }
+  
+  .banner-title {
+    margin-bottom: 16px;
+  }
+  
+  .banner-desc {
+    margin-bottom: 24px;
+  }
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .warm-gifts-banner__bg {
+    padding-top: 75%; /* 移动端使用3:4比例 (或根据实际移动端图片调整) */
+  }
+  
+  .banner-content {
+    width: 95%;
+    padding: 0 15px;
+  }
+  
+  .banner-title {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin-bottom: 15px;
+  }
+  
+  .banner-desc {
+    font-size: clamp(0.85rem, 3vw, 1rem);
+    margin-bottom: 20px;
+  }
+  
+  .banner-buttons {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 10px;
+  }
+  
+  .btn {
+    padding: 11px 20px;
+    font-size: 0.85rem;
+    min-width: 140px;
+    flex: 0 0 auto;
+  }
+}
+
+/* 超小屏幕 */
+@media (max-width: 480px) {
+  .warm-gifts-banner__bg {
+    padding-top: 100%; /* 超小屏使用1:1比例 */
+  }
+  
+  .banner-title {
+    margin-bottom: 12px;
+  }
+  
+  .banner-desc {
+    margin-bottom: 16px;
+  }
+  
+  .banner-buttons {
+    gap: 8px;
+    padding: 0 5px;
+  }
+  
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    min-width: 120px;
+  }
+}
+{% endstylesheet %}

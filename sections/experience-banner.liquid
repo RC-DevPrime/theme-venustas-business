@@ -1,0 +1,189 @@
+<div id="experience_banner" class="experience-banner" 
+     style="background-image: url('{{ section.settings.background_image | img_url: '1920x800' }}'); background-size: cover; background-position: center;">
+  <div class="banner-overlay" style="opacity: {{ section.settings.overlay_opacity | default: 0.4 }};"></div>
+  <div class="container">
+    <div class="banner-content">
+      <h2 class="banner-title">{{ section.settings.title }}</h2>
+      <p class="banner-description">{{ section.settings.description }}</p>
+      <a href="/collections/all" class="banner-button">{{ section.settings.button_text }}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+.experience-banner {
+  position: relative;
+  padding: 120px 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(45, 45, 45, 0.6) 100%);
+  z-index: 1;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.banner-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin: 0 0 30px 0;
+  line-height: 1.2;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(45deg, #ffffff, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.banner-description {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin: 0 0 40px 0;
+  opacity: 0.9;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.banner-button {
+  display: inline-block;
+  padding: 18px 40px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.banner-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(255, 107, 53, 0.6);
+  color: white;
+  text-decoration: none;
+}
+
+/* Animated background elements */
+.experience-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="snow" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23snow)"/></svg>');
+  animation: snow 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes snow {
+  0% { transform: translateY(-100px) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .experience-banner {
+    padding: 80px 0;
+  }
+  
+  .banner-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .banner-description {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+  }
+  
+  .banner-button {
+    padding: 15px 30px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-banner {
+    padding: 60px 0;
+  }
+  
+  .banner-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+  
+  .banner-description {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+  
+  .banner-button {
+    padding: 12px 25px;
+    font-size: 0.9rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Experience Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Experience Ultimate Warmth And Save Big!"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover our premium heated apparel collection designed to keep you warm in any weather condition."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Experience Banner"
+    }
+  ]
+}
+{% endschema %}
+
+

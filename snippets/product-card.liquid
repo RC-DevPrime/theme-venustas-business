@@ -1,0 +1,495 @@
+{%- comment -%}
+    Renders a product card
+
+    Accepts:
+    - product_card_product: {Object} Product Liquid object (optional)
+    - media_size: {String} Size of the product image card. Values are "square" and "portrait". Default is "square" (optional)
+    - show_secondary_image: {Boolean} Show the secondary image on hover. Default: false (optional)
+    - add_image_padding: {Boolean} Enables padding on the image to space out the grid
+    - show_vendor: {Boolean} Show the product vendor. Default: false
+
+    Usage:
+    {% render 'product-card', show_vendor: section.settings.show_vendor %}
+{%- endcomment -%}
+
+{%- liquid
+    assign product_swatch_option = settings.swatch | downcase
+    assign isColor = false
+    assign variant_img = ''
+    assign variant_second_img = blank
+    for option in product_card_product.options_with_values
+        assign option_name = option.name | downcase
+        if product_swatch_option contains option_name
+            assign isColor = true
+            assign index = forloop.index0
+            assign position = forloop.index | minus: 1
+            assign variant_selected = option.selected_value
+            if settings.show_quick_shop
+                for variant in product_card_product.variants limit: 1
+                    if variant.image != null  
+                        assign variant_img = variant.image
+                    endif
+                endfor
+            endif
+          break
+        else 
+            assign position = 0
+            assign variant_selected = nil
+        endif
+    endfor
+    
+    # Find the variant's second image in product.media array
+    # Use the first variant that has an image, or the featured variant
+    assign variant_second_img = blank
+    if variant_img != blank
+      # Find the variant that matches variant_img
+      for variant in product_card_product.variants
+        if variant.image != blank and variant.image.id == variant_img.id
+          # Find the variant's featured media ID
+          assign variant_media_id = blank
+          if variant.featured_media
+            assign variant_media_id = variant.featured_media.id
+          elsif variant.image
+            assign variant_media_id = variant.image.id
+          endif
+          
+          # Find the variant's featured media in product.media and get the next image
+          if variant_media_id != blank
+            assign found_index = -1
+            for media in product_card_product.media
+              if media.id == variant_media_id
+                assign found_index = forloop.index0
+              endif
+            endfor
+            
+            # Get the next image media after the variant's featured media
+            if found_index >= 0
+              assign next_index = found_index | plus: 1
+              assign media_count = product_card_product.media | size
+              if next_index < media_count
+                assign current_index = 0
+                for media in product_card_product.media
+                  if current_index == next_index
+                    # Check if it's an image (not video or model)
+                    assign is_image_media = false
+                    if media.media_type == blank or media.media_type == 'image'
+                      assign is_image_media = true
+                    endif
+                    if is_image_media
+                      assign variant_second_img = media
+                    endif
+                  endif
+                  assign current_index = current_index | plus: 1
+                endfor
+              endif
+            endif
+          endif
+        endif
+      endfor
+    endif
+    
+    # If no variant second image found, use the default second media
+    if variant_second_img == blank and product_card_product.media[1] != blank
+      assign variant_second_img = product_card_product.media[1]
+    endif
+
+    assign media_size = settings.product_block_image_ratio
+    if media_size == 'portrait'
+        assign portrait_aspect_ratio = settings.portrait_height
+    endif 
+
+    assign featured_media_aspect_ratio = product_card_product.featured_media.aspect_ratio
+    if product_card_product.featured_media.aspect_ratio == nil
+        assign featured_media_aspect_ratio = 1
+    endif
+
+    assign product_action_group = false
+    
+    assign show_quick_view = false
+    if settings.show_quick_view 
+        if settings.product_quick_view_type == 'icon' or settings.show_quick_view_mb
+            assign show_quick_view = true
+        endif
+    endif
+
+    assign show_wishlist = false
+    if settings.show_wishlist_card and settings.show_wishlist
+        assign show_wishlist = true
+    elsif template.suffix == 'ajax_wishlist_card'
+        assign show_wishlist = true
+    endif
+
+    assign show_compare = false
+    if settings.show_compare and settings.product_compare_type == 'icon'
+        assign show_compare = true
+    endif
+
+    if show_quick_view or show_wishlist or show_compare
+        assign product_action_group = true
+    endif
+
+    assign has_video = product_card_product.media | where: 'media_type','video'
+
+    assign show_price = settings.show_price
+-%}
+<div class="product-item{% if settings.enable_background_button_card %} enable_background_button_card{% endif %}" data-product-id="{{ product_card_product.id }}" data-json-product='{"id": {{product_card_product.id}},"handle": "{{product_card_product.handle}}","media": {{product_card_product.media | json | escape}},"variants": {{ product_card_product.variants | json | escape}}}'>
+    <div class="card">
+        <div class="card-product{% if product_card_product.featured_media == nil %} card--text-only card--soft{% endif %}">
+            <div class="card-product__wrapper">
+                {%- if settings.show_badge -%}
+                    {% render 'product-badge', product: product_card_product, class: 'card__badge', badge_detail: true, serial: serial %}
+                {%- endif -%}
+                <div class="card-media card-media--{{ media_size }}{% if variant_second_img != blank and settings.show_image_swap %} media--hover-effect{% endif%}{% if settings.show_compare and settings.product_compare_type == 'default' %} has-compare{% endif %}{% if loading %} media--loading-effect{% endif %}"{% if product_card_product.featured_media %}{% if media_size == 'adapt' %} style="padding-bottom: {{ 1 | divided_by: featured_media_aspect_ratio | times: 100 }}%;"{% elsif media_size == 'square' %} style="padding-bottom: 100%;"{% elsif media_size == 'portrait' %}{% if portrait_aspect_ratio != blank %} style="padding-bottom: {{ portrait_aspect_ratio | append: '%' }};"{% endif %}{% endif %}{% endif %}>
+                    {% render 'image-product-card', product_card_product: product_card_product, variant_img: variant_img, variant_second_img: variant_second_img, has_video: has_video, loading: loading %}
+                    <a class="card-link" href="{{ product_card_product.url }}" title="{{ product_card_product.title | escape }}"></a>
+                </div>
+
+                {% comment %} {%- if product_action_group -%}
+                    <div class="card-product__group group-{{ settings.group_quickview_wishlist }}">
+                        {%- if show_wishlist -%}
+                            <div class="card-product__group-item card-wishlist">
+                                <button type="button" title="{{ 'wishlist.general.add' | t }}" class="wishlist-icon{% if settings.show_wishlist_card_mb %} show-mb{% endif %}" data-wishlist data-wishlist-handle="{{ product_card_product.handle }}" data-product-id="{{ product_card_product.id }}"><span class="text">{{ 'wishlist.general.add' | t }}</span> {% render 'icon-heart-2' %}</button>
+                            </div>
+                        {%- endif -%}
+                        {%- if show_quick_view -%}
+                            <div class="card-product__group-item card-quickview card-quickviewIcon{% if settings.show_quick_view_mb %} show-mb{% endif %}{% if settings.product_quick_view_type == 'default' %} default{% endif %}">
+                                <button type="button" title="{{ 'products.product.quick_view' | t }}" class="quickview-icon" data-product-id="{{ product_card_product.id }}" data-open-quick-view-popup data-product-handle="{{ product_card_product.handle }}"><span class="text">{{ 'products.product.quick_view' | t }}</span>{% render 'icon-eyes' %}</button>
+                            </div>
+                        {%- endif -%}
+                        {%- if show_compare -%}
+                            {% render 'product-compare', product: product_card_product, sectionId: sectionId, class: 'card-product__group-item card-compare card-compareIcon' %}
+                        {%- endif -%}
+                    </div>
+                {%- endif -%} {% endcomment %}
+                {%- if settings.display_item_size -%}
+                    {% render 'product-item-size', product: product_card_product %}
+                {%- endif -%}
+                {%- if settings.show_quick_view and settings.product_quick_view_type == 'default' -%}
+                    <div class="card-quickview">
+                        <button type="button" title="{{ 'products.product.quick_view' | t }}" class="quickview-button button" data-product-id="{{ product_card_product.id }}" data-open-quick-view-popup data-product-handle="{{ product_card_product.handle }}">{{ 'products.product.quick_view' | t }}</button>
+                    </div>
+                {%- endif -%}
+                {%- if settings.show_action -%}
+                    <div class="card-action{% if settings.show_compare and settings.product_compare_type == 'default' %} has-compare{% endif %}">
+                        {% render 'add-to-cart-form', product: product_card_product, id: 'form', position: position, sectionId: sectionId %}
+                    </div>
+                {%- endif -%}
+                {%- if settings.show_compare and settings.product_compare_type == 'default' -%}
+                    {% render 'product-compare', product: product_card_product, sectionId: sectionId, class: 'card-compare' %}
+                {%- endif -%}
+                {%- if settings.show_product_marquee -%}
+                    {% render 'product-card-marquee', product: product_card_product %}  
+                {%- endif -%}
+            </div>
+        </div>
+        <div class="card-information">
+            <div class="card-information__wrapper text-{{ settings.product_content_text_align }}">
+                {%- if settings.show_vendor -%}
+                    <div class="card-information__group card-information__group-2">
+                        <div class="card-vendor"><span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>{{ product_card_product.vendor | link_to_vendor }}</div>
+                    </div>
+                {%- endif -%}
+                <h3 class="card__heading"><a class="card-title link-underline{% if settings.product_title_line_text != 'full' %} card-title-ellipsis{% endif %}{% if variant_selected != blank %} card-title-change{% endif %}" href="{{ product_card_product.url }}" data-product-title="{{ product_card_product.title | escape }}" data-product-url="{{ product_card_product.url }}">{{ product_card_product.title | escape }}{% if variant_selected != blank %} <span data-change-title> {% unless settings.quick_shop_type == '2' %}{% if settings.style_text_color_varriant == '01' %}-{% endif %} {{ variant_selected }}{% endunless %}</span>{% endif %}</a></h3>
+                {%- if settings.show_review -%}
+                    <div class="card-review clearfix halo-productReview"><span class="shopify-product-reviews-badge" data-id="{{ product_card_product.id }}"></span></div>
+                {%- endif -%}
+              
+                {% render 'product-card-summary', product: product_card_product, class: 'card-list__hidden' %}
+
+                {%- if show_price -%}
+                    <div class="card-price">
+                        {% render 'price', product: product_card_product, price_class: '', hasCountdown: hasCountdown %}
+                    </div>
+                {%- endif -%}
+              
+             <p tabindex="0" class="prorw_preview_badge_setup" id="prorw_preview_badge_id_{{ product_card_product.id }}" data-product-id="{{ product_card_product.id }}" data-average-ratings="{% if product_card_product.metafields.proviews.averageRatings != blank %}{{ product_card_product.metafields.proviews.averageRatings}}{% else %}0{% endif %}" data-count="{% if product_card_product.metafields.proviews.totalReviewCount != blank %}{{ product_card_product.metafields.proviews.totalReviewCount}}{% else %}0{% endif %}"> </p> 
+              
+            </div>
+            {%- if isColor -%}
+                {%- unless settings.show_swatch -%}
+                <div class="hidden">
+                {%- endunless -%}
+                    {% render 'product-swatch', product: product_card_product, variant_selected: variant_selected, index: index %}
+                {%- unless settings.show_swatch -%}
+                </div>
+                {%- endunless -%}
+                
+                {%- comment -%} JavaScript to update hover image when variant changes {%- endcomment -%}
+                <script>
+                (function() {
+                  // Use global namespace to avoid duplicate initialization
+                  if (!window.ProductCardHoverImage) {
+                    window.ProductCardHoverImage = {
+                      initialized: new Set(),
+                      observer: null,
+                      
+                      initVariantHoverImage: function(productItem) {
+                        if (!productItem) return;
+                        
+                        const productId = productItem.getAttribute('data-product-id');
+                        if (!productId) return;
+                        
+                        // Check if already initialized for this specific product item
+                        const itemKey = productId + '-' + (productItem.getBoundingClientRect ? productItem.getBoundingClientRect().top + productItem.getBoundingClientRect().left : '');
+                        if (this.initialized.has(itemKey)) return;
+                        this.initialized.add(itemKey);
+                        
+                        const cardMedia = productItem.querySelector('.card-media');
+                        if (!cardMedia) return;
+                        
+                        // Find the hover image (second image) - try multiple selectors
+                        let hoverImage = cardMedia.querySelector('img:nth-of-type(2)');
+                        if (!hoverImage) {
+                          const allImages = cardMedia.querySelectorAll('img');
+                          if (allImages.length > 1) {
+                            hoverImage = allImages[1];
+                          }
+                        }
+                        if (!hoverImage) return;
+                        
+                        // Get product data from data-json-product attribute
+                        const productDataJson = productItem.getAttribute('data-json-product');
+                        if (!productDataJson) return;
+                        
+                        let productData;
+                        try {
+                          productData = JSON.parse(productDataJson);
+                        } catch(e) {
+                          console.error('Failed to parse product data:', e);
+                          return;
+                        }
+                        
+                        // Get all swatch labels for this product card
+                        const swatchLabels = productItem.querySelectorAll('.swatch-label[data-variant-id]');
+                        if (swatchLabels.length === 0) return;
+                        
+                        // Function to get variant's second image URL
+                        const getVariantSecondImageUrl = (variantId) => {
+                          const variant = productData.variants.find(function(v) {
+                            return String(v.id) === String(variantId);
+                          });
+                          if (!variant) return null;
+                          
+                          const variantMediaId = variant.featured_media ? variant.featured_media.id : 
+                                                (variant.featured_image ? variant.featured_image.id : null);
+                          if (!variantMediaId) return null;
+                          
+                          if (productData.media && productData.media.length > 0) {
+                            let variantMediaIndex = -1;
+                            for (let idx = 0; idx < productData.media.length; idx++) {
+                              const m = productData.media[idx];
+                              const mediaId = m.id || (m.preview && m.preview.image && m.preview.image.id);
+                              if (String(mediaId) === String(variantMediaId)) {
+                                variantMediaIndex = idx;
+                                break;
+                              }
+                            }
+                            
+                            if (variantMediaIndex >= 0) {
+                              for (let i = variantMediaIndex + 1; i < productData.media.length; i++) {
+                                const media = productData.media[i];
+                                const isImage = !media.media_type || media.media_type === 'image' || 
+                                               (media.preview && media.preview.image);
+                                
+                                if (isImage) {
+                                  let imageUrl = null;
+                                  if (media.preview && media.preview.image) {
+                                    imageUrl = media.preview.image.src || 
+                                              (media.preview.image.url ? 'https:' + media.preview.image.url : null);
+                                  } else if (media.src) {
+                                    imageUrl = media.src;
+                                  } else if (media.url) {
+                                    imageUrl = 'https:' + media.url;
+                                  } else if (media.preview && media.preview.src) {
+                                    imageUrl = media.preview.src;
+                                  }
+                                  
+                                  if (imageUrl) return imageUrl;
+                                }
+                              }
+                            }
+                          }
+                          
+                          return null;
+                        };
+                        
+                        // Function to update hover image
+                        const updateHoverImage = (variantId) => {
+                          const secondImageUrl = getVariantSecondImageUrl(variantId);
+                          if (!secondImageUrl) return;
+                          
+                          let currentHoverImage = cardMedia.querySelector('img:nth-of-type(2)');
+                          if (!currentHoverImage) {
+                            const allImages = cardMedia.querySelectorAll('img');
+                            if (allImages.length > 1) {
+                              currentHoverImage = allImages[1];
+                            }
+                          }
+                          if (!currentHoverImage) return;
+                          
+                          const isLazyLoad = currentHoverImage.classList.contains('lazyload');
+                          
+                          if (isLazyLoad) {
+                            if (currentHoverImage.dataset.src) {
+                              currentHoverImage.dataset.src = secondImageUrl;
+                            }
+                            if (currentHoverImage.dataset.srcset) {
+                              const baseUrl = secondImageUrl.split('?')[0];
+                              const ext = baseUrl.match(/\.(jpg|jpeg|png|webp|gif)$/i);
+                              if (ext) {
+                                const baseWithoutExt = baseUrl.replace(/\.(jpg|jpeg|png|webp|gif)$/i, '');
+                                currentHoverImage.dataset.srcset = 
+                                  baseWithoutExt + '_533x' + ext[0] + ' 533w, ' +
+                                  baseWithoutExt + '_720x' + ext[0] + ' 720w, ' +
+                                  baseWithoutExt + '_940x' + ext[0] + ' 940w';
+                              } else {
+                                currentHoverImage.dataset.srcset = secondImageUrl + ' 533w';
+                              }
+                            }
+                            currentHoverImage.src = secondImageUrl;
+                            
+                            if (typeof window.lazySizes !== 'undefined') {
+                              window.lazySizes.loader.unveil(currentHoverImage);
+                            }
+                          } else {
+                            currentHoverImage.src = secondImageUrl;
+                            if (currentHoverImage.srcset) {
+                              const baseUrl = secondImageUrl.split('?')[0];
+                              const ext = baseUrl.match(/\.(jpg|jpeg|png|webp|gif)$/i);
+                              if (ext) {
+                                const baseWithoutExt = baseUrl.replace(/\.(jpg|jpeg|png|webp|gif)$/i, '');
+                                currentHoverImage.srcset = 
+                                  baseWithoutExt + '_533x' + ext[0] + ' 533w, ' +
+                                  baseWithoutExt + '_720x' + ext[0] + ' 720w, ' +
+                                  baseWithoutExt + '_940x' + ext[0] + ' 940w';
+                              }
+                            }
+                          }
+                        };
+                        
+                        // Initialize hover image with the active swatch's variant (or first variant)
+                        const activeSwatch = productItem.querySelector('.swatch-label.is-active[data-variant-id]');
+                        const initialVariantId = activeSwatch ? activeSwatch.getAttribute('data-variant-id') : 
+                                                (swatchLabels.length > 0 ? swatchLabels[0].getAttribute('data-variant-id') : null);
+                        if (initialVariantId) {
+                          setTimeout(function() {
+                            updateHoverImage(initialVariantId);
+                          }, 50);
+                        }
+                        
+                        // Listen for swatch label clicks (use event delegation to avoid duplicates)
+                        swatchLabels.forEach(function(label) {
+                          // Remove existing listeners if any
+                          const newLabel = label.cloneNode(true);
+                          label.parentNode.replaceChild(newLabel, label);
+                          
+                          newLabel.addEventListener('click', function(e) {
+                            const variantId = this.getAttribute('data-variant-id');
+                            if (variantId) {
+                              setTimeout(function() {
+                                updateHoverImage(variantId);
+                              }, 100);
+                            }
+                          });
+                        });
+                        
+                        // Also listen for change events
+                        const variantInputs = productItem.querySelectorAll('input[name="id"], select[name="id"]');
+                        variantInputs.forEach(function(input) {
+                          input.addEventListener('change', function() {
+                            const variantId = this.value;
+                            if (variantId) {
+                              updateHoverImage(variantId);
+                            }
+                          });
+                        });
+                      },
+                      
+                      initAll: function() {
+                        const productItems = document.querySelectorAll('[data-product-id][data-json-product]');
+                        productItems.forEach((item) => {
+                          this.initVariantHoverImage(item);
+                        });
+                      }
+                    };
+                    
+                    // Create single MutationObserver for all product cards
+                    if (typeof MutationObserver !== 'undefined') {
+                      window.ProductCardHoverImage.observer = new MutationObserver(function(mutations) {
+                        mutations.forEach(function(mutation) {
+                          if (mutation.addedNodes.length > 0) {
+                            mutation.addedNodes.forEach(function(node) {
+                              if (node.nodeType === 1) {
+                                if (node.matches && node.matches('[data-product-id][data-json-product]')) {
+                                  window.ProductCardHoverImage.initVariantHoverImage(node);
+                                }
+                                const productItems = node.querySelectorAll ? node.querySelectorAll('[data-product-id][data-json-product]') : [];
+                                productItems.forEach(function(item) {
+                                  window.ProductCardHoverImage.initVariantHoverImage(item);
+                                });
+                              }
+                            });
+                          }
+                        });
+                      });
+                      
+                      window.ProductCardHoverImage.observer.observe(document.body, {
+                        childList: true,
+                        subtree: true
+                      });
+                    }
+                    
+                    // Initialize on DOM ready
+                    if (document.readyState === 'loading') {
+                      document.addEventListener('DOMContentLoaded', function() {
+                        setTimeout(function() {
+                          window.ProductCardHoverImage.initAll();
+                        }, 200);
+                      });
+                    } else {
+                      setTimeout(function() {
+                        window.ProductCardHoverImage.initAll();
+                      }, 200);
+                    }
+                  }
+                  
+                  // Initialize this specific product card
+                  const productItem = document.querySelector('[data-product-id="{{ product_card_product.id }}"]');
+                  if (productItem && window.ProductCardHoverImage) {
+                    window.ProductCardHoverImage.initVariantHoverImage(productItem);
+                  }
+                })();
+                </script>
+            {%- endif -%}
+          {% comment %}
+             <div style="color:#ED6C33;font-size:14px;text-align:left;margin-bottom:10px;font-weight:bold;">
+                 {% if product_card_product.collections contains collections['campaign'] %}
+                      <span>Free $20 Gift Card on $200+</span>
+                    {% elsif product_card_product.collections contains collections['deal-of-the-week'] %} 
+                    <span>Free $20 Gift Card on $200+</span>
+                     {% elsif product_card_product.collections contains collections['special-deal-2-items-for-180'] %} 
+                    <span>2 Items for $180</span>
+                    {% endif %}
+                
+             </div>
+             {% endcomment %}
+          
+            {%- if settings.display_text_size -%}
+                {% assign variant_size = product_card_product.options_by_name['Size'].values | size %}
+                {%- if variant_size > 0 -%}
+                    <span class="text-size text-{{ settings.product_content_text_align }}">{{ 'products.product.more_sizes' | t }}</span>
+                {%- endif -%}
+            {%- endif -%}
+
+            {%- if settings.show_action -%}
+                {% render 'add-to-cart-form-category-list', product: product_card_product, id: 'form', list: 'list', position: position, sectionId: sectionId %}
+            {%- endif -%}
+
+            {%- if settings.show_compare and settings.product_compare_type == 'default' -%}
+                <div class="card-compare-wrapper card-list__hidden">
+                    {% render 'product-compare', product: product_card_product, sectionId: sectionId, check: true %}
+                </div>
+            {%- endif -%}
+        </div>
+    </div>
+</div>
