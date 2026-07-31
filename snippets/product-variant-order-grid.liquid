@@ -1,0 +1,264 @@
+{%- liquid
+  assign color_option_index = -1
+  assign color_option = blank
+  assign product_swatch_option = settings.swatch | downcase
+
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if product_swatch_option contains option_name
+      assign color_option_index = forloop.index0
+      assign color_option = option
+      break
+    endif
+  endfor
+
+  if color_option_index >= 0
+    assign selected_color = product.selected_or_first_available_variant.options[color_option_index]
+  else
+    assign selected_color = 'all'
+  endif
+-%}
+
+{{ 'component-product-variant-order-grid.css' | asset_url | stylesheet_tag }}
+
+<variant-order-grid
+  class="variant-order-grid"
+  data-product-id="{{ product.id }}"
+  data-selected-color="{{ selected_color | handleize }}"
+  data-cart-add-url="{{ routes.cart_add_url }}"
+  data-cart-url="{{ routes.cart_url }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-empty-message="{{ 'products.product.add_to_cart_message' | t | escape }}"
+>
+  {%- if color_option_index >= 0 and color_option != blank -%}
+    <fieldset class="variant-order-grid__colors">
+      <legend class="variant-order-grid__color-title">
+        {{ color_option.name }}:
+        <span data-order-grid-color-name>{{ selected_color }}</span>
+      </legend>
+
+      <div class="variant-order-grid__swatches">
+        {%- for value in color_option.values -%}
+          {%- liquid
+            assign color_variant = blank
+            for variant in product.variants
+              if color_variant == blank and variant.options[color_option_index] == value
+                assign color_variant = variant
+              endif
+            endfor
+
+            assign enable_variant_image = false
+            assign swatch_type = settings.swatch_type
+            assign background_image = blank
+            assign background_color = value | split: ' ' | last | handle
+
+            case swatch_type
+              when 'variant_image'
+                if color_variant.image
+                  assign background_image = color_variant.image.src | product_img_url: '130x'
+                  assign enable_variant_image = true
+                endif
+              when 'color'
+                assign background_image = value | handle | append: '.png' | file_url
+                assign enable_variant_image = true
+              when 'metafields'
+                assign variant_color = color_variant.metafields.custom.variant_color
+                if variant_color
+                  assign enable_variant_image = true
+                  if variant_color contains '#' or variant_color contains 'rgb' or variant_color contains 'hsl'
+                    assign background_color = variant_color
+                  else
+                    assign background_image = variant_color | append: '.png' | file_url
+                  endif
+                elsif color_variant.image
+                  assign background_image = color_variant.image.src | product_img_url: '130x'
+                  assign enable_variant_image = true
+                endif
+            endcase
+          -%}
+
+          <button
+            type="button"
+            class="variant-order-grid__swatch{% if value == selected_color %} is-active{% endif %}"
+            data-order-grid-color="{{ value | handleize }}"
+            data-order-grid-color-label="{{ value | escape }}"
+            aria-label="{{ color_option.name | escape }}: {{ value | escape }}"
+            aria-pressed="{% if value == selected_color %}true{% else %}false{% endif %}"
+          >
+            <span
+              class="variant-order-grid__swatch-pattern"
+              style="background-color: {{ background_color }};{% if enable_variant_image and background_image != blank %} background-image: url('{{ background_image }}');{% endif %}"
+            ></span>
+          </button>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- endif -%}
+
+  <div class="variant-order-grid__table-wrap">
+    <table class="variant-order-grid__table">
+      <colgroup>
+        <col class="variant-order-grid__col--variant">
+        <col class="variant-order-grid__col--quantity">
+        <col class="variant-order-grid__col--price">
+        <col class="variant-order-grid__col--total">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Unit Price</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody data-order-grid-rows>
+        {%- for variant in product.variants -%}
+          {%- liquid
+            if color_option_index >= 0
+              assign variant_color = variant.options[color_option_index]
+              assign variant_color_handle = variant_color | handleize
+            else
+              assign variant_color = 'all'
+              assign variant_color_handle = 'all'
+            endif
+
+            assign variant_image = variant.featured_image | default: product.featured_image
+            assign quantity_step = variant.quantity_rule.increment | default: 1
+            assign quantity_min = variant.quantity_rule.min | default: 1
+            assign quantity_max = variant.quantity_rule.max
+
+            if variant.inventory_management and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0
+              if quantity_max == blank or variant.inventory_quantity < quantity_max
+                assign quantity_max = variant.inventory_quantity
+              endif
+            endif
+          -%}
+          <tr
+            class="variant-order-grid__row{% unless variant_color == selected_color or color_option_index < 0 %} is-hidden{% endunless %}"
+            data-order-grid-row
+            data-variant-id="{{ variant.id }}"
+            data-color="{{ variant_color_handle }}"
+            data-price="{{ variant.price }}"
+            data-original-order="{{ forloop.index0 }}"
+          >
+            <td class="variant-order-grid__variant">
+              <div class="variant-order-grid__variant-inner">
+                <div class="variant-order-grid__variant-media">
+                  {%- if variant_image != blank -%}
+                    <img
+                      src="{{ variant_image | image_url: width: 80 }}"
+                      srcset="
+                        {{ variant_image | image_url: width: 40 }} 40w,
+                        {{ variant_image | image_url: width: 60 }} 60w,
+                        {{ variant_image | image_url: width: 80 }} 80w
+                      "
+                      sizes="28px"
+                      width="28"
+                      height="28"
+                      loading="lazy"
+                      alt="{{ variant_image.alt | default: product.title | escape }}"
+                    >
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'variant-order-grid__placeholder' }}
+                  {%- endif -%}
+                </div>
+                <div class="variant-order-grid__variant-info">
+                  <span class="variant-order-grid__variant-title">{{ variant.title }}</span>
+                  <span class="variant-order-grid__sku">{{ variant.sku | default: '&nbsp;' }}</span>
+                </div>
+              </div>
+            </td>
+
+            <td class="variant-order-grid__quantity" data-label="Quantity">
+              {%- if variant.available -%}
+                <div class="variant-order-grid__quantity-actions">
+                  <div class="variant-order-grid__quantity-control">
+                    <button
+                      type="button"
+                      class="variant-order-grid__quantity-button"
+                      data-order-grid-minus
+                      aria-label="{{ 'products.product.quantity.decrease' | t: product: variant.title | escape }}"
+                    >
+                      &minus;
+                    </button>
+                    <input
+                      class="variant-order-grid__quantity-input"
+                      type="number"
+                      value="0"
+                      min="0"
+                      step="{{ quantity_step }}"
+                      {% if quantity_max != blank %}max="{{ quantity_max }}"{% endif %}
+                      data-positive-min="{{ quantity_min }}"
+                      data-order-grid-quantity
+                      inputmode="numeric"
+                      aria-label="{{ 'products.product.quantity.input_label' | t: product: variant.title | escape }}"
+                    >
+                    <button
+                      type="button"
+                      class="variant-order-grid__quantity-button"
+                      data-order-grid-plus
+                      aria-label="{{ 'products.product.quantity.increase' | t: product: variant.title | escape }}"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    class="variant-order-grid__remove is-hidden"
+                    data-order-grid-remove
+                    aria-label="Remove {{ variant.title | escape }}"
+                    aria-hidden="true"
+                    tabindex="-1"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false">
+                      <path d="M6.5 6.5v8m3.5-8v8m3.5-8v8M4 4.5h12M8 2.5h4l1 2H7l1-2Zm-2.5 2 1 13h7l1-13"></path>
+                    </svg>
+                  </button>
+                </div>
+              {%- else -%}
+                <span class="variant-order-grid__sold-out">{{ 'products.product.sold_out' | t }}</span>
+              {%- endif -%}
+            </td>
+
+            <td class="variant-order-grid__price" data-label="Price">
+              <span>{{ variant.price | money | remove: ' USD' | remove: 'USD' | strip_html | strip }}</span>
+            </td>
+            <td class="variant-order-grid__line-total" data-label="Variant total">
+              <span data-order-grid-line-total>{{ 0 | money | remove: ' USD' | remove: 'USD' | strip_html | strip }}</span>
+            </td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="variant-order-grid__footer">
+    <div class="variant-order-grid__footer-action">
+      <button type="button" class="variant-order-grid__submit" data-order-grid-submit>
+        <span data-order-grid-submit-label>{{ 'sections.cart.view_cart' | t }}</span>
+        <span class="variant-order-grid__spinner" aria-hidden="true"></span>
+      </button>
+      <div class="variant-order-grid__remove-all-wrap" data-order-grid-remove-all-wrap hidden>
+        <button type="button" class="variant-order-grid__remove-all" data-order-grid-remove-all hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false">
+            <path d="M6.5 6.5v8m3.5-8v8m3.5-8v8M4 4.5h12M8 2.5h4l1 2H7l1-2Zm-2.5 2 1 13h7l1-13"></path>
+          </svg>
+          <span>Remove all</span>
+        </button>
+      </div>
+    </div>
+    <div class="variant-order-grid__item-summary">
+      <strong data-order-grid-item-count>0</strong>
+      <span>Total items</span>
+    </div>
+    <div class="variant-order-grid__subtotal">
+      <strong data-order-grid-subtotal>{{ 0 | money | remove: ' USD' | remove: 'USD' | strip_html | strip }}</strong>
+      <span>Product subtotal</span>
+      <small>Taxes, discounts and shipping calculated at checkout.</small>
+    </div>
+  </div>
+
+  <p class="variant-order-grid__message" data-order-grid-message role="status" aria-live="polite"></p>
+</variant-order-grid>
+
+<script src="{{ 'product-variant-order-grid.js' | asset_url }}" defer="defer"></script>
