@@ -189,6 +189,15 @@
             "spacing_bottom": 0
           }
         },
+        "quantity_selector_order_grid": {
+          "type": "quantity_selector",
+          "settings": {
+            "qty_style": "1",
+            "qty_layout": "1",
+            "spacing_top": 12,
+            "spacing_bottom": 12
+          }
+        },
         "f1b31d90-1e43-4948-9fe3-97ba43f6fb34": {
           "type": "buy_buttons",
           "settings": {
@@ -231,6 +240,7 @@
         "custom_qrkCW7",
         "custom_wtikaH",
         "d98e243b-3682-495a-965a-1c7f7d460880",
+        "quantity_selector_order_grid",
         "f1b31d90-1e43-4948-9fe3-97ba43f6fb34"
       ],
       "settings": {

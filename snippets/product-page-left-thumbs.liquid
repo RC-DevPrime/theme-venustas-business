@@ -2503,6 +2503,7 @@
                         >
                           <div class="quantity_selector">
                             {% render 'product-quantity',
+                              product: product,
                               current_variant: current_variant,
                               qty_style: qty_style,
                               check_hidden: false,
@@ -3129,6 +3130,7 @@
             {% endif %}
           </div>
         </div>
+        {% render 'product-variant-order-grid', product: product, section: section %}
         {%- if has_sidebar -%}
           </div>
         {% endif %}
