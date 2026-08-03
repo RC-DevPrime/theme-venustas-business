@@ -102,6 +102,8 @@
     data-section-type="cart"
     id="CartSection-{{ section.id }}"
     data-section="{{ section.id }}"
+    data-item-count="{{ cart.item_count }}"
+    data-minimum-order-quantity="20"
   >
     <div class="cart-container  {% if container == '1170' %}container-1170{% elsif container == '1770' %}container-1770{% elsif container == 'fullwidth'%}container-full{% else %}container{% endif %}">
       {%- if show_breadcrumb -%}
@@ -657,13 +659,17 @@
                       {%- endif -%}
                     </div>
                   {%- endif -%}
+                  <p class="cart-minimum-order-message">
+                    Please ensure the order meets the minimum of 20 units before checkout.
+                  </p>
                   <div class="action-group">
                     <button
                       class="button button-1 button-checkout"
-                      {% if settings.show_global_checkbox %}
+                      {% if cart.item_count < 20 or settings.show_global_checkbox %}
                         disabled="disabled"
                       {% endif %}
                       id="cart-checkout"
+                      data-minimum-order-blocked="{% if cart.item_count < 20 %}true{% else %}false{% endif %}"
                       data-href="{{ routes.cart_url | split: '/cart' | first }}/checkout"
                     >
                       {{ 'sections.cart.proceed_to_checkout' | t }}
@@ -755,6 +761,8 @@
 <style type="text/css" media="screen">
   #CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top }};padding-bottom: {{ padding_bottom }}}
   #CartSection-{{ section.id }} .cart-container.container-full {padding-left: {{ side_padding_full_width }};padding-right: {{ side_padding_full_width }}}
+  #CartSection-{{ section.id }} .cart-minimum-order-message {color: #b93205;margin: 0 0 15px;}
+  #CartSection-{{ section.id }} #cart-checkout[data-minimum-order-blocked="true"] {background: #d6d6d6;border-color: #d6d6d6;color: #777;opacity: 1;}
   @media (max-width: 1024px) {#CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top_tablet }};padding-bottom: {{ padding_bottom_tablet }}}}
   @media (max-width: 550px) {#CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top_mobile }};padding-bottom: {{ padding_bottom_mobile }}}}
 </style>
