@@ -3,13 +3,9 @@ this.giftCardElement=document.getElementById('is-a-gift')
 this.giftCardButton=document.getElementById('cart-gift-wrapping')
 this.removeButtons=document.querySelectorAll('[data-cart-remove]')
 this.toCheckoutButton=document.getElementById('cart-checkout')
-this.minimumOrderQuantity=Number(this.dataset.minimumOrderQuantity)||0
-this.currentItemCount=Number(this.dataset.itemCount)||0
 this.couponCodeInput=document.getElementById('cart-coupon-code')
 this.cartNoteInput=document.getElementById('cart-note')
 this.checkTerms=document.getElementById('cart_conditions')
-this.handleCartUpdateBound=this.handleCartUpdate.bind(this)
-document.addEventListener('cart-update',this.handleCartUpdateBound)
 this.toCheckoutButton?.addEventListener('click',this.handleToCheckoutPage.bind(this))
 this.initToCheckoutButtonDisabling()
 this.initCartCountdown()
@@ -28,12 +24,8 @@ this.giftCardButton.addEventListener('click',this.onAddGiftCardClick.bind(this))
 onAddGiftCardClick(e){e.preventDefault()
 e.stopPropagation()
 this.giftCardButton.dataset.isChecked='true'}
-disconnectedCallback(){document.removeEventListener('cart-update',this.handleCartUpdateBound)}
-initToCheckoutButtonDisabling(){this.checkTerms?.addEventListener('change',()=>{setTimeout(()=>this.updateCheckoutAvailability(),0)});this.updateCheckoutAvailability()}
-handleCartUpdate(e){this.currentItemCount=Number(e.detail?.item_count)||0;this.dataset.itemCount=this.currentItemCount;this.updateCheckoutAvailability()}
-updateCheckoutAvailability(){if(!this.toCheckoutButton)return;const meetsMinimum=this.currentItemCount>=this.minimumOrderQuantity;const termsAccepted=!this.checkTerms||this.checkTerms.checked;this.toCheckoutButton.disabled=!(meetsMinimum&&termsAccepted);this.toCheckoutButton.dataset.minimumOrderBlocked=String(!meetsMinimum);this.toCheckoutButton.setAttribute('aria-disabled',String(this.toCheckoutButton.disabled))}
+initToCheckoutButtonDisabling(){if(this.checkTerms){window.addEventListener('load',()=>{this.toCheckoutButton.disabled=!this.checkTerms.checked})}}
 async handleToCheckoutPage(e){e.preventDefault()
-if(this.currentItemCount<this.minimumOrderQuantity)return
 try{const couponCode=this.couponCodeInput?.value
 if(couponCode){localStorage.setItem('storedDiscount',couponCode)
 const couponRes=await fetch(`/discount/${couponCode}`)
