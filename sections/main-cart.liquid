@@ -189,6 +189,7 @@
                         {%- unless item.variant.title contains 'Default' %}data-cart-edit-productItem{% endunless -%}
                       {% endif %}
                       data-line="{{ item.key }}"
+                      data-cart-item-quantity="{{ item.quantity }}"
                     >
                       <div class="cart-item-block cart-item-info">
                         <div class="cart-item-wrapper">
@@ -759,7 +760,13 @@
   #CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top }};padding-bottom: {{ padding_bottom }}}
   #CartSection-{{ section.id }} .cart-container.container-full {padding-left: {{ side_padding_full_width }};padding-right: {{ side_padding_full_width }}}
   #CartSection-{{ section.id }} .cart-minimum-order-message {display: block;color: #b93205;font-size: var(--font-body-size);line-height: var(--body-line-height);margin: 0 0 15px;}
-  #CartSection-{{ section.id }} #cart-checkout.button--minimum-order-disabled {background: #666666;border-color: #d6d6d6;color: #777;opacity: 1;pointer-events: none;}
+  #CartSection-{{ section.id }} #cart-checkout.button--minimum-order-disabled {cursor: not-allowed;pointer-events: unset;}
+  #CartSection-{{ section.id }} .cart-item.is-updating {position: relative;}
+  #CartSection-{{ section.id }} .cart-item.is-updating .cart-item-price,
+  #CartSection-{{ section.id }} .cart-item.is-updating .cart-item-quantity,
+  #CartSection-{{ section.id }} .cart-item.is-updating .cart-item-total {opacity: .45;pointer-events: none;}
+  #CartSection-{{ section.id }} .cart-item.is-updating::after {content: '';position: absolute;top: 50%;right: 18px;width: 20px;height: 20px;margin-top: -10px;border: 2px solid #d8d8d8;border-top-color: #333;border-radius: 50%;animation: cart-row-loading .65s linear infinite;}
+  @keyframes cart-row-loading {to {transform: rotate(360deg);}}
   @media (max-width: 1024px) {#CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top_tablet }};padding-bottom: {{ padding_bottom_tablet }}}}
   @media (max-width: 550px) {#CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top_mobile }};padding-bottom: {{ padding_bottom_mobile }}}}
 </style>
@@ -1091,3 +1098,4 @@
 {% endschema %}
 
 <script src="{{ 'halo-main-cart.js' | asset_url }}" defer></script>
+<script src="{{ 'cart-partial-update.js' | asset_url }}" defer></script>
