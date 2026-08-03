@@ -37,6 +37,11 @@
     max-height: 200px;
     object-fit: contain;
   }
+  .cart-total-quantity{
+    display:flex;
+    justify-content: space-between;
+    padding-bottom:12px;
+  }
   @media (max-width: 768px) {
     .cart-discount-banner-image img {
       max-height: 150px;
@@ -556,6 +561,14 @@
               <form action="{{ routes.cart_url }}" method="post" novalidate>
                 <ul class="cart-totals list-unstyled">
                   <div class="cart--totals-title">{{ 'general.cart.order_summary' | t }}</div>
+                  <li class="cart-total cart-total-quantity">
+                    <div class="cart-total-label">
+                      <span class="text">{{ 'general.cart.total_quantity' | t }}</span>
+                    </div>
+                    <div class="cart-total-value">
+                      <span class="text">{{ cart.item_count }}</span>
+                    </div>
+                  </li>
                   <li class="cart-total cart-total-subtotal">
                     <div class="cart-total-label">
                       <span class="text">{{ 'general.cart.subtotal' | t }}</span>
@@ -659,7 +672,7 @@
                     </div>
                   {%- endif -%}
                   <p class="cart-minimum-order-message">
-                    Please ensure the order meets the minimum of 20 units before checkout.{{cart.item_count }}
+                    Please ensure the order meets the minimum of 20 units before checkout.
                   </p>
                   <div class="action-group">
                     <button
