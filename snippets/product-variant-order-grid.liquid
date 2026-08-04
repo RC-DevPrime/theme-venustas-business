@@ -123,6 +123,10 @@
             endif
 
             assign variant_image = variant.featured_image | default: product.featured_image
+            assign variant_display_title = variant.title
+            if product.has_only_default_variant or variant_display_title == 'Default Title'
+              assign variant_display_title = product.title
+            endif
             assign quantity_step = variant.quantity_rule.increment | default: 1
             assign quantity_min = variant.quantity_rule.min | default: 1
             assign quantity_max = variant.quantity_rule.max
@@ -163,7 +167,7 @@
                   {%- endif -%}
                 </div>
                 <div class="variant-order-grid__variant-info">
-                  <span class="variant-order-grid__variant-title">{{ variant.title }}</span>
+                  <span class="variant-order-grid__variant-title">{{ variant_display_title }}</span>
                   <span class="variant-order-grid__sku">{{ variant.sku | default: '&nbsp;' }}</span>
                 </div>
               </div>
@@ -177,7 +181,7 @@
                       type="button"
                       class="variant-order-grid__quantity-button"
                       data-order-grid-minus
-                      aria-label="{{ 'products.product.quantity.decrease' | t: product: variant.title | escape }}"
+                      aria-label="{{ 'products.product.quantity.decrease' | t: product: variant_display_title | escape }}"
                     >
                       &minus;
                     </button>
@@ -191,13 +195,13 @@
                       data-positive-min="{{ quantity_min }}"
                       data-order-grid-quantity
                       inputmode="numeric"
-                      aria-label="{{ 'products.product.quantity.input_label' | t: product: variant.title | escape }}"
+                      aria-label="{{ 'products.product.quantity.input_label' | t: product: variant_display_title | escape }}"
                     >
                     <button
                       type="button"
                       class="variant-order-grid__quantity-button"
                       data-order-grid-plus
-                      aria-label="{{ 'products.product.quantity.increase' | t: product: variant.title | escape }}"
+                      aria-label="{{ 'products.product.quantity.increase' | t: product: variant_display_title | escape }}"
                     >
                       +
                     </button>
@@ -206,7 +210,7 @@
                     type="button"
                     class="variant-order-grid__remove is-hidden"
                     data-order-grid-remove
-                    aria-label="Remove {{ variant.title | escape }}"
+                    aria-label="Remove {{ variant_display_title | escape }}"
                     aria-hidden="true"
                     tabindex="-1"
                   >

@@ -62,6 +62,9 @@
     document.querySelectorAll('[data-cart-count]').forEach((element) => {
       element.textContent = itemCount;
     });
+    document.querySelectorAll('[data-cart-total-quantity]').forEach((element) => {
+      element.textContent = `${itemCount} UNITS`;
+    });
   };
 
   const updateFromCartJson = (row, cart, itemKey) => {

@@ -190,13 +190,18 @@ class ProductVariantOrderGrid extends HTMLElement {
     const orderedRows = [...this.rows].sort((rowA, rowB) => {
       const selectedA = this.toInteger(rowA.dataset.selectedOrder);
       const selectedB = this.toInteger(rowB.dataset.selectedOrder);
+      const pinnedA = selectedA && rowA.dataset.color !== this.selectedColor;
+      const pinnedB = selectedB && rowB.dataset.color !== this.selectedColor;
 
-      if (selectedA && selectedB) return selectedA - selectedB;
-      if (selectedA) return -1;
-      if (selectedB) return 1;
+      if (pinnedA && pinnedB) return selectedA - selectedB;
+      if (pinnedA) return -1;
+      if (pinnedB) return 1;
 
       return this.toInteger(rowA.dataset.originalOrder) - this.toInteger(rowB.dataset.originalOrder);
     });
+
+    const currentRows = Array.from(this.rowsContainer.children).filter((row) => this.rows.includes(row));
+    const orderChanged = orderedRows.some((row, index) => currentRows[index] !== row);
 
     orderedRows.forEach((row) => {
       const input = row.querySelector('[data-order-grid-quantity]');
@@ -204,8 +209,9 @@ class ProductVariantOrderGrid extends HTMLElement {
       const isCurrentColor = this.selectedColor === 'all' || row.dataset.color === this.selectedColor;
 
       row.classList.toggle('is-hidden', !isSelected && !isCurrentColor);
-      this.rowsContainer.appendChild(row);
     });
+
+    if (orderChanged) orderedRows.forEach((row) => this.rowsContainer.appendChild(row));
   }
 
   getSelectedItems() {
