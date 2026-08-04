@@ -248,7 +248,7 @@
     "limit_price": "89",
     "show_quick_cart": true,
     "quick_cart_redirect_button": "link_to",
-    "quick_cart_redirect_button_link": "shopify://collections/best-seller",
+    "quick_cart_redirect_button_link": "https://business.venustas.com/cart",
     "quick_cart_sidebar_item_bg": "#ffffff",
     "quick_cart_sidebar_item_border": "#e8e8e8",
     "quick_cart_sidebar_item_borderw": 1,
