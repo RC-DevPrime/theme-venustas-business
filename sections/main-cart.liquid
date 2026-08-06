@@ -497,7 +497,7 @@
                         data-original-price="{{ item.original_price }}"
                       >
                         <span class="cart-item-value" data-item-price-with-quantity-display>
-                          {{- price_to_display | times: item.quantity -}}
+                          {{- price_to_display | times: item.quantity | money-}}
                         </span>
                       </div>
                       <div class="cart-item-block cart-item-remove">
