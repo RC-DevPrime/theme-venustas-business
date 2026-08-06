@@ -37,7 +37,7 @@
         "cart_countdown_product": "",
         "show_trust_image": true,
         "continue_button_action": "1",
-        "custom_button_link": "shopify://collections/all",
+        "custom_button_link": "shopify://collections",
         "show_cart_discount_banner": true,
         "cart_discount_link": "https://venustas.com/collections/campaign"
       }
