@@ -377,9 +377,9 @@ body .previewCartItem-qty .btn-quantity.plus:after {
   }
 }
 
-.previewCartGroup .button-view-cart {
+/* .previewCartGroup .button-view-cart {
   display: none !important;
-}
+} */
 
 /* Tooltip */
 .tooltip {
