@@ -37,6 +37,11 @@
     max-height: 200px;
     object-fit: contain;
   }
+  .cart-total-quantity{
+    display:flex;
+    justify-content: space-between;
+    padding-bottom:12px;
+  }
   @media (max-width: 768px) {
     .cart-discount-banner-image img {
       max-height: 150px;
@@ -189,6 +194,7 @@
                         {%- unless item.variant.title contains 'Default' %}data-cart-edit-productItem{% endunless -%}
                       {% endif %}
                       data-line="{{ item.key }}"
+                      data-cart-item-quantity="{{ item.quantity }}"
                     >
                       <div class="cart-item-block cart-item-info">
                         <div class="cart-item-wrapper">
@@ -491,7 +497,7 @@
                         data-original-price="{{ item.original_price }}"
                       >
                         <span class="cart-item-value" data-item-price-with-quantity-display>
-                          {{- price_to_display | times: item.quantity | money -}}
+                          {{- price_to_display | times: item.quantity | money-}}
                         </span>
                       </div>
                       <div class="cart-item-block cart-item-remove">
@@ -555,6 +561,14 @@
               <form action="{{ routes.cart_url }}" method="post" novalidate>
                 <ul class="cart-totals list-unstyled">
                   <div class="cart--totals-title">{{ 'general.cart.order_summary' | t }}</div>
+                  <li class="cart-total cart-total-quantity">
+                    <div class="cart-total-label">
+                      <span class="text">{{ 'general.cart.total_quantity' | t }}</span>
+                    </div>
+                    <div class="cart-total-value">
+                      <span class="text" data-cart-total-quantity>{{ cart.item_count }} UNITS</span>
+                    </div>
+                  </li>
                   <li class="cart-total cart-total-subtotal">
                     <div class="cart-total-label">
                       <span class="text">{{ 'general.cart.subtotal' | t }}</span>
@@ -657,10 +671,13 @@
                       {%- endif -%}
                     </div>
                   {%- endif -%}
+                  <p class="cart-minimum-order-message">
+                    Please ensure the order meets the minimum of 20 units before checkout.
+                  </p>
                   <div class="action-group">
                     <button
-                      class="button button-1 button-checkout"
-                      {% if settings.show_global_checkbox %}
+                      class="button button-1 button-checkout{% if cart.item_count < 20 %} button--minimum-order-disabled{% endif %}"
+                      {% if cart.item_count < 20 or settings.show_global_checkbox %}
                         disabled="disabled"
                       {% endif %}
                       id="cart-checkout"
@@ -755,6 +772,50 @@
 <style type="text/css" media="screen">
   #CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top }};padding-bottom: {{ padding_bottom }}}
   #CartSection-{{ section.id }} .cart-container.container-full {padding-left: {{ side_padding_full_width }};padding-right: {{ side_padding_full_width }}}
+  #CartSection-{{ section.id }} .cart-minimum-order-message {display: block;color: #b93205;font-size: var(--font-body-size);line-height: var(--body-line-height);margin: 0 0 15px;}
+  #CartSection-{{ section.id }} #cart-checkout.button--minimum-order-disabled {cursor: not-allowed;pointer-events: unset;}
+  #CartSection-{{ section.id }} .cart-item.is-updating {position: relative;}
+  #CartSection-{{ section.id }} .cart-item.is-updating .cart-item-price,
+  #CartSection-{{ section.id }} .cart-item.is-updating .cart-item-quantity,
+  #CartSection-{{ section.id }} .cart-item.is-updating .cart-item-total {opacity: .45;pointer-events: none;}
+  #CartSection-{{ section.id }} .cart-item.is-updating::after {content: '';position: absolute;top: 50%;right: 18px;width: 20px;height: 20px;margin-top: -10px;border: 2px solid #d8d8d8;border-top-color: #333;border-radius: 50%;animation: cart-row-loading .65s linear infinite;}
+  #CartSection-{{ section.id }} .cart-item-total .money,
+  #CartSection-{{ section.id }} .cart-item-price .money{
+    font-size:16px !important;
+  }
+  @media (min-width: 1025px) {
+    #CartSection-{{ section.id }} .cart-header-info,
+    #CartSection-{{ section.id }} .cart-item-info {width: calc(100% - 428px);}
+    #CartSection-{{ section.id }} .cart-header-price,
+    #CartSection-{{ section.id }} .cart-item-price,
+    #CartSection-{{ section.id }} .cart-header-quantity,
+    #CartSection-{{ section.id }} .cart-item-quantity {width: 144px;}
+    #CartSection-{{ section.id }} .cart-header-total,
+    #CartSection-{{ section.id }} .cart-item-total {width: 95px; padding-left: 0; padding-right: 3px; text-align: right;}
+    #CartSection-{{ section.id }} .cart-header-remove,
+    #CartSection-{{ section.id }} .cart-item-remove {width: 35px;}
+    #CartSection-{{ section.id }} .cart-item-price .cart-item__price-wrapper .price {padding-left: 0; text-align: center;}
+  }
+  @media (max-width: 767px) {
+    #CartSection-{{ section.id }} .cart-header-price,
+    #CartSection-{{ section.id }} .cart-header-quantity,
+    #CartSection-{{ section.id }} .cart-header-remove {display: none;}
+    #CartSection-{{ section.id }} .cart-header-info {width: 50%;}
+    #CartSection-{{ section.id }} .cart-header-total {display: block; width: 50%; margin-left: auto; padding-right: 10px; text-align: right;}
+    #CartSection-{{ section.id }} .cart-item {display: grid; grid-template-columns: minmax(0, 1fr) 100px; grid-template-areas: 'item-info item-total';}
+    #CartSection-{{ section.id }} .cart-item > .cart-item-price,
+    #CartSection-{{ section.id }} .cart-item > .cart-item-quantity,
+    #CartSection-{{ section.id }} .cart-item > .cart-item-remove {display: none;}
+    #CartSection-{{ section.id }} .cart-item-total {grid-area: item-total; align-self: start; justify-self: end; width: auto !important; padding: 0; text-align: right;}
+    #CartSection-{{ section.id }} .cart-item-total .cart-item-value {display: inline-block; width: min-content; min-width: min-content; white-space: normal; overflow-wrap: normal; word-break: normal; text-align: right;}
+    #CartSection-{{ section.id }} .cart-item-info .cart-item-price.small-screen-visible {display: block; width: 100% !important; margin: 10px 0 6px; text-align: left; transform: none;}
+    #CartSection-{{ section.id }} .cart-item-info .cart-item-price.small-screen-visible .price {padding-left: 0; text-align: left;}
+    #CartSection-{{ section.id }} .cart-item-info .cart-item-price.small-screen-visible .cart-item__price-wrapper .cart-item__discounted-prices {justify-content: flex-start;}
+    #CartSection-{{ section.id }} .cart-item-info .cart-item-blocks.small-screen-visible {display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 20px;}
+    #CartSection-{{ section.id }} .cart-item-info .cart-item-quantity.small-screen-visible,
+    #CartSection-{{ section.id }} .cart-item-info .cart-item-remove.small-screen-visible {display: block;}
+  }
+  @keyframes cart-row-loading {to {transform: rotate(360deg);}}
   @media (max-width: 1024px) {#CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top_tablet }};padding-bottom: {{ padding_bottom_tablet }}}}
   @media (max-width: 550px) {#CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top_mobile }};padding-bottom: {{ padding_bottom_mobile }}}}
 </style>
@@ -1086,3 +1147,4 @@
 {% endschema %}
 
 <script src="{{ 'halo-main-cart.js' | asset_url }}" defer></script>
+<script src="{{ 'cart-partial-update.js' | asset_url }}" defer></script>

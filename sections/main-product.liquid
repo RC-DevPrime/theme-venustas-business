@@ -9,7 +9,6 @@
 {{ 'component-grid.css' | asset_url | stylesheet_tag }}
 
 {% assign product_page_layout = settings.product_page_layout %}
-
 {% if product_page_layout == 'default' %}
   {% render 'product-page' %}
 {% elsif product_page_layout == 'full_width' %}
