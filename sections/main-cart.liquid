@@ -779,14 +779,10 @@
   #CartSection-{{ section.id }} .cart-item.is-updating .cart-item-quantity,
   #CartSection-{{ section.id }} .cart-item.is-updating .cart-item-total {opacity: .45;pointer-events: none;}
   #CartSection-{{ section.id }} .cart-item.is-updating::after {content: '';position: absolute;top: 50%;right: 18px;width: 20px;height: 20px;margin-top: -10px;border: 2px solid #d8d8d8;border-top-color: #333;border-radius: 50%;animation: cart-row-loading .65s linear infinite;}
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
   #CartSection-{{ section.id }} .cart-item-total .money,
   #CartSection-{{ section.id }} .cart-item-price .money{
     font-size:16px !important;
   }
->>>>>>> 53c9598 (fix: 调整购物车价格字体大小)
   @media (min-width: 1025px) {
     #CartSection-{{ section.id }} .cart-header-info,
     #CartSection-{{ section.id }} .cart-item-info {width: calc(100% - 428px);}
@@ -818,8 +814,6 @@
     #CartSection-{{ section.id }} .cart-item-info .cart-item-quantity.small-screen-visible,
     #CartSection-{{ section.id }} .cart-item-info .cart-item-remove.small-screen-visible {display: block;}
   }
-=======
->>>>>>> edbcb1a (Update from Shopify for theme theme-venustas-business/develop)
   @keyframes cart-row-loading {to {transform: rotate(360deg);}}
   @media (max-width: 1024px) {#CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top_tablet }};padding-bottom: {{ padding_bottom_tablet }}}}
   @media (max-width: 550px) {#CartSection-{{ section.id }} .cart-container {padding-top: {{ padding_top_mobile }};padding-bottom: {{ padding_bottom_mobile }}}}
